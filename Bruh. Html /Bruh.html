@@ -66,49 +66,23 @@
       100% { transform: translateY(-108vh) rotate(25deg); opacity: 0; }
     }
 
-    /* Tap ripple sparkles */
-    .tap-sparkle {
-      position: fixed;
-      pointer-events: none;
-      z-index: 95;
-      font-size: 16px;
-      transform: translate(-50%, -50%) scale(0.5);
-      animation: sparklePop 0.65s ease-out forwards;
-    }
-
-    @keyframes sparklePop {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
-      100% { opacity: 0; transform: translate(-50%, -95%) scale(1.45); }
-    }
-
     /* Music floating pill */
     .music-pill {
       position: fixed;
       top: 14px;
       right: 14px;
       z-index: 120;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(225, 29, 72, 0.22);
-      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(225, 29, 72, 0.2);
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       color: var(--accent);
       display: flex;
       align-items: center;
-      gap: 7px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-      cursor: pointer;
-    }
-
-    .track-switch-btn {
-      background: #ffe4ec;
-      color: var(--accent);
-      border: none;
-      border-radius: 999px;
-      padding: 3px 8px;
-      font-size: 11px;
-      font-weight: 700;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
       cursor: pointer;
     }
 
@@ -448,157 +422,7 @@
       to { transform: translateX(-50%) scale(1.08) rotate(3deg); }
     }
 
-    /* EXTRA GAME 1: CATCH FALLING STARS & GIFTS */
-    .catch-arena {
-      position: relative;
-      width: 100%;
-      height: 230px;
-      background: linear-gradient(180deg, #fff0f4, #ffe4ec);
-      border-radius: 18px;
-      border: 1px solid rgba(225, 29, 72, 0.18);
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .falling-item {
-      position: absolute;
-      top: -36px;
-      font-size: 28px;
-      cursor: pointer;
-      padding: 4px;
-      transition: transform 0.1s;
-    }
-
-    .falling-item:active {
-      transform: scale(1.3);
-    }
-
-    .score-pill {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    /* EXTRA GAME 2: TRIVIA CARDS */
-    .trivia-card {
-      background: #fff;
-      border: 1px solid rgba(225, 29, 72, 0.16);
-      border-radius: 18px;
-      padding: 18px 14px;
-      margin-bottom: 16px;
-    }
-
-    .trivia-q {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: var(--text);
-    }
-
-    .trivia-options {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .trivia-opt {
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(225, 29, 72, 0.22);
-      background: #fff5f7;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
-    }
-
-    .trivia-opt:active {
-      transform: scale(0.98);
-      background: #ffe4ec;
-    }
-
-    /* EXTRA GAME 3: POP BUBBLES */
-    .bubble-arena {
-      position: relative;
-      width: 100%;
-      height: 225px;
-      background: radial-gradient(circle at top, #fff7fa, #ffe4ec);
-      border-radius: 18px;
-      border: 1px solid rgba(225, 29, 72, 0.18);
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .pop-bubble {
-      position: absolute;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(251,113,133,0.55));
-      border: 1.5px solid rgba(225, 29, 72, 0.35);
-      box-shadow: inset 0 -4px 10px rgba(225, 29, 72, 0.15);
-      cursor: pointer;
-      transition: transform 0.12s;
-    }
-
-    .pop-bubble:active {
-      transform: scale(1.25);
-    }
-
-    /* EXTRA GAME 4: SPIN THE WHEEL */
-    .wheel-wrap {
-      position: relative;
-      width: 180px;
-      height: 180px;
-      margin: 8px auto 16px;
-    }
-
-    .wheel-pointer {
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 24px;
-      z-index: 5;
-    }
-
-    .wheel-disc {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: conic-gradient(
-        #fb7185 0deg 90deg,
-        #fbbf24 90deg 180deg,
-        #c084fc 180deg 270deg,
-        #38bdf8 270deg 360deg
-      );
-      border: 4px solid #fff;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
-      transition: transform 2.4s cubic-bezier(0.15, 0.85, 0.25, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .wheel-hub {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #fff;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-    }
-
-    /* SCREEN 11: FINAL LETTER */
+    /* SCREEN 7: FINAL LETTER */
     .letter-paper {
       background: #fffdf9;
       border: 1px solid #f3e5d8;
@@ -735,21 +559,20 @@
   <!-- Background floating hearts -->
   <div class="bg-hearts" id="bgHearts"></div>
 
-  <!-- Looping Highlight Audio Element -->
-  <audio id="bgMusic" preload="auto"></audio>
+  <!-- Looping Audio Element -->
+  <audio id="bgMusic" src="https://files.catbox.moe/eyppp3.mp3" loop preload="auto"></audio>
 
-  <!-- Music Indicator Pill + Track Switcher -->
+  <!-- Music Indicator Pill -->
   <div class="music-pill" id="musicPill" onclick="toggleMusic(event)">
     <div class="bars"><span></span><span></span><span></span></div>
-    <span id="musicLabel">Song 1</span>
-    <button class="track-switch-btn" onclick="nextTrack(event)" title="Next Song">Next ♪</button>
+    <span id="musicLabel">Tap for Song</span>
   </div>
 
   <div class="app-card" id="mainCard">
 
     <!-- STEP 1: SECRET PIN LOCK -->
     <div class="screen active" id="screen1">
-      <div class="step-badge">Locked Surprise • 1/11</div>
+      <div class="step-badge">Locked Surprise • 1/6</div>
       <div class="handwriting" id="titleName">Hey Craft ✨</div>
       <p class="sub" id="pinHint">Enter our 4-digit secret code to unlock your birthday surprise (Hint: 1234)</p>
       <div class="pin-dots" id="pinDots">
@@ -776,7 +599,7 @@
 
     <!-- STEP 2: SCRATCH CARD PUZZLE -->
     <div class="screen" id="screen2">
-      <div class="step-badge">Puzzle 2/11 • Scratch It</div>
+      <div class="step-badge">Puzzle 2/6 • Scratch It</div>
       <h2>Rub the card with your finger</h2>
       <p class="sub">There is a hidden message waiting underneath.</p>
       <div class="scratch-wrap">
@@ -788,7 +611,7 @@
 
     <!-- STEP 3: MINI MEMORY MATCH GAME -->
     <div class="screen" id="screen3">
-      <div class="step-badge">Puzzle 3/11 • Memory Match</div>
+      <div class="step-badge">Puzzle 3/6 • Memory Match</div>
       <h2>Match all 4 pairs</h2>
       <p class="sub">Tap two cards at a time to unlock our memories.</p>
       <div class="memory-grid" id="memoryGrid"></div>
@@ -796,7 +619,7 @@
 
     <!-- STEP 4: POLAROID MEMORIES -->
     <div class="screen" id="screen4">
-      <div class="step-badge">Memories • 4/11</div>
+      <div class="step-badge">Memories • 4/6</div>
       <h2>Little moments with you</h2>
       <p class="sub">Tap the photo to flip through our snapshots.</p>
       <div class="polaroid-box" onclick="nextMemory()">
@@ -808,7 +631,7 @@
 
     <!-- STEP 5: HOLD HEART PUZZLE -->
     <div class="screen" id="screen5">
-      <div class="step-badge">Puzzle 5/11 • Heart Charge</div>
+      <div class="step-badge">Puzzle 5/6 • Heart Charge</div>
       <h2>Press & hold the heart</h2>
       <p class="sub">Fill the meter to 100% to light your birthday candle.</p>
       <div class="hold-circle" id="holdHeart">❤️</div>
@@ -820,7 +643,7 @@
 
     <!-- STEP 6: MAKE A WISH & BLOW CANDLE -->
     <div class="screen" id="screen6">
-      <div class="step-badge">Wish Time • 6/11</div>
+      <div class="step-badge">Wish Time • 6/6</div>
       <h2>Close your eyes & make a wish</h2>
       <p class="sub">Tap the flame to blow out the candle!</p>
       <div class="cake-stage">
@@ -830,52 +653,8 @@
       <p class="sub" id="wishText">Tap the fire above the cake ✨</p>
     </div>
 
-    <!-- EXTRA GAME 7: CATCH FALLING STARS & GIFTS -->
+    <!-- STEP 7: FINAL HEARTFELT LETTER -->
     <div class="screen" id="screen7">
-      <div class="step-badge">Bonus Game 7/11 • Star Catch</div>
-      <h2>Catch 12 falling stars & gifts</h2>
-      <p class="sub">Tap the drifting items before they slip past!</p>
-      <div class="score-pill" id="catchScoreText">Caught: 0 / 12</div>
-      <div class="catch-arena" id="catchArena"></div>
-    </div>
-
-    <!-- EXTRA GAME 8: TRIVIA CARDS -->
-    <div class="screen" id="screen8">
-      <div class="step-badge">Bonus Game 8/11 • Vibe Check</div>
-      <h2 id="triviaStepTitle">Friendship Trivia (1/3)</h2>
-      <p class="sub" id="triviaFeedback">Pick whichever fits best!</p>
-      <div class="trivia-card">
-        <div class="trivia-q" id="triviaQuestion">Loading...</div>
-        <div class="trivia-options" id="triviaOptions"></div>
-      </div>
-    </div>
-
-    <!-- EXTRA GAME 9: POP BUBBLES -->
-    <div class="screen" id="screen9">
-      <div class="step-badge">Bonus Game 9/11 • Bubble Pop</div>
-      <h2>Pop 14 celebration bubbles</h2>
-      <p class="sub">Tap the floating bubbles to charge the party meter.</p>
-      <div class="score-pill" id="bubbleScoreText">Popped: 0 / 14</div>
-      <div class="bubble-arena" id="bubbleArena"></div>
-    </div>
-
-    <!-- EXTRA GAME 10: SPIN THE WHEEL -->
-    <div class="screen" id="screen10">
-      <div class="step-badge">Bonus Game 10/11 • Lucky Wheel</div>
-      <h2>Spin for your birthday title</h2>
-      <p class="sub" id="wheelResultText">Tap spin to see what you unlock!</p>
-      <div class="wheel-wrap">
-        <div class="wheel-pointer">▼</div>
-        <div class="wheel-disc" id="wheelDisc">
-          <div class="wheel-hub">SPIN</div>
-        </div>
-      </div>
-      <button class="btn" id="spinWheelBtn" onclick="spinWheel()">Spin the Wheel 🎡</button>
-      <button class="btn" id="afterWheelBtn" style="display:none;" onclick="goToScreen(11)">Open Final Letter →</button>
-    </div>
-
-    <!-- STEP 11: FINAL HEARTFELT LETTER -->
-    <div class="screen" id="screen11">
       <div class="step-badge">Happy Birthday 🎉</div>
       <div class="handwriting" id="finalHeading">Happy Birthday, Craft!</div>
       <p class="sub">Read this slowly...</p>
@@ -902,18 +681,13 @@
 
   <script>
     /* ============================================================
-       CUSTOMIZE HERE — Edit songs, highlight start/end times, PIN, photos & letter
+       CUSTOMIZE HERE — Edit your name, PIN, photos, and letter
        ============================================================ */
     const CONFIG = {
       recipientName: "Craft",
       secretPin: "1234",
       pinHintText: "Enter our 4-digit secret code (Hint: 1234)",
-      // Best-part loop windows (in seconds) for each song link
-      tracks: [
-        { name: "Track 1", url: "https://files.catbox.moe/0lbphq.mp3", startSec: 32, loopLenSec: 38 },
-        { name: "Track 2", url: "https://files.catbox.moe/knen2i.mp3", startSec: 38, loopLenSec: 40 },
-        { name: "Track 3", url: "https://files.catbox.moe/f2t1w8.mp3", startSec: 28, loopLenSec: 38 }
-      ],
+      songUrl: "https://files.catbox.moe/eyppp3.mp3",
       scratchSecret: "Happy Birthday Bestie! 🥹💗",
       memories: [
         {
@@ -928,29 +702,6 @@
           img: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80",
           caption: "Here's to a million more birthdays together 🎂"
         }
-      ],
-      trivia: [
-        {
-          q: "What makes our vibe unmatched?",
-          opts: ["Zero filter & full chaos 😂", "Always on the same wavelength ✨", "Both 100% 💯"],
-          reply: "Fact verified! 💯"
-        },
-        {
-          q: "Pick a birthday celebration mood:",
-          opts: ["Late-night music & talks 🎧", "Surprise treats & laughs 🎂", "Cosmic starlight mode 🌌"],
-          reply: "Great choice! ✨"
-        },
-        {
-          q: "Ready for the big galaxy & portrait surprise?",
-          opts: ["Born ready 🚀", "Show me already ✨"],
-          reply: "Almost there! 🎉"
-        }
-      ],
-      wheelPrizes: [
-        "Main Character Energy ✨",
-        "Unlimited Good Vibes 🌈",
-        "VIP Birthday Royalty 👑",
-        "Cosmic Starlight Legend 🌟"
       ],
       letterText: `Dear Craft,
 
@@ -971,94 +722,40 @@ Always cheering for you ❤️`
     document.getElementById("finalHeading").textContent = `Happy Birthday, ${CONFIG.recipientName}!`;
     document.getElementById("finalLetter").textContent = CONFIG.letterText;
 
-    // Multi-Song Best-Part Looper
+    // Setup Looping Music on First Interaction
     const bgMusic = document.getElementById("bgMusic");
     const musicPill = document.getElementById("musicPill");
     const musicLabel = document.getElementById("musicLabel");
+    bgMusic.src = CONFIG.songUrl;
+    bgMusic.loop = true;
 
-    let currentTrackIdx = 0;
     let musicStarted = false;
-
-    function applyTrack(idx, shouldPlay) {
-      currentTrackIdx = ((idx % CONFIG.tracks.length) + CONFIG.tracks.length) % CONFIG.tracks.length;
-      const track = CONFIG.tracks[currentTrackIdx];
-      bgMusic.src = track.url;
-      musicLabel.textContent = track.name;
-
-      const onLoaded = () => {
-        const safeStart = Math.min(track.startSec || 0, Math.max(0, (bgMusic.duration || 60) - 8));
-        bgMusic.currentTime = safeStart;
-        if (shouldPlay) {
-          bgMusic.play().then(() => {
-            musicStarted = true;
-            musicPill.classList.add("playing");
-          }).catch(() => {});
-        }
-        bgMusic.removeEventListener("loadedmetadata", onLoaded);
-      };
-      bgMusic.addEventListener("loadedmetadata", onLoaded);
-      bgMusic.load();
-    }
-
-    // Loop back to the highlight startSec so the best part stays in rotation
-    bgMusic.addEventListener("timeupdate", () => {
-      const track = CONFIG.tracks[currentTrackIdx];
-      if (!track || bgMusic.paused) return;
-      const endSec = (track.startSec || 0) + (track.loopLenSec || 40);
-      if (bgMusic.currentTime >= endSec) {
-        bgMusic.currentTime = track.startSec || 0;
-      }
-    });
-
-    bgMusic.addEventListener("ended", () => {
-      const track = CONFIG.tracks[currentTrackIdx];
-      bgMusic.currentTime = track ? (track.startSec || 0) : 0;
-      bgMusic.play().catch(() => {});
-    });
-
-    applyTrack(0, false);
 
     function startMusicAutomatically() {
       if (!musicStarted) {
-        musicStarted = true;
-        const track = CONFIG.tracks[currentTrackIdx];
-        if (track && bgMusic.readyState >= 1 && bgMusic.currentTime < (track.startSec || 0)) {
-          bgMusic.currentTime = track.startSec || 0;
-        }
         bgMusic.play().then(() => {
+          musicStarted = true;
           musicPill.classList.add("playing");
+          musicLabel.textContent = "Playing Loop";
         }).catch(() => {});
       }
     }
 
-    function nextTrack(e) {
-      e.stopPropagation();
-      applyTrack(currentTrackIdx + 1, true);
-    }
-
-    // Tap sparkles + first tap song trigger
-    const sparkleGlyphs = ["✨", "💗", "⭐", "🌸"];
-    document.addEventListener("pointerdown", (e) => {
-      startMusicAutomatically();
-      const sp = document.createElement("span");
-      sp.className = "tap-sparkle";
-      sp.textContent = sparkleGlyphs[Math.floor(Math.random() * sparkleGlyphs.length)];
-      sp.style.left = e.clientX + "px";
-      sp.style.top = e.clientY + "px";
-      document.body.appendChild(sp);
-      setTimeout(() => sp.remove(), 650);
-    });
+    // Any first tap/click anywhere on the screen starts the looping song
+    document.addEventListener("pointerdown", startMusicAutomatically, { once: true });
 
     function toggleMusic(e) {
       e.stopPropagation();
       if (bgMusic.paused) {
-        musicStarted = true;
         bgMusic.play().then(() => {
+          musicStarted = true;
           musicPill.classList.add("playing");
+          musicLabel.textContent = "Playing Loop";
         }).catch(() => {});
       } else {
         bgMusic.pause();
         musicPill.classList.remove("playing");
+        musicLabel.textContent = "Paused";
       }
     }
 
@@ -1075,21 +772,12 @@ Always cheering for you ❤️`
       bgHearts.appendChild(span);
     }
 
-    let catchLoopId = null;
-    let bubbleLoopId = null;
-
     function goToScreen(num) {
-      if (catchLoopId) { clearInterval(catchLoopId); catchLoopId = null; }
-      if (bubbleLoopId) { clearInterval(bubbleLoopId); bubbleLoopId = null; }
-
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById("screen" + num).classList.add("active");
       if (num === 2) initScratch();
       if (num === 3) initMemoryGame();
       if (num === 4) loadMemory(0);
-      if (num === 7) initCatchGame();
-      if (num === 8) initTriviaGame();
-      if (num === 9) initBubbleGame();
     }
 
     /* --- STEP 1: PIN LOGIC --- */
@@ -1127,7 +815,6 @@ Always cheering for you ❤️`
     function initScratch() {
       const canvas = document.getElementById("scratchCanvas");
       const ctx = canvas.getContext("2d");
-      ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = "#f43f5e";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#ffffff";
@@ -1264,155 +951,9 @@ Always cheering for you ❤️`
     function blowCandle() {
       const flame = document.getElementById("candleFlame");
       flame.classList.add("out");
-      document.getElementById("wishText").textContent = "Wish made! Bonus games unlocking... ✨";
+      document.getElementById("wishText").textContent = "Wish made! Opening your letter... ✨";
       launchConfetti();
-      setTimeout(() => goToScreen(7), 1000);
-    }
-
-    /* --- EXTRA GAME 7: CATCH FALLING STARS & GIFTS --- */
-    function initCatchGame() {
-      const arena = document.getElementById("catchArena");
-      const scoreEl = document.getElementById("catchScoreText");
-      arena.innerHTML = "";
-      let caught = 0;
-      const goal = 12;
-      scoreEl.textContent = `Caught: 0 / ${goal}`;
-
-      const items = ["⭐", "🎁", "💖", "✨"];
-
-      function spawnItem() {
-        if (caught >= goal) return;
-        const el = document.createElement("div");
-        el.className = "falling-item";
-        el.textContent = items[Math.floor(Math.random() * items.length)];
-        el.style.left = (10 + Math.random() * 78) + "%";
-        arena.appendChild(el);
-
-        let y = -36;
-        const speed = 2.1 + Math.random() * 1.4;
-        const fallTick = setInterval(() => {
-          y += speed;
-          el.style.top = y + "px";
-          if (y > 235) {
-            clearInterval(fallTick);
-            el.remove();
-          }
-        }, 20);
-
-        el.onpointerdown = (e) => {
-          e.stopPropagation();
-          clearInterval(fallTick);
-          el.remove();
-          caught++;
-          scoreEl.textContent = `Caught: ${Math.min(caught, goal)} / ${goal}`;
-          if (caught >= goal) {
-            clearInterval(catchLoopId);
-            arena.innerHTML = "";
-            launchConfetti();
-            setTimeout(() => goToScreen(8), 650);
-          }
-        };
-      }
-
-      spawnItem();
-      catchLoopId = setInterval(spawnItem, 620);
-    }
-
-    /* --- EXTRA GAME 8: TRIVIA CARDS --- */
-    let triviaIdx = 0;
-    function initTriviaGame() {
-      triviaIdx = 0;
-      renderTriviaStep();
-    }
-    function renderTriviaStep() {
-      const data = CONFIG.trivia[triviaIdx];
-      document.getElementById("triviaStepTitle").textContent = `Friendship Trivia (${triviaIdx + 1}/${CONFIG.trivia.length})`;
-      document.getElementById("triviaQuestion").textContent = data.q;
-      document.getElementById("triviaFeedback").textContent = "Pick whichever fits best!";
-
-      const optsBox = document.getElementById("triviaOptions");
-      optsBox.innerHTML = "";
-      data.opts.forEach((optText) => {
-        const btn = document.createElement("button");
-        btn.className = "trivia-opt";
-        btn.textContent = optText;
-        btn.onclick = () => {
-          document.getElementById("triviaFeedback").textContent = data.reply;
-          setTimeout(() => {
-            if (triviaIdx < CONFIG.trivia.length - 1) {
-              triviaIdx++;
-              renderTriviaStep();
-            } else {
-              goToScreen(9);
-            }
-          }, 550);
-        };
-        optsBox.appendChild(btn);
-      });
-    }
-
-    /* --- EXTRA GAME 9: POP BUBBLES --- */
-    function initBubbleGame() {
-      const arena = document.getElementById("bubbleArena");
-      const scoreEl = document.getElementById("bubbleScoreText");
-      arena.innerHTML = "";
-      let popped = 0;
-      const goal = 14;
-      scoreEl.textContent = `Popped: 0 / ${goal}`;
-
-      function spawnBubble() {
-        if (popped >= goal || arena.children.length > 7) return;
-        const b = document.createElement("div");
-        b.className = "pop-bubble";
-        b.style.left = (8 + Math.random() * 80) + "%";
-        b.style.top = (12 + Math.random() * 72) + "%";
-        arena.appendChild(b);
-
-        const lifeTimeout = setTimeout(() => {
-          if (b.parentNode) b.remove();
-        }, 2200);
-
-        b.onpointerdown = (e) => {
-          e.stopPropagation();
-          clearTimeout(lifeTimeout);
-          b.remove();
-          popped++;
-          scoreEl.textContent = `Popped: ${Math.min(popped, goal)} / ${goal}`;
-          if (popped >= goal) {
-            clearInterval(bubbleLoopId);
-            arena.innerHTML = "";
-            launchConfetti();
-            setTimeout(() => goToScreen(10), 650);
-          }
-        };
-      }
-
-      for (let i = 0; i < 4; i++) spawnBubble();
-      bubbleLoopId = setInterval(spawnBubble, 450);
-    }
-
-    /* --- EXTRA GAME 10: SPIN THE WHEEL --- */
-    let wheelSpinning = false;
-    let currentWheelDeg = 0;
-    function spinWheel() {
-      if (wheelSpinning) return;
-      wheelSpinning = true;
-      document.getElementById("spinWheelBtn").disabled = true;
-
-      const prizeIdx = Math.floor(Math.random() * CONFIG.wheelPrizes.length);
-      const extraSpins = 360 * 5 + prizeIdx * 90 + 45;
-      currentWheelDeg += extraSpins;
-
-      const disc = document.getElementById("wheelDisc");
-      disc.style.transform = `rotate(${currentWheelDeg}deg)`;
-
-      setTimeout(() => {
-        document.getElementById("wheelResultText").textContent = `Unlocked: ${CONFIG.wheelPrizes[prizeIdx]}!`;
-        document.getElementById("spinWheelBtn").style.display = "none";
-        document.getElementById("afterWheelBtn").style.display = "block";
-        launchConfetti();
-        wheelSpinning = false;
-      }, 2450);
+      setTimeout(() => goToScreen(7), 1100);
     }
 
     /* --- CONFETTI --- */
@@ -1529,6 +1070,7 @@ Always cheering for you ❤️`
             offCanvas.width = sampleW;
             offCanvas.height = sampleH;
 
+            // If image is wide/sideways, rotate 90deg so face is upright
             if (sWidth > sHeight * 1.15) {
               offCanvas.width = sampleH;
               offCanvas.height = sampleW;
@@ -1562,12 +1104,15 @@ Always cheering for you ❤️`
                 const a = imgData[idx + 3];
                 if (a < 128) continue;
 
+                // Convert to perceptual grayscale
                 let lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                // Boost contrast around midpoint
                 lum = ((lum / 255 - 0.5) * GALAXY_CONFIG.contrastBoost + 0.5) * 255;
                 lum = Math.max(0, Math.min(255, lum));
 
                 if (lum < GALAXY_CONFIG.darkCutoff) continue;
 
+                // Soft circular vignette mask for clean portrait edges
                 const nx = (x / finalW) * 2 - 1;
                 const ny = -((y / finalH) * 2 - 1);
                 const edgeDist = Math.sqrt(nx * nx * 0.9 + ny * ny * 0.75);
@@ -1584,6 +1129,7 @@ Always cheering for you ❤️`
                   col.lerpColors(cLow, cMid, normB / 0.65);
                 }
 
+                // Scale portrait cleanly to fit screen
                 const worldScale = isMobile ? 6.4 : 7.2;
                 candidates.push({
                   x: nx * worldScale,
@@ -1601,6 +1147,7 @@ Always cheering for you ❤️`
               return;
             }
 
+            // Sort brightest dots first so key facial details always get particles
             candidates.sort((a, b) => b.brightness - a.brightness);
 
             const result = new Array(targetCount);
@@ -2060,4 +1607,4 @@ Always cheering for you ❤️`
     // NEW SCENE END
   </script>
 </body>
-</html>
+  </html>
