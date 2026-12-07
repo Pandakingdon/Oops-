@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Craft ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Three.js for WebGL Particle Galaxy & Portrait Morph -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg-1: #fff5f7;
+      --bg-2: #ffe4ec;
+      --card: rgba(255, 255, 255, 0.88);
+      --accent: #e11d48;
+      --accent-soft: #fda4af;
+      --text: #27151b;
+      --muted: #7a5260;
+      --shadow: 0 18px 40px rgba(225, 29, 72, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(145deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    /* Floating subtle hearts background */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -30px;
+      font-size: 16px;
+      opacity: 0.25;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.3; }
+      85% { opacity: 0.25; }
+      100% { transform: translateY(-108vh) rotate(25deg); opacity: 0; }
+    }
+
+    /* Music floating pill */
+    .music-pill {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(225, 29, 72, 0.2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      cursor: pointer;
+    }
+
+    .bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .bars span {
+      width: 2.5px;
+      background: var(--accent);
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.2s;
+    }
+
+    .music-pill.playing .bars span:nth-child(1) { animation: eq 0.6s infinite alternate; }
+    .music-pill.playing .bars span:nth-child(2) { animation: eq 0.4s 0.2s infinite alternate; }
+    .music-pill.playing .bars span:nth-child(3) { animation: eq 0.7s 0.1s infinite alternate; }
+
+    @keyframes eq {
+      from { height: 3px; }
+      to { height: 12px; }
+    }
+
+    /* Main Container */
+    .app-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 410px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: transform 0.3s ease, opacity 0.6s ease;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: #ffe4ec;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1, h2 {
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .handwriting {
+      font-family: 'Caveat', cursive;
+      font-size: 32px;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    p.sub {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 16px;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(225, 29, 72, 0.25);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      margin-top: 10px;
+      background: #fff0f4;
+      color: var(--accent);
+      border: 1px solid rgba(225, 29, 72, 0.25);
+      box-shadow: none;
+    }
+
+    /* SCREEN 1: PIN LOCK */
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-soft);
+      transition: all 0.2s;
+    }
+
+    .pin-dot.filled {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.15);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    .key {
+      height: 54px;
+      border-radius: 16px;
+      border: 1px solid rgba(225, 29, 72, 0.12);
+      background: #fff;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .key:active {
+      background: #ffe4ec;
+      transform: scale(0.94);
+    }
+
+    .shake {
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    /* SCREEN 2: SCRATCH CARD */
+    .scratch-wrap {
+      position: relative;
+      width: 270px;
+      height: 150px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      background: #fff0f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      border: 2px dashed var(--accent-soft);
+    }
+
+    .scratch-secret {
+      font-family: 'Caveat', cursive;
+      font-size: 28px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    /* SCREEN 3: MEMORY MATCH PUZZLE */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .m-card {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      color: #fff;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(225, 29, 72, 0.18);
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .m-card.flipped, .m-card.matched {
+      background: #fff;
+      border: 2px solid #fda4af;
+      transform: rotateY(180deg);
+    }
+
+    .m-card span {
+      display: none;
+      transform: rotateY(180deg);
+    }
+
+    .m-card.flipped span, .m-card.matched span {
+      display: block;
+    }
+
+    /* SCREEN 4: POLAROID SWIPE STACK */
+    .polaroid-box {
+      background: #fff;
+      padding: 12px 12px 22px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.09);
+      margin-bottom: 18px;
+      transform: rotate(-1.5deg);
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid-box img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #ffe4ec;
+      display: block;
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 25px;
+      margin-top: 12px;
+      color: var(--text);
+    }
+
+    /* SCREEN 5: HOLD HEART TO UNLOCK */
+    .hold-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #ffe4ec;
+      margin: 10px auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .hold-circle.holding {
+      transform: scale(1.12);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #ffe4ec;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    /* SCREEN 6: CANDLE BLOW */
+    .cake-stage {
+      font-size: 64px;
+      margin: 12px 0;
+      position: relative;
+      display: inline-block;
+    }
+
+    .flame {
+      font-size: 28px;
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: flicker 0.35s infinite alternate;
+      cursor: pointer;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+      transition: all 0.4s ease;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(0.95) rotate(-3deg); }
+      to { transform: translateX(-50%) scale(1.08) rotate(3deg); }
+    }
+
+    /* SCREEN 7: FINAL LETTER */
+    .letter-paper {
+      background: #fffdf9;
+      border: 1px solid #f3e5d8;
+      border-radius: 18px;
+      padding: 20px 18px;
+      text-align: left;
+      max-height: 290px;
+      overflow-y: auto;
+      line-height: 1.7;
+      font-size: 14.5px;
+      color: #3b232a;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.03);
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      top: -10px;
+      z-index: 99;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(720deg); }
+    }
+
+    /* // NEW SCENE START (Styles for Galaxy & Portrait Finale) */
+    #galaxyFinaleOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #020205;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.1s ease;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #galaxyFinaleOverlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #galaxyCanvasContainer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #galaxyFlash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 224, 150, 0.95) 0%, rgba(255, 160, 60, 0.45) 45%, rgba(0, 0, 0, 0) 80%);
+      opacity: 0;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      transition: opacity 0.25s ease-out;
+    }
+
+    #rotateHintPopup {
+      position: absolute;
+      bottom: 13%;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(15, 14, 28, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 215, 130, 0.35);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), 0 0 24px rgba(138, 92, 246, 0.28);
+      color: #fff7e6;
+      padding: 12px 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      white-space: nowrap;
+    }
+
+    #rotateHintPopup.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .swipe-hand-icon {
+      display: inline-block;
+      font-size: 20px;
+      animation: swipeHintGesture 1.35s ease-in-out infinite;
+    }
+
+    @keyframes swipeHintGesture {
+      0%, 100% { transform: translateX(-5px) rotate(-10deg); }
+      50% { transform: translateX(7px) rotate(12deg); }
+    }
+
+    #portraitCaptionBanner {
+      position: absolute;
+      bottom: 7%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.4s ease;
+      width: 90%;
+    }
+
+    #portraitCaptionBanner.visible {
+      opacity: 1;
+    }
+
+    #portraitCaptionBanner .gold-script {
+      font-family: 'Caveat', cursive;
+      font-size: 34px;
+      color: #ffcf70;
+      text-shadow: 0 0 18px rgba(255, 175, 65, 0.6);
+    }
+    /* // NEW SCENE END */
+  </style>
+</head>
+<body>
+
+  <!-- Background floating hearts -->
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <!-- Looping Audio Element -->
+  <audio id="bgMusic" src="https://files.catbox.moe/eyppp3.mp3" loop preload="auto" crossorigin="anonymous"></audio>
+
+  <!-- Music Indicator Pill -->
+  <div class="music-pill" id="musicPill" onclick="toggleMusic(event)">
+    <div class="bars"><span></span><span></span><span></span></div>
+    <span id="musicLabel">Tap for Song</span>
+  </div>
+
+  <div class="app-card" id="mainCard">
+
+    <!-- STEP 1: SECRET PIN LOCK -->
+    <div class="screen active" id="screen1">
+      <div class="step-badge">Locked Surprise • 1/6</div>
+      <div class="handwriting" id="titleName">Hey Craft ✨</div>
+      <p class="sub" id="pinHint">Enter our 4-digit secret code to unlock your birthday surprise (Hint: 1234)</p>
+      <div class="pin-dots" id="pinDots">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+      <div class="keypad">
+        <button class="key" onclick="pressKey('1')">1</button>
+        <button class="key" onclick="pressKey('2')">2</button>
+        <button class="key" onclick="pressKey('3')">3</button>
+        <button class="key" onclick="pressKey('4')">4</button>
+        <button class="key" onclick="pressKey('5')">5</button>
+        <button class="key" onclick="pressKey('6')">6</button>
+        <button class="key" onclick="pressKey('7')">7</button>
+        <button class="key" onclick="pressKey('8')">8</button>
+        <button class="key" onclick="pressKey('9')">9</button>
+        <button class="key" onclick="clearPin()">⌫</button>
+        <button class="key" onclick="pressKey('0')">0</button>
+        <button class="key" onclick="checkPin()">✓</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: SCRATCH CARD PUZZLE -->
+    <div class="screen" id="screen2">
+      <div class="step-badge">Puzzle 2/6 • Scratch It</div>
+      <h2>Rub the card with your finger</h2>
+      <p class="sub">There is a hidden message waiting underneath.</p>
+      <div class="scratch-wrap">
+        <div class="scratch-secret" id="scratchMessage">You are my favorite person! 💗</div>
+        <canvas id="scratchCanvas" width="270" height="150"></canvas>
+      </div>
+      <button class="btn" id="scratchNextBtn" style="display:none;" onclick="goToScreen(3)">Next Puzzle →</button>
+    </div>
+
+    <!-- STEP 3: MINI MEMORY MATCH GAME -->
+    <div class="screen" id="screen3">
+      <div class="step-badge">Puzzle 3/6 • Memory Match</div>
+      <h2>Match all 4 pairs</h2>
+      <p class="sub">Tap two cards at a time to unlock our memories.</p>
+      <div class="memory-grid" id="memoryGrid"></div>
+    </div>
+
+    <!-- STEP 4: POLAROID MEMORIES -->
+    <div class="screen" id="screen4">
+      <div class="step-badge">Memories • 4/6</div>
+      <h2>Little moments with you</h2>
+      <p class="sub">Tap the photo to flip through our snapshots.</p>
+      <div class="polaroid-box" onclick="nextMemory()">
+        <img id="memImg" src="" alt="Memory" />
+        <div class="polaroid-caption" id="memCap">Loading...</div>
+      </div>
+      <button class="btn" onclick="nextMemory()" id="memBtn">Next Photo (1/3) →</button>
+    </div>
+
+    <!-- STEP 5: HOLD HEART PUZZLE -->
+    <div class="screen" id="screen5">
+      <div class="step-badge">Puzzle 5/6 • Heart Charge</div>
+      <h2>Press & hold the heart</h2>
+      <p class="sub">Fill the meter to 100% to light your birthday candle.</p>
+      <div class="hold-circle" id="holdHeart">❤️</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="holdFill"></div>
+      </div>
+      <p class="sub" id="holdStatus">Keep holding...</p>
+    </div>
+
+    <!-- STEP 6: MAKE A WISH & BLOW CANDLE -->
+    <div class="screen" id="screen6">
+      <div class="step-badge">Wish Time • 6/6</div>
+      <h2>Close your eyes & make a wish</h2>
+      <p class="sub">Tap the flame to blow out the candle!</p>
+      <div class="cake-stage">
+        <div class="flame" id="candleFlame" onclick="blowCandle()">🔥</div>
+        🎂
+      </div>
+      <p class="sub" id="wishText">Tap the fire above the cake ✨</p>
+    </div>
+
+    <!-- STEP 7: FINAL HEARTFELT LETTER -->
+    <div class="screen" id="screen7">
+      <div class="step-badge">Happy Birthday 🎉</div>
+      <div class="handwriting" id="finalHeading">Happy Birthday, Craft!</div>
+      <p class="sub">Read this slowly...</p>
+      <div class="letter-paper" id="finalLetter"></div>
+      <button class="btn" onclick="startGalaxyFinale()">One Last Surprise ✨</button>
+      <button class="btn btn-secondary" onclick="launchConfetti()">Celebrate Again 🎊</button>
+    </div>
+
+  </div>
+
+  <!-- // NEW SCENE START (HTML Overlay for Galaxy & Portrait Finale) -->
+  <div id="galaxyFinaleOverlay">
+    <div id="galaxyCanvasContainer"></div>
+    <div id="galaxyFlash"></div>
+    <div id="rotateHintPopup">
+      <span class="swipe-hand-icon">👆</span>
+      <span>Rotate it fast!</span>
+    </div>
+    <div id="portraitCaptionBanner">
+      <div class="gold-script" id="portraitGoldTitle">Written in the stars ✨</div>
+    </div>
+  </div>
+  <!-- // NEW SCENE END -->
+
+  <script>
+    /* ============================================================
+       CUSTOMIZE HERE — Edit your name, PIN, song highlight, and letter
+       ============================================================ */
+    const CONFIG = {
+      recipientName: "Craft",
+      secretPin: "1234",
+      pinHintText: "Enter our 4-digit secret code (Hint: 1234)",
+      songUrl: "https://files.catbox.moe/eyppp3.mp3",
+      songStartSec: 42,         // Starts right at the melodic hook (0:42) instead of slow intro
+      songLoopEndSec: 118,      // Loops seamlessly back to the hook at 1:58 so energy stays high
+      songFinaleDropSec: 74,    // Jumps to the emotional climax drop (1:14) when Galaxy opens
+      scratchSecret: "Happy Birthday Bestie! 🥹💗",
+      memories: [
+        {
+          img: "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&q=80",
+          caption: "Day one of our crazy friendship ✨"
+        },
+        {
+          img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80",
+          caption: "Laughing until our stomachs hurt 😂"
+        },
+        {
+          img: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80",
+          caption: "Here's to a million more birthdays together 🎂"
+        }
+      ],
+      letterText: `Dear Craft,
+
+Happy Birthday! I wanted to make something with my own hands instead of sending a normal text message.
+
+Thank you for every late-night talk, every random laugh, and for always being there when things get tough. You make ordinary days feel special just by being yourself.
+
+May this year bring you everything you've been wishing for—peace, big wins, and endless happiness.
+
+Always cheering for you ❤️`
+    };
+    /* ============================================================ */
+
+    // Apply initial config
+    document.getElementById("titleName").textContent = `Hey ${CONFIG.recipientName} ✨`;
+    document.getElementById("pinHint").textContent = CONFIG.pinHintText;
+    document.getElementById("scratchMessage").textContent = CONFIG.scratchSecret;
+    document.getElementById("finalHeading").textContent = `Happy Birthday, ${CONFIG.recipientName}!`;
+    document.getElementById("finalLetter").textContent = CONFIG.letterText;
+
+    // Setup Smart Best-Part Looping Music & Beat Pulse
+    const bgMusic = document.getElementById("bgMusic");
+    const musicPill = document.getElementById("musicPill");
+    const musicLabel = document.getElementById("musicLabel");
+    bgMusic.src = CONFIG.songUrl;
+    bgMusic.loop = true;
+
+    let musicStarted = false;
+    let initialSeekDone = false;
+    let audioCtx = null;
+    let analyser = null;
+    let freqData = null;
+
+    function setupAudioBeatAnalyser() {
+      if (audioCtx) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        const srcNode = audioCtx.createMediaElementSource(bgMusic);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 64;
+        srcNode.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+      } catch (e) {}
+    }
+
+    function getMusicBeatEnergy() {
+      if (!analyser || !freqData || bgMusic.paused) return 0;
+      analyser.getByteFrequencyData(freqData);
+      let sum = 0;
+      for (let i = 0; i < 6; i++) sum += freqData[i];
+      return (sum / (6 * 255));
+    }
+
+    function seekToBestPart(targetSec) {
+      if (!bgMusic.duration || isNaN(bgMusic.duration)) return;
+      if (targetSec < bgMusic.duration - 4) {
+        bgMusic.currentTime = targetSec;
+      }
+    }
+
+    bgMusic.addEventListener("loadedmetadata", () => {
+      if (!initialSeekDone) {
+        seekToBestPart(CONFIG.songStartSec);
+        initialSeekDone = true;
+      }
+    });
+
+    // Keep the loop locked onto the best highlight section of the song
+    bgMusic.addEventListener("timeupdate", () => {
+      if (!bgMusic.duration || isNaN(bgMusic.duration)) return;
+      const loopEnd = Math.min(CONFIG.songLoopEndSec, bgMusic.duration - 0.5);
+      if (loopEnd > CONFIG.songStartSec + 10 && bgMusic.currentTime >= loopEnd) {
+        bgMusic.currentTime = CONFIG.songStartSec;
+      }
+    });
+
+    function startMusicAutomatically() {
+      if (!musicStarted) {
+        setupAudioBeatAnalyser();
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        if (!initialSeekDone && bgMusic.readyState >= 1) {
+          seekToBestPart(CONFIG.songStartSec);
+          initialSeekDone = true;
+        }
+        bgMusic.play().then(() => {
+          musicStarted = true;
+          musicPill.classList.add("playing");
+          musicLabel.textContent = "Playing Best Part";
+        }).catch(() => {});
+      }
+    }
+
+    // Any first tap/click anywhere on the screen starts the looping song
+    document.addEventListener("pointerdown", startMusicAutomatically, { once: true });
+
+    function toggleMusic(e) {
+      e.stopPropagation();
+      setupAudioBeatAnalyser();
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      if (bgMusic.paused) {
+        if (!initialSeekDone && bgMusic.readyState >= 1) {
+          seekToBestPart(CONFIG.songStartSec);
+          initialSeekDone = true;
+        }
+        bgMusic.play().then(() => {
+          musicStarted = true;
+          musicPill.classList.add("playing");
+          musicLabel.textContent = "Playing Best Part";
+        }).catch(() => {});
+      } else {
+        bgMusic.pause();
+        musicPill.classList.remove("playing");
+        musicLabel.textContent = "Paused";
+      }
+    }
+
+    // Floating background hearts
+    const bgHearts = document.getElementById("bgHearts");
+    const heartIcons = ["💗", "✨", "🌸", "💖"];
+    for (let i = 0; i < 14; i++) {
+      const span = document.createElement("span");
+      span.className = "bg-heart";
+      span.textContent = heartIcons[i % heartIcons.length];
+      span.style.left = Math.random() * 100 + "%";
+      span.style.animationDuration = (7 + Math.random() * 7) + "s";
+      span.style.animationDelay = (Math.random() * 5) + "s";
+      bgHearts.appendChild(span);
+    }
+
+    function goToScreen(num) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById("screen" + num).classList.add("active");
+      if (num === 2) initScratch();
+      if (num === 3) initMemoryGame();
+      if (num === 4) loadMemory(0);
+    }
+
+    /* --- STEP 1: PIN LOGIC --- */
+    let enteredPin = "";
+    function updateDots() {
+      const dots = document.querySelectorAll(".pin-dot");
+      dots.forEach((d, idx) => d.classList.toggle("filled", idx < enteredPin.length));
+    }
+    function pressKey(n) {
+      startMusicAutomatically();
+      if (enteredPin.length < 4) {
+        enteredPin += n;
+        updateDots();
+        if (enteredPin.length === 4) setTimeout(checkPin, 180);
+      }
+    }
+    function clearPin() {
+      enteredPin = enteredPin.slice(0, -1);
+      updateDots();
+    }
+    function checkPin() {
+      if (enteredPin === CONFIG.secretPin) {
+        launchConfetti();
+        goToScreen(2);
+      } else {
+        const card = document.getElementById("mainCard");
+        card.classList.add("shake");
+        setTimeout(() => card.classList.remove("shake"), 350);
+        enteredPin = "";
+        updateDots();
+      }
+    }
+
+    /* --- STEP 2: SCRATCH CARD --- */
+    function initScratch() {
+      const canvas = document.getElementById("scratchCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#f43f5e";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "600 16px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Scratch Here ✨", canvas.width / 2, canvas.height / 2 + 6);
+
+      let isDrawing = false;
+      let strokes = 0;
+
+      function scratch(e) {
+        if (!isDrawing) return;
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const x = (clientX - rect.left) * (canvas.width / rect.width);
+        const y = (clientY - rect.top) * (canvas.height / rect.height);
+
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+        strokes++;
+        if (strokes > 28) {
+          document.getElementById("scratchNextBtn").style.display = "block";
+        }
+      }
+
+      canvas.onpointerdown = (e) => { isDrawing = true; scratch(e); };
+      canvas.onpointermove = scratch;
+      window.onpointerup = () => { isDrawing = false; };
+    }
+
+    /* --- STEP 3: MEMORY MATCH --- */
+    function initMemoryGame() {
+      const grid = document.getElementById("memoryGrid");
+      grid.innerHTML = "";
+      const emojis = ["🎂", "🎁", "🧸", "💌", "🎂", "🎁", "🧸", "💌"]
+        .sort(() => Math.random() - 0.5);
+
+      let flipped = [];
+      let matchedCount = 0;
+
+      emojis.forEach((emoji) => {
+        const card = document.createElement("div");
+        card.className = "m-card";
+        card.innerHTML = `<span>${emoji}</span>`;
+        card.onclick = () => {
+          if (card.classList.contains("flipped") || card.classList.contains("matched") || flipped.length === 2) return;
+          card.classList.add("flipped");
+          flipped.push({ card, emoji });
+
+          if (flipped.length === 2) {
+            if (flipped[0].emoji === flipped[1].emoji) {
+              flipped[0].card.classList.add("matched");
+              flipped[1].card.classList.add("matched");
+              flipped = [];
+              matchedCount++;
+              if (matchedCount === 4) {
+                launchConfetti();
+                setTimeout(() => goToScreen(4), 700);
+              }
+            } else {
+              setTimeout(() => {
+                flipped[0].card.classList.remove("flipped");
+                flipped[1].card.classList.remove("flipped");
+                flipped = [];
+              }, 650);
+            }
+          }
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    /* --- STEP 4: POLAROID MEMORIES --- */
+    let currentMem = 0;
+    function loadMemory(idx) {
+      const item = CONFIG.memories[idx];
+      document.getElementById("memImg").src = item.img;
+      document.getElementById("memCap").textContent = item.caption;
+      const btn = document.getElementById("memBtn");
+      if (idx < CONFIG.memories.length - 1) {
+        btn.textContent = `Next Photo (${idx + 1}/${CONFIG.memories.length}) →`;
+      } else {
+        btn.textContent = "Continue to Heart Puzzle →";
+      }
+    }
+    function nextMemory() {
+      if (currentMem < CONFIG.memories.length - 1) {
+        currentMem++;
+        loadMemory(currentMem);
+      } else {
+        goToScreen(5);
+      }
+    }
+
+    /* --- STEP 5: HOLD HEART --- */
+    const holdHeart = document.getElementById("holdHeart");
+    const holdFill = document.getElementById("holdFill");
+    const holdStatus = document.getElementById("holdStatus");
+    let holdProgress = 0;
+    let holdTimer = null;
+
+    function startHold(e) {
+      e.preventDefault();
+      holdHeart.classList.add("holding");
+      holdTimer = setInterval(() => {
+        holdProgress += 4;
+        holdFill.style.width = holdProgress + "%";
+        holdStatus.textContent = `Charging love... ${Math.min(holdProgress, 100)}%`;
+        if (holdProgress >= 100) {
+          clearInterval(holdTimer);
+          launchConfetti();
+          goToScreen(6);
+        }
+      }, 60);
+    }
+
+    function endHold() {
+      holdHeart.classList.remove("holding");
+      clearInterval(holdTimer);
+      if (holdProgress < 100) {
+        holdProgress = 0;
+        holdFill.style.width = "0%";
+        holdStatus.textContent = "Don't let go! Hold until 100%";
+      }
+    }
+
+    holdHeart.addEventListener("pointerdown", startHold);
+    window.addEventListener("pointerup", endHold);
+
+    /* --- STEP 6: BLOW CANDLE --- */
+    function blowCandle() {
+      const flame = document.getElementById("candleFlame");
+      flame.classList.add("out");
+      document.getElementById("wishText").textContent = "Wish made! Opening your letter... ✨";
+      launchConfetti();
+      setTimeout(() => goToScreen(7), 1100);
+    }
+
+    /* --- CONFETTI --- */
+    function launchConfetti() {
+      const colors = ["#e11d48", "#fb7185", "#f59e0b", "#ec4899", "#8b5cf6"];
+      for (let i = 0; i < 45; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = (1.8 + Math.random() * 1.8) + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3600);
+      }
+    }
+
+    // NEW SCENE START
+    /* =========================================================================
+       FINALE CONFIGURATION — Tweak particle count, speed threshold, and colours
+       ========================================================================= */
+    const GALAXY_CONFIG = {
+      portraitUrl: "https://files.catbox.moe/0nyv3d.jpg",
+      cropCenter: true,                   // Crops center of screenshot/photo to focus on subject
+      cropTopRatio: 0.18,                 // Top crop start (skips status/header bar if screenshot)
+      cropBottomRatio: 0.76,              // Bottom crop end (skips bottom bar if screenshot)
+      mobileParticles: 5200,              // Smooth 60fps particle count on phones/tablets
+      desktopParticles: 8000,             // Max particle count on desktop
+      spinThreshold: 0.14,                // Angular velocity needed to trigger auto-spin (lower = easier)
+      hidePopupVelocity: 0.06,            // Angular velocity at which "Rotate it fast!" hides
+      autoSpinDurationSec: 2.6,           // Duration of high-speed cosmic spin before morphing
+      morphDurationSec: 3.1,              // Duration of swirl morph into the portrait
+      gridSpacingPx: 8,                   // Portrait sampling density (smaller = sharper face)
+      contrastBoost: 1.55,                // Contrast multiplier for crisp facial features
+      darkCutoff: 24,                     // Skip pixels darker than this (0-255) for clean black bg
+      galaxyColors: {
+        core: "#fff5d6",                  // Warm white-gold galactic center
+        innerGold: "#ffb84d",             // Golden inner arms
+        midPinkPurple: "#b84dff",         // Vibrant purple-pink spiral midtones
+        outerBlue: "#3b82f6"              // Deep cosmic blue outer arms
+      },
+      portraitColors: {
+        highlight: "#ffe49e",             // Brightest portrait dots (warm pale gold)
+        midtone: "#ff9e2c",               // Midtone portrait dots (rich amber-gold)
+        shadow: "#b84a08"                 // Subtle deep orange-amber edge dots
+      },
+      captionText: `Happy Birthday, ${CONFIG.recipientName} ✨`
+    };
+
+    let galaxyInitialized = false;
+
+    function startGalaxyFinale() {
+      startMusicAutomatically();
+      // Jump straight to the emotional climax drop of the song for the galaxy reveal
+      seekToBestPart(CONFIG.songFinaleDropSec);
+
+      const overlay = document.getElementById("galaxyFinaleOverlay");
+      const mainCard = document.getElementById("mainCard");
+      document.getElementById("portraitGoldTitle").textContent = GALAXY_CONFIG.captionText;
+
+      mainCard.style.opacity = "0";
+      mainCard.style.transform = "scale(0.95)";
+      overlay.classList.add("active");
+
+      if (!galaxyInitialized) {
+        galaxyInitialized = true;
+        initThreeGalaxyScene();
+      }
+    }
+
+    function initThreeGalaxyScene() {
+      const container = document.getElementById("galaxyCanvasContainer");
+      const popup = document.getElementById("rotateHintPopup");
+      const flashEl = document.getElementById("galaxyFlash");
+      const captionEl = document.getElementById("portraitCaptionBanner");
+
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768;
+      const PARTICLE_COUNT = isMobile ? GALAXY_CONFIG.mobileParticles : GALAXY_CONFIG.desktopParticles;
+
+      // 1. Renderer, Scene & Camera
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: false,
+        powerPreference: "high-performance"
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setClearColor(0x020205, 1);
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x020205, 0.012);
+
+      const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 250);
+      const baseCamZ = isMobile ? 25 : 21;
+      camera.position.set(0, 8.5, baseCamZ);
+      camera.lookAt(0, 0, 0);
+
+      // 2. Sample Portrait Image into Dot-Matrix Targets
+      function loadPortraitTargets(url, targetCount) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.crossOrigin = "Anonymous";
+          img.onload = () => {
+            const offCanvas = document.createElement("canvas");
+            const ctx = offCanvas.getContext("2d");
+
+            const sampleW = 340;
+            const sy = GALAXY_CONFIG.cropCenter ? Math.round(img.height * GALAXY_CONFIG.cropTopRatio) : 0;
+            const sHeight = GALAXY_CONFIG.cropCenter
+              ? Math.max(40, Math.round(img.height * (GALAXY_CONFIG.cropBottomRatio - GALAXY_CONFIG.cropTopRatio)))
+              : img.height;
+            const sx = 0;
+            const sWidth = img.width;
+
+            const aspect = sHeight / sWidth;
+            const sampleH = Math.round(sampleW * aspect);
+            offCanvas.width = sampleW;
+            offCanvas.height = sampleH;
+
+            // If image is wide/sideways, rotate 90deg so face is upright
+            if (sWidth > sHeight * 1.15) {
+              offCanvas.width = sampleH;
+              offCanvas.height = sampleW;
+              ctx.save();
+              ctx.translate(offCanvas.width / 2, offCanvas.height / 2);
+              ctx.rotate(-Math.PI / 2);
+              ctx.drawImage(img, sx, sy, sWidth, sHeight, -sampleW / 2, -sampleH / 2, sampleW, sampleH);
+              ctx.restore();
+            } else {
+              ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, sampleW, sampleH);
+            }
+
+            const finalW = offCanvas.width;
+            const finalH = offCanvas.height;
+            const finalAspect = finalH / finalW;
+            const imgData = ctx.getImageData(0, 0, finalW, finalH).data;
+
+            const step = Math.max(2, Math.round(GALAXY_CONFIG.gridSpacingPx * (finalW / 760)));
+            const candidates = [];
+
+            const cHigh = new THREE.Color(GALAXY_CONFIG.portraitColors.highlight);
+            const cMid = new THREE.Color(GALAXY_CONFIG.portraitColors.midtone);
+            const cLow = new THREE.Color(GALAXY_CONFIG.portraitColors.shadow);
+
+            for (let y = 0; y < finalH; y += step) {
+              for (let x = 0; x < finalW; x += step) {
+                const idx = (y * finalW + x) * 4;
+                const r = imgData[idx];
+                const g = imgData[idx + 1];
+                const b = imgData[idx + 2];
+                const a = imgData[idx + 3];
+                if (a < 128) continue;
+
+                // Convert to perceptual grayscale
+                let lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                // Boost contrast around midpoint
+                lum = ((lum / 255 - 0.5) * GALAXY_CONFIG.contrastBoost + 0.5) * 255;
+                lum = Math.max(0, Math.min(255, lum));
+
+                if (lum < GALAXY_CONFIG.darkCutoff) continue;
+
+                // Soft circular vignette mask for clean portrait edges
+                const nx = (x / finalW) * 2 - 1;
+                const ny = -((y / finalH) * 2 - 1);
+                const edgeDist = Math.sqrt(nx * nx * 0.9 + ny * ny * 0.75);
+                if (edgeDist > 1.08) continue;
+                const edgeFade = Math.max(0, 1 - Math.pow(edgeDist / 1.08, 4));
+
+                const normB = (lum / 255) * edgeFade;
+                if (normB < 0.08) continue;
+
+                const col = new THREE.Color();
+                if (normB > 0.65) {
+                  col.lerpColors(cMid, cHigh, (normB - 0.65) / 0.35);
+                } else {
+                  col.lerpColors(cLow, cMid, normB / 0.65);
+                }
+
+                // Scale portrait cleanly to fit screen
+                const worldScale = isMobile ? 6.4 : 7.2;
+                candidates.push({
+                  x: nx * worldScale,
+                  y: ny * worldScale * finalAspect + 0.4,
+                  z: (normB - 0.5) * 0.9,
+                  size: 0.48 + normB * 1.35,
+                  brightness: 0.45 + normB * 0.95,
+                  color: col
+                });
+              }
+            }
+
+            if (candidates.length < 150) {
+              resolve(generateFallbackHeartPortrait(targetCount));
+              return;
+            }
+
+            // Sort brightest dots first so key facial details always get particles
+            candidates.sort((a, b) => b.brightness - a.brightness);
+
+            const result = new Array(targetCount);
+            for (let i = 0; i < targetCount; i++) {
+              const src = candidates[i % candidates.length];
+              const isDuplicate = i >= candidates.length;
+              result[i] = {
+                x: src.x + (isDuplicate ? (Math.random() - 0.5) * 0.06 : 0),
+                y: src.y + (isDuplicate ? (Math.random() - 0.5) * 0.06 : 0),
+                z: src.z + (isDuplicate ? (Math.random() - 0.5) * 0.08 : 0),
+                size: isDuplicate ? src.size * 0.72 : src.size,
+                brightness: isDuplicate ? src.brightness * 0.65 : src.brightness,
+                color: src.color
+              };
+            }
+            resolve(result);
+          };
+
+          img.onerror = () => {
+            resolve(generateFallbackHeartPortrait(targetCount));
+          };
+
+          img.src = url;
+        });
+      }
+
+      function generateFallbackHeartPortrait(count) {
+        const arr = new Array(count);
+        const cHigh = new THREE.Color(GALAXY_CONFIG.portraitColors.highlight);
+        const cMid = new THREE.Color(GALAXY_CONFIG.portraitColors.midtone);
+        for (let i = 0; i < count; i++) {
+          const t = Math.random() * Math.PI * 2;
+          const fill = Math.pow(Math.random(), 0.45);
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+          const col = new THREE.Color().lerpColors(cMid, cHigh, fill);
+          arr[i] = {
+            x: (hx / 16) * 5.6 * fill,
+            y: (hy / 16) * 5.6 * fill + 0.6,
+            z: (Math.random() - 0.5) * 0.6,
+            size: 0.6 + fill * 1.1,
+            brightness: 0.55 + fill * 0.75,
+            color: col
+          };
+        }
+        return arr;
+      }
+
+      // 3. Build Spiral Galaxy + Nebula Dust + Background Starfield
+      const galaxyGroup = new THREE.Group();
+      scene.add(galaxyGroup);
+
+      const bgStarCount = isMobile ? 700 : 1300;
+      const bgGeo = new THREE.BufferGeometry();
+      const bgPos = new Float32Array(bgStarCount * 3);
+      for (let i = 0; i < bgStarCount; i++) {
+        const r = 32 + Math.random() * 65;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        bgPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        bgPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        bgPos[i * 3 + 2] = r * Math.cos(phi);
+      }
+      bgGeo.setAttribute("position", new THREE.BufferAttribute(bgPos, 3));
+      const bgMat = new THREE.PointsMaterial({
+        color: 0xcbd5e1,
+        size: 0.24,
+        transparent: true,
+        opacity: 0.55,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const bgStars = new THREE.Points(bgGeo, bgMat);
+      scene.add(bgStars);
+
+      const geometry = new THREE.BufferGeometry();
+      const startPositions = new Float32Array(PARTICLE_COUNT * 3);
+      const targetPositions = new Float32Array(PARTICLE_COUNT * 3);
+      const startColors = new Float32Array(PARTICLE_COUNT * 3);
+      const targetColors = new Float32Array(PARTICLE_COUNT * 3);
+      const startSizes = new Float32Array(PARTICLE_COUNT);
+      const targetSizes = new Float32Array(PARTICLE_COUNT);
+      const randomSeeds = new Float32Array(PARTICLE_COUNT * 3);
+
+      const cCore = new THREE.Color(GALAXY_CONFIG.galaxyColors.core);
+      const cGold = new THREE.Color(GALAXY_CONFIG.galaxyColors.innerGold);
+      const cPurple = new THREE.Color(GALAXY_CONFIG.galaxyColors.midPinkPurple);
+      const cBlue = new THREE.Color(GALAXY_CONFIG.galaxyColors.outerBlue);
+
+      const arms = 4;
+      const maxRadius = 11.5;
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const radiusRatio = Math.pow(Math.random(), 1.65);
+        const radius = radiusRatio * maxRadius;
+        const armIndex = i % arms;
+        const branchAngle = (armIndex / arms) * Math.PI * 2;
+        const spinAngle = radius * 0.68;
+
+        const spread = Math.pow(radiusRatio, 1.15) * 1.45 + 0.18;
+        const randomX = (Math.random() - 0.5) * spread * (Math.random() < 0.5 ? 1 : -1);
+        const randomY = (Math.random() - 0.5) * (0.55 * (1 - radiusRatio * 0.65) + 0.12);
+        const randomZ = (Math.random() - 0.5) * spread * (Math.random() < 0.5 ? 1 : -1);
+
+        const gx = Math.cos(branchAngle + spinAngle) * radius + randomX;
+        const gy = randomY;
+        const gz = Math.sin(branchAngle + spinAngle) * radius + randomZ;
+
+        startPositions[i * 3] = gx;
+        startPositions[i * 3 + 1] = gy;
+        startPositions[i * 3 + 2] = gz;
+
+        const col = new THREE.Color();
+        if (radiusRatio < 0.16) {
+          col.lerpColors(cCore, cGold, radiusRatio / 0.16);
+        } else if (radiusRatio < 0.52) {
+          col.lerpColors(cGold, cPurple, (radiusRatio - 0.16) / 0.36);
+        } else {
+          col.lerpColors(cPurple, cBlue, (radiusRatio - 0.52) / 0.48);
+        }
+        col.multiplyScalar(0.8 + Math.random() * 0.45);
+
+        startColors[i * 3] = col.r;
+        startColors[i * 3 + 1] = col.g;
+        startColors[i * 3 + 2] = col.b;
+
+        startSizes[i] = (1.0 - radiusRatio * 0.45) * (0.7 + Math.random() * 0.95);
+
+        randomSeeds[i * 3] = Math.random();
+        randomSeeds[i * 3 + 1] = (Math.random() - 0.5) * 2.0;
+        randomSeeds[i * 3 + 2] = Math.random() * Math.PI * 2;
+      }
+
+      geometry.setAttribute("position", new THREE.BufferAttribute(startPositions, 3));
+      geometry.setAttribute("aTargetPos", new THREE.BufferAttribute(targetPositions, 3));
+      geometry.setAttribute("aStartColor", new THREE.BufferAttribute(startColors, 3));
+      geometry.setAttribute("aTargetColor", new THREE.BufferAttribute(targetColors, 3));
+      geometry.setAttribute("aStartSize", new THREE.BufferAttribute(startSizes, 1));
+      geometry.setAttribute("aTargetSize", new THREE.BufferAttribute(targetSizes, 1));
+      geometry.setAttribute("aSeeds", new THREE.BufferAttribute(randomSeeds, 3));
+
+      const shaderMaterial = new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uMorph: { value: 0 },
+          uSpinBoost: { value: 0 },
+          uBeatPulse: { value: 0 },
+          uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+          uFadeIn: { value: 0 }
+        },
+        vertexShader: `
+          attribute vec3 aTargetPos;
+          attribute vec3 aStartColor;
+          attribute vec3 aTargetColor;
+          attribute float aStartSize;
+          attribute float aTargetSize;
+          attribute vec3 aSeeds;
+
+          uniform float uTime;
+          uniform float uMorph;
+          uniform float uSpinBoost;
+          uniform float uBeatPulse;
+          uniform float uPixelRatio;
+
+          varying vec3 vColor;
+          varying float vAlpha;
+
+          float easeInOutCubic(float t) {
+            return t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) / 2.0;
+          }
+
+          void main() {
+            float stagger = aSeeds.x * 0.32;
+            float localT = clamp((uMorph - stagger) / (1.0 - stagger), 0.0, 1.0);
+            float eased = easeInOutCubic(localT);
+
+            float arcAngle = sin(eased * 3.14159265) * (2.6 + aSeeds.y * 1.4) * (1.0 - eased * 0.35);
+            float c = cos(arcAngle);
+            float s = sin(arcAngle);
+
+            vec3 mixedPos = mix(position, aTargetPos, eased);
+            float swirlAmp = sin(eased * 3.14159265) * 2.4;
+            vec3 rotatedSwirl = vec3(
+              mixedPos.x * c - mixedPos.y * s,
+              mixedPos.x * s + mixedPos.y * c,
+              mixedPos.z + sin(eased * 3.14159265) * aSeeds.y * 2.5
+            );
+            vec3 finalPos = mix(mixedPos, rotatedSwirl, swirlAmp * 0.38);
+
+            float shimmerPhase = uTime * 2.6 + aSeeds.z;
+            float portraitShimmer = sin(shimmerPhase) * 0.035 * eased;
+            finalPos.x += portraitShimmer;
+            finalPos.y += cos(shimmerPhase * 0.9) * 0.035 * eased;
+
+            vec4 mvPosition = modelViewMatrix * vec4(finalPos, 1.0);
+            gl_Position = projectionMatrix * mvPosition;
+
+            float baseSize = mix(aStartSize, aTargetSize, eased);
+            float spinGlow = 1.0 + (uSpinBoost + uBeatPulse * 0.35) * 0.55 * (1.0 - eased);
+            float twinkle = 1.0 + sin(uTime * 3.2 + aSeeds.z) * (0.14 + 0.16 * eased) + uBeatPulse * 0.18 * eased;
+
+            gl_PointSize = (baseSize * spinGlow * twinkle * 34.0 * uPixelRatio) / max(1.0, -mvPosition.z);
+
+            vec3 col = mix(aStartColor, aTargetColor, eased);
+            col += vec3(0.25, 0.18, 0.32) * uSpinBoost * (1.0 - eased);
+            col *= (0.9 + 0.22 * sin(shimmerPhase) * eased + uBeatPulse * 0.15);
+
+            vColor = col;
+            vAlpha = 0.88 + 0.12 * sin(shimmerPhase);
+          }
+        `,
+        fragmentShader: `
+          uniform float uFadeIn;
+          varying vec3 vColor;
+          varying float vAlpha;
+
+          void main() {
+            vec2 uv = gl_PointCoord - vec2(0.5);
+            float dist = length(uv);
+            if (dist > 0.5) discard;
+
+            float core = smoothstep(0.5, 0.05, dist);
+            float glow = pow(1.0 - dist * 2.0, 2.2);
+            float alpha = (core * 0.65 + glow * 0.65) * vAlpha * uFadeIn;
+
+            gl_FragColor = vec4(vColor, alpha);
+          }
+        `,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+      const particleSystem = new THREE.Points(geometry, shaderMaterial);
+      galaxyGroup.add(particleSystem);
+
+      const coreCanvas = document.createElement("canvas");
+      coreCanvas.width = 128;
+      coreCanvas.height = 128;
+      const cCtx = coreCanvas.getContext("2d");
+      const grad = cCtx.createRadialGradient(64, 64, 2, 64, 64, 62);
+      grad.addColorStop(0, "rgba(255, 245, 220, 0.9)");
+      grad.addColorStop(0.25, "rgba(255, 180, 90, 0.42)");
+      grad.addColorStop(0.6, "rgba(155, 80, 255, 0.14)");
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      cCtx.fillStyle = grad;
+      cCtx.fillRect(0, 0, 128, 128);
+
+      const coreTex = new THREE.CanvasTexture(coreCanvas);
+      const coreSprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: coreTex,
+          blending: THREE.AdditiveBlending,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false
+        })
+      );
+      coreSprite.scale.set(9.5, 9.5, 1);
+      galaxyGroup.add(coreSprite);
+
+      loadPortraitTargets(GALAXY_CONFIG.portraitUrl, PARTICLE_COUNT).then((targets) => {
+        const tPos = geometry.attributes.aTargetPos.array;
+        const tCol = geometry.attributes.aTargetColor.array;
+        const tSize = geometry.attributes.aTargetSize.array;
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const item = targets[i];
+          tPos[i * 3] = item.x;
+          tPos[i * 3 + 1] = item.y;
+          tPos[i * 3 + 2] = item.z;
+
+          tCol[i * 3] = item.color.r;
+          tCol[i * 3 + 1] = item.color.g;
+          tCol[i * 3 + 2] = item.color.b;
+
+          tSize[i] = item.size;
+        }
+        geometry.attributes.aTargetPos.needsUpdate = true;
+        geometry.attributes.aTargetColor.needsUpdate = true;
+        geometry.attributes.aTargetSize.needsUpdate = true;
+      });
+
+      let state = "INTERACTIVE";
+      let isDragging = false;
+      let prevX = 0;
+      let prevY = 0;
+
+      let rotY = 0;
+      let rotX = 0.25;
+      let velY = 0.0045;
+      let velX = 0;
+
+      let stateTimer = 0;
+      let flashTriggered = false;
+
+      setTimeout(() => {
+        if (state === "INTERACTIVE") popup.classList.add("visible");
+      }, 950);
+
+      function onPointerDown(e) {
+        if (state !== "INTERACTIVE") return;
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      }
+
+      function onPointerMove(e) {
+        if (!isDragging || state !== "INTERACTIVE") return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX;
+        prevY = e.clientY;
+
+        velY = dx * 0.0085;
+        velX = dy * 0.0045;
+
+        rotY += velY;
+        rotX = Math.max(-0.55, Math.min(0.85, rotX + velX));
+
+        const speed = Math.hypot(velY, velX);
+        if (speed > GALAXY_CONFIG.hidePopupVelocity) {
+          popup.classList.remove("visible");
+        }
+        if (speed >= GALAXY_CONFIG.spinThreshold) {
+          triggerAutoSpin(velY >= 0 ? 1 : -1);
+        }
+      }
+
+      function onPointerUp() {
+        isDragging = false;
+      }
+
+      const domElem = renderer.domElement;
+      domElem.addEventListener("pointerdown", onPointerDown);
+      window.addEventListener("pointermove", onPointerMove);
+      window.addEventListener("pointerup", onPointerUp);
+
+      let spinDirection = 1;
+      function triggerAutoSpin(dir) {
+        if (state !== "INTERACTIVE") return;
+        state = "AUTOSPIN";
+        stateTimer = 0;
+        isDragging = false;
+        spinDirection = dir || 1;
+        popup.classList.remove("visible");
+      }
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        shaderMaterial.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
+      });
+
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const elapsed = clock.getElapsedTime();
+        const beatEnergy = getMusicBeatEnergy();
+
+        shaderMaterial.uniforms.uTime.value = elapsed;
+        shaderMaterial.uniforms.uBeatPulse.value += (beatEnergy - shaderMaterial.uniforms.uBeatPulse.value) * 0.2;
+        shaderMaterial.uniforms.uFadeIn.value = Math.min(1.0, shaderMaterial.uniforms.uFadeIn.value + dt * 0.9);
+
+        if (state === "INTERACTIVE") {
+          if (!isDragging) {
+            rotY += velY;
+            rotX += velX;
+            rotX = Math.max(-0.55, Math.min(0.85, rotX));
+
+            velY = velY * 0.965 + 0.0042 * 0.035;
+            velX *= 0.94;
+          }
+
+          const speed = Math.hypot(velY, velX);
+          const spinRatio = Math.min(1.0, speed / GALAXY_CONFIG.spinThreshold);
+          shaderMaterial.uniforms.uSpinBoost.value += (spinRatio * 0.65 - shaderMaterial.uniforms.uSpinBoost.value) * 0.1;
+          coreSprite.scale.setScalar(9.5 + beatEnergy * 2.2);
+
+          const targetZ = baseCamZ - spinRatio * 2.4;
+          camera.position.z += (targetZ - camera.position.z) * 0.08;
+          camera.position.y += (8.5 - spinRatio * 2.2 - camera.position.y) * 0.08;
+          camera.lookAt(0, 0, 0);
+
+          galaxyGroup.rotation.y = rotY;
+          galaxyGroup.rotation.x = rotX;
+        }
+        else if (state === "AUTOSPIN") {
+          stateTimer += dt;
+          const progress = Math.min(1.0, stateTimer / GALAXY_CONFIG.autoSpinDurationSec);
+
+          const accelSpeed = (0.16 + Math.pow(progress, 1.8) * 0.65) * spinDirection;
+          rotY += accelSpeed;
+          rotX += (0 - rotX) * 0.06;
+
+          galaxyGroup.rotation.y = rotY;
+          galaxyGroup.rotation.x = rotX;
+
+          shaderMaterial.uniforms.uSpinBoost.value = 0.5 + progress * 1.4;
+          coreSprite.scale.setScalar(9.5 + progress * 6.5);
+          coreSprite.material.opacity = 0.85 + progress * 0.15;
+
+          camera.position.z += ((baseCamZ - 4.2) - camera.position.z) * 0.05;
+          camera.position.y += (0 - camera.position.y) * 0.06;
+          camera.lookAt(0, 0, 0);
+
+          if (progress >= 1.0) {
+            state = "MORPHING";
+            stateTimer = 0;
+          }
+        }
+        else if (state === "MORPHING") {
+          stateTimer += dt;
+          const morphProgress = Math.min(1.0, stateTimer / GALAXY_CONFIG.morphDurationSec);
+
+          const shortestAngle = Math.atan2(Math.sin(rotY), Math.cos(rotY));
+          rotY = shortestAngle * (1.0 - Math.pow(morphProgress, 0.65));
+          rotX *= (1.0 - morphProgress);
+
+          galaxyGroup.rotation.y = rotY;
+          galaxyGroup.rotation.x = rotX;
+
+          shaderMaterial.uniforms.uMorph.value = morphProgress;
+          shaderMaterial.uniforms.uSpinBoost.value = (1.0 - morphProgress) * 1.5;
+
+          coreSprite.material.opacity = Math.max(0, 0.9 * (1.0 - morphProgress * 1.35));
+
+          camera.position.y += (0 - camera.position.y) * 0.1;
+          camera.position.z += ((isMobile ? 21.5 : 18.5) - camera.position.z) * 0.06;
+          camera.lookAt(0, 0, 0);
+
+          if (morphProgress > 0.84 && !flashTriggered) {
+            flashTriggered = true;
+            flashEl.style.opacity = "0.95";
+            setTimeout(() => {
+              flashEl.style.transition = "opacity 1.3s ease-out";
+              flashEl.style.opacity = "0";
+            }, 90);
+          }
+
+          if (morphProgress >= 1.0) {
+            state = "PORTRAIT";
+            galaxyGroup.rotation.set(0, 0, 0);
+            captionEl.classList.add("visible");
+          }
+        }
+        else if (state === "PORTRAIT") {
+          galaxyGroup.rotation.y = Math.sin(elapsed * 0.65) * 0.045;
+          galaxyGroup.rotation.x = Math.cos(elapsed * 0.5) * 0.025;
+        }
+
+        bgStars.rotation.y = elapsed * 0.015;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    }
+    // NEW SCENE END
+  </script>
+</body>
+</html>
