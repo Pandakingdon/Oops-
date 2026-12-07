@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Three.js for WebGL Particle Galaxy & Portrait Morph -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
       --bg-1: #fff5f7;
@@ -69,7 +71,7 @@
       position: fixed;
       top: 14px;
       right: 14px;
-      z-index: 50;
+      z-index: 120;
       background: rgba(255, 255, 255, 0.9);
       border: 1px solid rgba(225, 29, 72, 0.2);
       padding: 8px 14px;
@@ -122,7 +124,7 @@
       padding: 26px 22px;
       box-shadow: var(--shadow);
       text-align: center;
-      transition: transform 0.3s ease;
+      transition: transform 0.3s ease, opacity 0.6s ease;
     }
 
     .step-badge {
@@ -189,6 +191,14 @@
 
     .btn:active {
       transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      margin-top: 10px;
+      background: #fff0f4;
+      color: var(--accent);
+      border: 1px solid rgba(225, 29, 72, 0.25);
+      box-shadow: none;
     }
 
     /* SCREEN 1: PIN LOCK */
@@ -419,7 +429,7 @@
       border-radius: 18px;
       padding: 20px 18px;
       text-align: left;
-      max-height: 320px;
+      max-height: 290px;
       overflow-y: auto;
       line-height: 1.7;
       font-size: 14.5px;
@@ -442,6 +452,106 @@
     @keyframes fall {
       to { transform: translateY(105vh) rotate(720deg); }
     }
+
+    /* // NEW SCENE START (Styles for Galaxy & Portrait Finale) */
+    #galaxyFinaleOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #020205;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.1s ease;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #galaxyFinaleOverlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #galaxyCanvasContainer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #galaxyFlash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 224, 150, 0.95) 0%, rgba(255, 160, 60, 0.45) 45%, rgba(0, 0, 0, 0) 80%);
+      opacity: 0;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      transition: opacity 0.25s ease-out;
+    }
+
+    #rotateHintPopup {
+      position: absolute;
+      bottom: 13%;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(15, 14, 28, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 215, 130, 0.35);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), 0 0 24px rgba(138, 92, 246, 0.28);
+      color: #fff7e6;
+      padding: 12px 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      white-space: nowrap;
+    }
+
+    #rotateHintPopup.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .swipe-hand-icon {
+      display: inline-block;
+      font-size: 20px;
+      animation: swipeHintGesture 1.35s ease-in-out infinite;
+    }
+
+    @keyframes swipeHintGesture {
+      0%, 100% { transform: translateX(-5px) rotate(-10deg); }
+      50% { transform: translateX(7px) rotate(12deg); }
+    }
+
+    #portraitCaptionBanner {
+      position: absolute;
+      bottom: 7%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.4s ease;
+      width: 90%;
+    }
+
+    #portraitCaptionBanner.visible {
+      opacity: 1;
+    }
+
+    #portraitCaptionBanner .gold-script {
+      font-family: 'Caveat', cursive;
+      font-size: 34px;
+      color: #ffcf70;
+      text-shadow: 0 0 18px rgba(255, 175, 65, 0.6);
+    }
+    /* // NEW SCENE END */
   </style>
 </head>
 <body>
@@ -450,7 +560,7 @@
   <div class="bg-hearts" id="bgHearts"></div>
 
   <!-- Looping Audio Element -->
-  <audio id="bgMusic" src="https://files.catbox.moe/61yrv0.mp3" loop preload="auto"></audio>
+  <audio id="bgMusic" src="https://files.catbox.moe/eyppp3.mp3" loop preload="auto"></audio>
 
   <!-- Music Indicator Pill -->
   <div class="music-pill" id="musicPill" onclick="toggleMusic(event)">
@@ -549,10 +659,25 @@
       <div class="handwriting" id="finalHeading">Happy Birthday, Craft!</div>
       <p class="sub">Read this slowly...</p>
       <div class="letter-paper" id="finalLetter"></div>
-      <button class="btn" onclick="launchConfetti()">Celebrate Again 🎊</button>
+      <button class="btn" onclick="startGalaxyFinale()">One Last Surprise ✨</button>
+      <button class="btn btn-secondary" onclick="launchConfetti()">Celebrate Again 🎊</button>
     </div>
 
   </div>
+
+  <!-- // NEW SCENE START (HTML Overlay for Galaxy & Portrait Finale) -->
+  <div id="galaxyFinaleOverlay">
+    <div id="galaxyCanvasContainer"></div>
+    <div id="galaxyFlash"></div>
+    <div id="rotateHintPopup">
+      <span class="swipe-hand-icon">👆</span>
+      <span>Rotate it fast!</span>
+    </div>
+    <div id="portraitCaptionBanner">
+      <div class="gold-script" id="portraitGoldTitle">Written in the stars ✨</div>
+    </div>
+  </div>
+  <!-- // NEW SCENE END -->
 
   <script>
     /* ============================================================
@@ -562,7 +687,7 @@
       recipientName: "Craft",
       secretPin: "1234",
       pinHintText: "Enter our 4-digit secret code (Hint: 1234)",
-      songUrl: "https://files.catbox.moe/61yrv0.mp3",
+      songUrl: "https://files.catbox.moe/eyppp3.mp3",
       scratchSecret: "Happy Birthday Bestie! 🥹💗",
       memories: [
         {
@@ -844,6 +969,642 @@ Always cheering for you ❤️`
         setTimeout(() => c.remove(), 3600);
       }
     }
+
+    // NEW SCENE START
+    /* =========================================================================
+       FINALE CONFIGURATION — Tweak particle count, speed threshold, and colours
+       ========================================================================= */
+    const GALAXY_CONFIG = {
+      portraitUrl: "https://files.catbox.moe/0nyv3d.jpg",
+      cropCenter: true,                   // Crops center of screenshot/photo to focus on subject
+      cropTopRatio: 0.18,                 // Top crop start (skips status/header bar if screenshot)
+      cropBottomRatio: 0.76,              // Bottom crop end (skips bottom bar if screenshot)
+      mobileParticles: 5200,              // Smooth 60fps particle count on phones/tablets
+      desktopParticles: 8000,             // Max particle count on desktop
+      spinThreshold: 0.14,                // Angular velocity needed to trigger auto-spin (lower = easier)
+      hidePopupVelocity: 0.06,            // Angular velocity at which "Rotate it fast!" hides
+      autoSpinDurationSec: 2.6,           // Duration of high-speed cosmic spin before morphing
+      morphDurationSec: 3.1,              // Duration of swirl morph into the portrait
+      gridSpacingPx: 8,                   // Portrait sampling density (smaller = sharper face)
+      contrastBoost: 1.55,                // Contrast multiplier for crisp facial features
+      darkCutoff: 24,                     // Skip pixels darker than this (0-255) for clean black bg
+      galaxyColors: {
+        core: "#fff5d6",                  // Warm white-gold galactic center
+        innerGold: "#ffb84d",             // Golden inner arms
+        midPinkPurple: "#b84dff",         // Vibrant purple-pink spiral midtones
+        outerBlue: "#3b82f6"              // Deep cosmic blue outer arms
+      },
+      portraitColors: {
+        highlight: "#ffe49e",             // Brightest portrait dots (warm pale gold)
+        midtone: "#ff9e2c",               // Midtone portrait dots (rich amber-gold)
+        shadow: "#b84a08"                 // Subtle deep orange-amber edge dots
+      },
+      captionText: `Happy Birthday, ${CONFIG.recipientName} ✨`
+    };
+
+    let galaxyInitialized = false;
+
+    function startGalaxyFinale() {
+      startMusicAutomatically();
+      const overlay = document.getElementById("galaxyFinaleOverlay");
+      const mainCard = document.getElementById("mainCard");
+      document.getElementById("portraitGoldTitle").textContent = GALAXY_CONFIG.captionText;
+
+      mainCard.style.opacity = "0";
+      mainCard.style.transform = "scale(0.95)";
+      overlay.classList.add("active");
+
+      if (!galaxyInitialized) {
+        galaxyInitialized = true;
+        initThreeGalaxyScene();
+      }
+    }
+
+    function initThreeGalaxyScene() {
+      const container = document.getElementById("galaxyCanvasContainer");
+      const popup = document.getElementById("rotateHintPopup");
+      const flashEl = document.getElementById("galaxyFlash");
+      const captionEl = document.getElementById("portraitCaptionBanner");
+
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768;
+      const PARTICLE_COUNT = isMobile ? GALAXY_CONFIG.mobileParticles : GALAXY_CONFIG.desktopParticles;
+
+      // 1. Renderer, Scene & Camera
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: false,
+        powerPreference: "high-performance"
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setClearColor(0x020205, 1);
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x020205, 0.012);
+
+      const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 250);
+      const baseCamZ = isMobile ? 25 : 21;
+      camera.position.set(0, 8.5, baseCamZ);
+      camera.lookAt(0, 0, 0);
+
+      // 2. Sample Portrait Image into Dot-Matrix Targets
+      function loadPortraitTargets(url, targetCount) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.crossOrigin = "Anonymous";
+          img.onload = () => {
+            const offCanvas = document.createElement("canvas");
+            const ctx = offCanvas.getContext("2d");
+
+            const sampleW = 340;
+            const sy = GALAXY_CONFIG.cropCenter ? Math.round(img.height * GALAXY_CONFIG.cropTopRatio) : 0;
+            const sHeight = GALAXY_CONFIG.cropCenter
+              ? Math.max(40, Math.round(img.height * (GALAXY_CONFIG.cropBottomRatio - GALAXY_CONFIG.cropTopRatio)))
+              : img.height;
+            const sx = 0;
+            const sWidth = img.width;
+
+            const aspect = sHeight / sWidth;
+            const sampleH = Math.round(sampleW * aspect);
+            offCanvas.width = sampleW;
+            offCanvas.height = sampleH;
+
+            // If image is wide/sideways, rotate 90deg so face is upright
+            if (sWidth > sHeight * 1.15) {
+              offCanvas.width = sampleH;
+              offCanvas.height = sampleW;
+              ctx.save();
+              ctx.translate(offCanvas.width / 2, offCanvas.height / 2);
+              ctx.rotate(-Math.PI / 2);
+              ctx.drawImage(img, sx, sy, sWidth, sHeight, -sampleW / 2, -sampleH / 2, sampleW, sampleH);
+              ctx.restore();
+            } else {
+              ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, sampleW, sampleH);
+            }
+
+            const finalW = offCanvas.width;
+            const finalH = offCanvas.height;
+            const finalAspect = finalH / finalW;
+            const imgData = ctx.getImageData(0, 0, finalW, finalH).data;
+
+            const step = Math.max(2, Math.round(GALAXY_CONFIG.gridSpacingPx * (finalW / 760)));
+            const candidates = [];
+
+            const cHigh = new THREE.Color(GALAXY_CONFIG.portraitColors.highlight);
+            const cMid = new THREE.Color(GALAXY_CONFIG.portraitColors.midtone);
+            const cLow = new THREE.Color(GALAXY_CONFIG.portraitColors.shadow);
+
+            for (let y = 0; y < finalH; y += step) {
+              for (let x = 0; x < finalW; x += step) {
+                const idx = (y * finalW + x) * 4;
+                const r = imgData[idx];
+                const g = imgData[idx + 1];
+                const b = imgData[idx + 2];
+                const a = imgData[idx + 3];
+                if (a < 128) continue;
+
+                // Convert to perceptual grayscale
+                let lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                // Boost contrast around midpoint
+                lum = ((lum / 255 - 0.5) * GALAXY_CONFIG.contrastBoost + 0.5) * 255;
+                lum = Math.max(0, Math.min(255, lum));
+
+                if (lum < GALAXY_CONFIG.darkCutoff) continue;
+
+                // Soft circular vignette mask for clean portrait edges
+                const nx = (x / finalW) * 2 - 1;
+                const ny = -((y / finalH) * 2 - 1);
+                const edgeDist = Math.sqrt(nx * nx * 0.9 + ny * ny * 0.75);
+                if (edgeDist > 1.08) continue;
+                const edgeFade = Math.max(0, 1 - Math.pow(edgeDist / 1.08, 4));
+
+                const normB = (lum / 255) * edgeFade;
+                if (normB < 0.08) continue;
+
+                const col = new THREE.Color();
+                if (normB > 0.65) {
+                  col.lerpColors(cMid, cHigh, (normB - 0.65) / 0.35);
+                } else {
+                  col.lerpColors(cLow, cMid, normB / 0.65);
+                }
+
+                // Scale portrait cleanly to fit screen
+                const worldScale = isMobile ? 6.4 : 7.2;
+                candidates.push({
+                  x: nx * worldScale,
+                  y: ny * worldScale * finalAspect + 0.4,
+                  z: (normB - 0.5) * 0.9,
+                  size: 0.48 + normB * 1.35,
+                  brightness: 0.45 + normB * 0.95,
+                  color: col
+                });
+              }
+            }
+
+            if (candidates.length < 150) {
+              resolve(generateFallbackHeartPortrait(targetCount));
+              return;
+            }
+
+            // Sort brightest dots first so key facial details always get particles
+            candidates.sort((a, b) => b.brightness - a.brightness);
+
+            const result = new Array(targetCount);
+            for (let i = 0; i < targetCount; i++) {
+              const src = candidates[i % candidates.length];
+              const isDuplicate = i >= candidates.length;
+              result[i] = {
+                x: src.x + (isDuplicate ? (Math.random() - 0.5) * 0.06 : 0),
+                y: src.y + (isDuplicate ? (Math.random() - 0.5) * 0.06 : 0),
+                z: src.z + (isDuplicate ? (Math.random() - 0.5) * 0.08 : 0),
+                size: isDuplicate ? src.size * 0.72 : src.size,
+                brightness: isDuplicate ? src.brightness * 0.65 : src.brightness,
+                color: src.color
+              };
+            }
+            resolve(result);
+          };
+
+          img.onerror = () => {
+            resolve(generateFallbackHeartPortrait(targetCount));
+          };
+
+          img.src = url;
+        });
+      }
+
+      function generateFallbackHeartPortrait(count) {
+        const arr = new Array(count);
+        const cHigh = new THREE.Color(GALAXY_CONFIG.portraitColors.highlight);
+        const cMid = new THREE.Color(GALAXY_CONFIG.portraitColors.midtone);
+        for (let i = 0; i < count; i++) {
+          const t = Math.random() * Math.PI * 2;
+          const fill = Math.pow(Math.random(), 0.45);
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+          const col = new THREE.Color().lerpColors(cMid, cHigh, fill);
+          arr[i] = {
+            x: (hx / 16) * 5.6 * fill,
+            y: (hy / 16) * 5.6 * fill + 0.6,
+            z: (Math.random() - 0.5) * 0.6,
+            size: 0.6 + fill * 1.1,
+            brightness: 0.55 + fill * 0.75,
+            color: col
+          };
+        }
+        return arr;
+      }
+
+      // 3. Build Spiral Galaxy + Nebula Dust + Background Starfield
+      const galaxyGroup = new THREE.Group();
+      scene.add(galaxyGroup);
+
+      const bgStarCount = isMobile ? 700 : 1300;
+      const bgGeo = new THREE.BufferGeometry();
+      const bgPos = new Float32Array(bgStarCount * 3);
+      for (let i = 0; i < bgStarCount; i++) {
+        const r = 32 + Math.random() * 65;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        bgPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        bgPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        bgPos[i * 3 + 2] = r * Math.cos(phi);
+      }
+      bgGeo.setAttribute("position", new THREE.BufferAttribute(bgPos, 3));
+      const bgMat = new THREE.PointsMaterial({
+        color: 0xcbd5e1,
+        size: 0.24,
+        transparent: true,
+        opacity: 0.55,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const bgStars = new THREE.Points(bgGeo, bgMat);
+      scene.add(bgStars);
+
+      const geometry = new THREE.BufferGeometry();
+      const startPositions = new Float32Array(PARTICLE_COUNT * 3);
+      const targetPositions = new Float32Array(PARTICLE_COUNT * 3);
+      const startColors = new Float32Array(PARTICLE_COUNT * 3);
+      const targetColors = new Float32Array(PARTICLE_COUNT * 3);
+      const startSizes = new Float32Array(PARTICLE_COUNT);
+      const targetSizes = new Float32Array(PARTICLE_COUNT);
+      const randomSeeds = new Float32Array(PARTICLE_COUNT * 3);
+
+      const cCore = new THREE.Color(GALAXY_CONFIG.galaxyColors.core);
+      const cGold = new THREE.Color(GALAXY_CONFIG.galaxyColors.innerGold);
+      const cPurple = new THREE.Color(GALAXY_CONFIG.galaxyColors.midPinkPurple);
+      const cBlue = new THREE.Color(GALAXY_CONFIG.galaxyColors.outerBlue);
+
+      const arms = 4;
+      const maxRadius = 11.5;
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const radiusRatio = Math.pow(Math.random(), 1.65);
+        const radius = radiusRatio * maxRadius;
+        const armIndex = i % arms;
+        const branchAngle = (armIndex / arms) * Math.PI * 2;
+        const spinAngle = radius * 0.68;
+
+        const spread = Math.pow(radiusRatio, 1.15) * 1.45 + 0.18;
+        const randomX = (Math.random() - 0.5) * spread * (Math.random() < 0.5 ? 1 : -1);
+        const randomY = (Math.random() - 0.5) * (0.55 * (1 - radiusRatio * 0.65) + 0.12);
+        const randomZ = (Math.random() - 0.5) * spread * (Math.random() < 0.5 ? 1 : -1);
+
+        const gx = Math.cos(branchAngle + spinAngle) * radius + randomX;
+        const gy = randomY;
+        const gz = Math.sin(branchAngle + spinAngle) * radius + randomZ;
+
+        startPositions[i * 3] = gx;
+        startPositions[i * 3 + 1] = gy;
+        startPositions[i * 3 + 2] = gz;
+
+        const col = new THREE.Color();
+        if (radiusRatio < 0.16) {
+          col.lerpColors(cCore, cGold, radiusRatio / 0.16);
+        } else if (radiusRatio < 0.52) {
+          col.lerpColors(cGold, cPurple, (radiusRatio - 0.16) / 0.36);
+        } else {
+          col.lerpColors(cPurple, cBlue, (radiusRatio - 0.52) / 0.48);
+        }
+        col.multiplyScalar(0.8 + Math.random() * 0.45);
+
+        startColors[i * 3] = col.r;
+        startColors[i * 3 + 1] = col.g;
+        startColors[i * 3 + 2] = col.b;
+
+        startSizes[i] = (1.0 - radiusRatio * 0.45) * (0.7 + Math.random() * 0.95);
+
+        randomSeeds[i * 3] = Math.random();
+        randomSeeds[i * 3 + 1] = (Math.random() - 0.5) * 2.0;
+        randomSeeds[i * 3 + 2] = Math.random() * Math.PI * 2;
+      }
+
+      geometry.setAttribute("position", new THREE.BufferAttribute(startPositions, 3));
+      geometry.setAttribute("aTargetPos", new THREE.BufferAttribute(targetPositions, 3));
+      geometry.setAttribute("aStartColor", new THREE.BufferAttribute(startColors, 3));
+      geometry.setAttribute("aTargetColor", new THREE.BufferAttribute(targetColors, 3));
+      geometry.setAttribute("aStartSize", new THREE.BufferAttribute(startSizes, 1));
+      geometry.setAttribute("aTargetSize", new THREE.BufferAttribute(targetSizes, 1));
+      geometry.setAttribute("aSeeds", new THREE.BufferAttribute(randomSeeds, 3));
+
+      const shaderMaterial = new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uMorph: { value: 0 },
+          uSpinBoost: { value: 0 },
+          uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+          uFadeIn: { value: 0 }
+        },
+        vertexShader: `
+          attribute vec3 aTargetPos;
+          attribute vec3 aStartColor;
+          attribute vec3 aTargetColor;
+          attribute float aStartSize;
+          attribute float aTargetSize;
+          attribute vec3 aSeeds;
+
+          uniform float uTime;
+          uniform float uMorph;
+          uniform float uSpinBoost;
+          uniform float uPixelRatio;
+
+          varying vec3 vColor;
+          varying float vAlpha;
+
+          float easeInOutCubic(float t) {
+            return t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) / 2.0;
+          }
+
+          void main() {
+            float stagger = aSeeds.x * 0.32;
+            float localT = clamp((uMorph - stagger) / (1.0 - stagger), 0.0, 1.0);
+            float eased = easeInOutCubic(localT);
+
+            float arcAngle = sin(eased * 3.14159265) * (2.6 + aSeeds.y * 1.4) * (1.0 - eased * 0.35);
+            float c = cos(arcAngle);
+            float s = sin(arcAngle);
+
+            vec3 mixedPos = mix(position, aTargetPos, eased);
+            float swirlAmp = sin(eased * 3.14159265) * 2.4;
+            vec3 rotatedSwirl = vec3(
+              mixedPos.x * c - mixedPos.y * s,
+              mixedPos.x * s + mixedPos.y * c,
+              mixedPos.z + sin(eased * 3.14159265) * aSeeds.y * 2.5
+            );
+            vec3 finalPos = mix(mixedPos, rotatedSwirl, swirlAmp * 0.38);
+
+            float shimmerPhase = uTime * 2.6 + aSeeds.z;
+            float portraitShimmer = sin(shimmerPhase) * 0.035 * eased;
+            finalPos.x += portraitShimmer;
+            finalPos.y += cos(shimmerPhase * 0.9) * 0.035 * eased;
+
+            vec4 mvPosition = modelViewMatrix * vec4(finalPos, 1.0);
+            gl_Position = projectionMatrix * mvPosition;
+
+            float baseSize = mix(aStartSize, aTargetSize, eased);
+            float spinGlow = 1.0 + uSpinBoost * 0.55 * (1.0 - eased);
+            float twinkle = 1.0 + sin(uTime * 3.2 + aSeeds.z) * (0.14 + 0.16 * eased);
+
+            gl_PointSize = (baseSize * spinGlow * twinkle * 34.0 * uPixelRatio) / max(1.0, -mvPosition.z);
+
+            vec3 col = mix(aStartColor, aTargetColor, eased);
+            col += vec3(0.25, 0.18, 0.32) * uSpinBoost * (1.0 - eased);
+            col *= (0.9 + 0.22 * sin(shimmerPhase) * eased);
+
+            vColor = col;
+            vAlpha = 0.88 + 0.12 * sin(shimmerPhase);
+          }
+        `,
+        fragmentShader: `
+          uniform float uFadeIn;
+          varying vec3 vColor;
+          varying float vAlpha;
+
+          void main() {
+            vec2 uv = gl_PointCoord - vec2(0.5);
+            float dist = length(uv);
+            if (dist > 0.5) discard;
+
+            float core = smoothstep(0.5, 0.05, dist);
+            float glow = pow(1.0 - dist * 2.0, 2.2);
+            float alpha = (core * 0.65 + glow * 0.65) * vAlpha * uFadeIn;
+
+            gl_FragColor = vec4(vColor, alpha);
+          }
+        `,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+      const particleSystem = new THREE.Points(geometry, shaderMaterial);
+      galaxyGroup.add(particleSystem);
+
+      const coreCanvas = document.createElement("canvas");
+      coreCanvas.width = 128;
+      coreCanvas.height = 128;
+      const cCtx = coreCanvas.getContext("2d");
+      const grad = cCtx.createRadialGradient(64, 64, 2, 64, 64, 62);
+      grad.addColorStop(0, "rgba(255, 245, 220, 0.9)");
+      grad.addColorStop(0.25, "rgba(255, 180, 90, 0.42)");
+      grad.addColorStop(0.6, "rgba(155, 80, 255, 0.14)");
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      cCtx.fillStyle = grad;
+      cCtx.fillRect(0, 0, 128, 128);
+
+      const coreTex = new THREE.CanvasTexture(coreCanvas);
+      const coreSprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: coreTex,
+          blending: THREE.AdditiveBlending,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false
+        })
+      );
+      coreSprite.scale.set(9.5, 9.5, 1);
+      galaxyGroup.add(coreSprite);
+
+      loadPortraitTargets(GALAXY_CONFIG.portraitUrl, PARTICLE_COUNT).then((targets) => {
+        const tPos = geometry.attributes.aTargetPos.array;
+        const tCol = geometry.attributes.aTargetColor.array;
+        const tSize = geometry.attributes.aTargetSize.array;
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const item = targets[i];
+          tPos[i * 3] = item.x;
+          tPos[i * 3 + 1] = item.y;
+          tPos[i * 3 + 2] = item.z;
+
+          tCol[i * 3] = item.color.r;
+          tCol[i * 3 + 1] = item.color.g;
+          tCol[i * 3 + 2] = item.color.b;
+
+          tSize[i] = item.size;
+        }
+        geometry.attributes.aTargetPos.needsUpdate = true;
+        geometry.attributes.aTargetColor.needsUpdate = true;
+        geometry.attributes.aTargetSize.needsUpdate = true;
+      });
+
+      let state = "INTERACTIVE";
+      let isDragging = false;
+      let prevX = 0;
+      let prevY = 0;
+
+      let rotY = 0;
+      let rotX = 0.25;
+      let velY = 0.0045;
+      let velX = 0;
+
+      let stateTimer = 0;
+      let flashTriggered = false;
+
+      setTimeout(() => {
+        if (state === "INTERACTIVE") popup.classList.add("visible");
+      }, 950);
+
+      function onPointerDown(e) {
+        if (state !== "INTERACTIVE") return;
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      }
+
+      function onPointerMove(e) {
+        if (!isDragging || state !== "INTERACTIVE") return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX;
+        prevY = e.clientY;
+
+        velY = dx * 0.0085;
+        velX = dy * 0.0045;
+
+        rotY += velY;
+        rotX = Math.max(-0.55, Math.min(0.85, rotX + velX));
+
+        const speed = Math.hypot(velY, velX);
+        if (speed > GALAXY_CONFIG.hidePopupVelocity) {
+          popup.classList.remove("visible");
+        }
+        if (speed >= GALAXY_CONFIG.spinThreshold) {
+          triggerAutoSpin(velY >= 0 ? 1 : -1);
+        }
+      }
+
+      function onPointerUp() {
+        isDragging = false;
+      }
+
+      const domElem = renderer.domElement;
+      domElem.addEventListener("pointerdown", onPointerDown);
+      window.addEventListener("pointermove", onPointerMove);
+      window.addEventListener("pointerup", onPointerUp);
+
+      let spinDirection = 1;
+      function triggerAutoSpin(dir) {
+        if (state !== "INTERACTIVE") return;
+        state = "AUTOSPIN";
+        stateTimer = 0;
+        isDragging = false;
+        spinDirection = dir || 1;
+        popup.classList.remove("visible");
+      }
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        shaderMaterial.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
+      });
+
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const elapsed = clock.getElapsedTime();
+
+        shaderMaterial.uniforms.uTime.value = elapsed;
+        shaderMaterial.uniforms.uFadeIn.value = Math.min(1.0, shaderMaterial.uniforms.uFadeIn.value + dt * 0.9);
+
+        if (state === "INTERACTIVE") {
+          if (!isDragging) {
+            rotY += velY;
+            rotX += velX;
+            rotX = Math.max(-0.55, Math.min(0.85, rotX));
+
+            velY = velY * 0.965 + 0.0042 * 0.035;
+            velX *= 0.94;
+          }
+
+          const speed = Math.hypot(velY, velX);
+          const spinRatio = Math.min(1.0, speed / GALAXY_CONFIG.spinThreshold);
+          shaderMaterial.uniforms.uSpinBoost.value += (spinRatio * 0.65 - shaderMaterial.uniforms.uSpinBoost.value) * 0.1;
+
+          const targetZ = baseCamZ - spinRatio * 2.4;
+          camera.position.z += (targetZ - camera.position.z) * 0.08;
+          camera.position.y += (8.5 - spinRatio * 2.2 - camera.position.y) * 0.08;
+          camera.lookAt(0, 0, 0);
+
+          galaxyGroup.rotation.y = rotY;
+          galaxyGroup.rotation.x = rotX;
+        }
+        else if (state === "AUTOSPIN") {
+          stateTimer += dt;
+          const progress = Math.min(1.0, stateTimer / GALAXY_CONFIG.autoSpinDurationSec);
+
+          const accelSpeed = (0.16 + Math.pow(progress, 1.8) * 0.65) * spinDirection;
+          rotY += accelSpeed;
+          rotX += (0 - rotX) * 0.06;
+
+          galaxyGroup.rotation.y = rotY;
+          galaxyGroup.rotation.x = rotX;
+
+          shaderMaterial.uniforms.uSpinBoost.value = 0.5 + progress * 1.4;
+          coreSprite.scale.setScalar(9.5 + progress * 6.5);
+          coreSprite.material.opacity = 0.85 + progress * 0.15;
+
+          camera.position.z += ((baseCamZ - 4.2) - camera.position.z) * 0.05;
+          camera.position.y += (0 - camera.position.y) * 0.06;
+          camera.lookAt(0, 0, 0);
+
+          if (progress >= 1.0) {
+            state = "MORPHING";
+            stateTimer = 0;
+          }
+        }
+        else if (state === "MORPHING") {
+          stateTimer += dt;
+          const morphProgress = Math.min(1.0, stateTimer / GALAXY_CONFIG.morphDurationSec);
+
+          const shortestAngle = Math.atan2(Math.sin(rotY), Math.cos(rotY));
+          rotY = shortestAngle * (1.0 - Math.pow(morphProgress, 0.65));
+          rotX *= (1.0 - morphProgress);
+
+          galaxyGroup.rotation.y = rotY;
+          galaxyGroup.rotation.x = rotX;
+
+          shaderMaterial.uniforms.uMorph.value = morphProgress;
+          shaderMaterial.uniforms.uSpinBoost.value = (1.0 - morphProgress) * 1.5;
+
+          coreSprite.material.opacity = Math.max(0, 0.9 * (1.0 - morphProgress * 1.35));
+
+          camera.position.y += (0 - camera.position.y) * 0.1;
+          camera.position.z += ((isMobile ? 21.5 : 18.5) - camera.position.z) * 0.06;
+          camera.lookAt(0, 0, 0);
+
+          if (morphProgress > 0.84 && !flashTriggered) {
+            flashTriggered = true;
+            flashEl.style.opacity = "0.95";
+            setTimeout(() => {
+              flashEl.style.transition = "opacity 1.3s ease-out";
+              flashEl.style.opacity = "0";
+            }, 90);
+          }
+
+          if (morphProgress >= 1.0) {
+            state = "PORTRAIT";
+            galaxyGroup.rotation.set(0, 0, 0);
+            captionEl.classList.add("visible");
+          }
+        }
+        else if (state === "PORTRAIT") {
+          galaxyGroup.rotation.y = Math.sin(elapsed * 0.65) * 0.045;
+          galaxyGroup.rotation.x = Math.cos(elapsed * 0.5) * 0.025;
+        }
+
+        bgStars.rotation.y = elapsed * 0.015;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    }
+    // NEW SCENE END
   </script>
 </body>
 </html>
