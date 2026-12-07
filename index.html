@@ -10,14 +10,16 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
-      --bg-1: #fff5f7;
-      --bg-2: #ffe4ec;
-      --card: rgba(255, 255, 255, 0.9);
+      --bg-1: #1a0914;
+      --bg-2: #3b0d26;
+      --bg-3: #12071f;
+      --card: rgba(255, 248, 251, 0.94);
       --accent: #e11d48;
+      --accent-2: #f59e0b;
       --accent-soft: #fda4af;
       --text: #27151b;
       --muted: #7a5260;
-      --shadow: 0 18px 40px rgba(225, 29, 72, 0.14);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.42), 0 0 36px rgba(225, 29, 72, 0.25);
     }
 
     * {
@@ -30,7 +32,7 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(145deg, var(--bg-1), var(--bg-2));
+      background: radial-gradient(circle at 20% 15%, #4c1130 0%, var(--bg-1) 48%, var(--bg-3) 100%);
       color: var(--text);
       min-height: 100dvh;
       overflow-x: hidden;
@@ -41,7 +43,8 @@
       position: relative;
     }
 
-    .bg-hearts {
+    /* Cinematic Ambient Aurora & Starfield */
+    .cinema-backdrop {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -49,33 +52,101 @@
       z-index: 0;
     }
 
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.42;
+      animation: auroraDrift 11s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb.one {
+      width: 320px;
+      height: 320px;
+      background: #e11d48;
+      top: -70px;
+      left: -60px;
+    }
+
+    .aurora-orb.two {
+      width: 340px;
+      height: 340px;
+      background: #8b5cf6;
+      bottom: -80px;
+      right: -70px;
+      animation-delay: -4s;
+    }
+
+    .aurora-orb.three {
+      width: 240px;
+      height: 240px;
+      background: #f59e0b;
+      top: 40%;
+      left: 55%;
+      opacity: 0.22;
+      animation-delay: -7s;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -24px) scale(1.16); }
+    }
+
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
     .bg-heart {
       position: absolute;
       bottom: -30px;
       font-size: 16px;
-      opacity: 0.25;
+      opacity: 0.28;
       animation: floatUp linear infinite;
     }
 
     @keyframes floatUp {
       0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.3; }
+      15% { opacity: 0.35; }
       85% { opacity: 0.25; }
-      100% { transform: translateY(-108vh) rotate(25deg); opacity: 0; }
+      100% { transform: translateY(-108vh) rotate(28deg); opacity: 0; }
+    }
+
+    /* Screen Wipe Flash when changing steps */
+    .step-wipe {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(255, 214, 153, 0.35), rgba(225, 29, 72, 0.18), transparent 72%);
+      opacity: 0;
+    }
+
+    .step-wipe.active {
+      animation: wipePulse 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes wipePulse {
+      0% { opacity: 0; transform: scale(0.75); }
+      35% { opacity: 0.9; transform: scale(1.05); }
+      100% { opacity: 0; transform: scale(1.25); }
     }
 
     .tap-sparkle {
       position: fixed;
       pointer-events: none;
       z-index: 95;
-      font-size: 16px;
+      font-size: 17px;
       transform: translate(-50%, -50%) scale(0.5);
       animation: sparklePop 0.65s ease-out forwards;
     }
 
     @keyframes sparklePop {
       0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
-      100% { opacity: 0; transform: translate(-50%, -95%) scale(1.45); }
+      100% { opacity: 0; transform: translate(-50%, -95%) scale(1.5); }
     }
 
     .app-card {
@@ -84,14 +155,68 @@
       width: 100%;
       max-width: 415px;
       background: var(--card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 28px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 30px;
       padding: 24px 20px;
       box-shadow: var(--shadow);
       text-align: center;
-      transition: transform 0.3s ease, opacity 0.6s ease;
+      transform-style: preserve-3d;
+      animation: introCardArrive 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+
+    @keyframes introCardArrive {
+      0% {
+        opacity: 0;
+        transform: perspective(900px) translateY(36px) rotateX(10deg) scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
+      }
+    }
+
+    .app-card.card-transition {
+      animation: cardCinematicEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes cardCinematicEnter {
+      0% {
+        transform: perspective(900px) scale(0.92) translateY(18px) rotateY(-4deg);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      }
+      55% {
+        transform: perspective(900px) scale(1.02) translateY(-3px) rotateY(1.5deg);
+        box-shadow: 0 28px 60px rgba(225, 29, 72, 0.35);
+      }
+      100% {
+        transform: perspective(900px) scale(1) translateY(0) rotateY(0deg);
+        box-shadow: var(--shadow);
+      }
+    }
+
+    .cinema-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      background: linear-gradient(90deg, #270916, #4c0d28);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.22);
+      animation: ribbonSlide 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes ribbonSlide {
+      0% { opacity: 0; transform: translateY(-10px) scale(0.85); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .step-badge {
@@ -104,7 +229,14 @@
       background: #ffe4ec;
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      animation: badgeBounce 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes badgeBounce {
+      0% { transform: scale(0.68); opacity: 0; }
+      70% { transform: scale(1.08); }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     h1, h2 {
@@ -116,9 +248,17 @@
 
     .handwriting {
       font-family: 'Caveat', cursive;
-      font-size: 32px;
-      color: var(--accent);
+      font-size: 35px;
+      background: linear-gradient(90deg, #e11d48, #d97706, #e11d48);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 3.5s linear infinite;
       line-height: 1.1;
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 200% center; }
     }
 
     p.sub {
@@ -130,16 +270,32 @@
 
     .screen {
       display: none;
-      animation: fadeSlide 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .screen.active {
       display: block;
     }
 
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .screen.active > * {
+      animation: staggerReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .screen.active > *:nth-child(2) { animation-delay: 0.05s; }
+    .screen.active > *:nth-child(3) { animation-delay: 0.1s; }
+    .screen.active > *:nth-child(4) { animation-delay: 0.15s; }
+    .screen.active > *:nth-child(5) { animation-delay: 0.2s; }
+
+    @keyframes staggerReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+        filter: blur(3px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
     }
 
     .btn {
@@ -147,18 +303,18 @@
       padding: 13px 16px;
       border: none;
       border-radius: 16px;
-      background: var(--accent);
+      background: linear-gradient(135deg, #e11d48, #be123c);
       color: #fff;
       font-family: inherit;
       font-size: 14.5px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 10px 22px rgba(225, 29, 72, 0.25);
-      transition: transform 0.15s, opacity 0.15s;
+      box-shadow: 0 12px 24px rgba(225, 29, 72, 0.32);
+      transition: transform 0.16s, box-shadow 0.2s;
     }
 
     .btn:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .btn-secondary {
@@ -188,7 +344,8 @@
     .pin-dot.filled {
       background: var(--accent);
       border-color: var(--accent);
-      transform: scale(1.15);
+      transform: scale(1.2);
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.55);
     }
 
     .keypad {
@@ -202,17 +359,19 @@
     .key {
       height: 52px;
       border-radius: 16px;
-      border: 1px solid rgba(225, 29, 72, 0.12);
+      border: 1px solid rgba(225, 29, 72, 0.16);
       background: #fff;
       font-size: 20px;
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.08);
+      transition: transform 0.14s, background 0.15s;
     }
 
     .key:active {
       background: #ffe4ec;
-      transform: scale(0.94);
+      transform: scale(0.92);
     }
 
     .shake {
@@ -298,9 +457,14 @@
       background: #fff;
       padding: 10px 10px 18px;
       border-radius: 18px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.09);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
       margin-bottom: 16px;
       transform: rotate(-1.5deg);
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid-box:active {
+      transform: rotate(0deg) scale(0.98);
     }
 
     .polaroid-box img {
@@ -320,20 +484,21 @@
 
     /* HOLD HEART */
     .hold-circle {
-      width: 105px;
-      height: 105px;
+      width: 108px;
+      height: 108px;
       border-radius: 50%;
-      background: #ffe4ec;
+      background: radial-gradient(circle, #ffe4ec, #fecdd3);
       margin: 8px auto 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 42px;
+      font-size: 44px;
       cursor: pointer;
+      box-shadow: 0 0 25px rgba(225, 29, 72, 0.25);
       transition: transform 0.2s;
     }
 
-    .hold-circle.holding { transform: scale(1.12); }
+    .hold-circle.holding { transform: scale(1.14); box-shadow: 0 0 38px rgba(225, 29, 72, 0.5); }
 
     .progress-bar {
       width: 100%;
@@ -347,7 +512,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: var(--accent);
+      background: linear-gradient(90deg, #e11d48, #f59e0b);
       transition: width 0.08s linear;
     }
 
@@ -691,6 +856,11 @@
       animation: fadeSlide 0.5s ease;
     }
 
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .cine-stage {
       position: relative;
       width: 100%;
@@ -712,7 +882,6 @@
       opacity: 0.45;
     }
 
-    /* Scene A: Cargo Plane */
     .cargo-plane {
       position: absolute;
       top: 36px;
@@ -742,7 +911,6 @@
       100% { opacity: 1; top: 205px; }
     }
 
-    /* Scene B: Space Rocket + Portrait */
     .space-rocket {
       position: absolute;
       bottom: -60px;
@@ -781,7 +949,6 @@
       to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     }
 
-    /* Scene C: Moon Landing */
     .moon-surface {
       position: absolute;
       bottom: -45px;
@@ -872,7 +1039,7 @@
       to { transform: translateY(105vh) rotate(720deg); }
     }
 
-    /* // NEW SCENE START (Styles for Galaxy & Portrait Finale) */
+    /* GALAXY & PORTRAIT FINALE */
     #galaxyFinaleOverlay {
       position: fixed;
       inset: 0;
@@ -970,20 +1137,26 @@
       color: #ffcf70;
       text-shadow: 0 0 18px rgba(255, 175, 65, 0.6);
     }
-    /* // NEW SCENE END */
   </style>
 </head>
 <body>
 
+  <div class="cinema-backdrop">
+    <div class="aurora-orb one"></div>
+    <div class="aurora-orb two"></div>
+    <div class="aurora-orb three"></div>
+  </div>
   <div class="bg-hearts" id="bgHearts"></div>
+  <div class="step-wipe" id="stepWipe"></div>
 
-  <!-- Hidden Auto-Playing 23-Minute Audio Element (No visible song pill) -->
+  <!-- Hidden Auto-Playing Audio Element -->
   <audio id="bgMusic" preload="auto" loop></audio>
 
   <div class="app-card" id="mainCard">
 
     <!-- 1: SECRET PIN LOCK -->
     <div class="screen active" id="screen1">
+      <div class="cinema-ribbon">✦ CINEMATIC EDITION ✦</div>
       <div class="step-badge">Locked Surprise • 1/19</div>
       <div class="handwriting" id="titleName">Hey Craft ✨</div>
       <p class="sub" id="pinHint">Enter our 4-digit secret code to unlock your birthday surprise (Hint: 1234)</p>
@@ -1008,6 +1181,7 @@
 
     <!-- 2: SCRATCH CARD -->
     <div class="screen" id="screen2">
+      <div class="cinema-ribbon">✦ ACT I • REVEAL ✦</div>
       <div class="step-badge">Puzzle 2/19 • Scratch It</div>
       <h2>Rub the card with your finger</h2>
       <p class="sub">There is a hidden message waiting underneath.</p>
@@ -1020,6 +1194,7 @@
 
     <!-- 3: MEMORY MATCH -->
     <div class="screen" id="screen3">
+      <div class="cinema-ribbon">✦ ACT I • RECALL ✦</div>
       <div class="step-badge">Puzzle 3/19 • Memory Match</div>
       <h2>Match all 4 pairs</h2>
       <p class="sub">Tap two cards at a time to unlock our memories.</p>
@@ -1028,6 +1203,7 @@
 
     <!-- 4: POLAROID MEMORIES -->
     <div class="screen" id="screen4">
+      <div class="cinema-ribbon">✦ SNAPSHOTS ✦</div>
       <div class="step-badge">Memories • 4/19</div>
       <h2>Little moments with you</h2>
       <p class="sub">Tap the photo to flip through our snapshots.</p>
@@ -1038,8 +1214,9 @@
       <button class="btn" onclick="nextMemory()" id="memBtn">Next Photo (1/3) →</button>
     </div>
 
-    <!-- 5: HOLD HEART (Triggers Cargo Plane Cutscene on completion) -->
+    <!-- 5: HOLD HEART -->
     <div class="screen" id="screen5">
+      <div class="cinema-ribbon">✦ AIRDROP SIGNAL ✦</div>
       <div class="step-badge">Puzzle 5/19 • Heart Charge</div>
       <h2>Press & hold the heart</h2>
       <p class="sub">Fill the meter to 100% to call in a special delivery!</p>
@@ -1050,6 +1227,7 @@
 
     <!-- 6: BLOW CANDLE -->
     <div class="screen" id="screen6">
+      <div class="cinema-ribbon">✦ MIDNIGHT WISH ✦</div>
       <div class="step-badge">Wish Time • 6/19</div>
       <h2>Close your eyes & make a wish</h2>
       <p class="sub">Tap the flame to blow out the candle!</p>
@@ -1062,6 +1240,7 @@
 
     <!-- 7: CATCH STARS -->
     <div class="screen" id="screen7">
+      <div class="cinema-ribbon">✦ STARFALL ✦</div>
       <div class="step-badge">Game 7/19 • Star Catch</div>
       <h2>Catch 10 falling stars & gifts</h2>
       <p class="sub">Tap the drifting items before they slip past!</p>
@@ -1071,6 +1250,7 @@
 
     <!-- 8: FRIENDSHIP TRIVIA -->
     <div class="screen" id="screen8">
+      <div class="cinema-ribbon">✦ VIBE CHECK ✦</div>
       <div class="step-badge">Game 8/19 • Vibe Check</div>
       <h2 id="triviaStepTitle">Friendship Trivia (1/3)</h2>
       <p class="sub" id="triviaFeedback">Pick whichever fits best!</p>
@@ -1082,6 +1262,7 @@
 
     <!-- 9: POP BUBBLES -->
     <div class="screen" id="screen9">
+      <div class="cinema-ribbon">✦ CELEBRATION ✦</div>
       <div class="step-badge">Game 9/19 • Bubble Pop</div>
       <h2>Pop 12 celebration bubbles</h2>
       <p class="sub">Tap the floating bubbles to charge the party meter.</p>
@@ -1089,8 +1270,9 @@
       <div class="arena-box" id="bubbleArena"></div>
     </div>
 
-    <!-- 10: LUCKY WHEEL (Triggers Space Rocket Cutscene on completion) -->
+    <!-- 10: LUCKY WHEEL -->
     <div class="screen" id="screen10">
+      <div class="cinema-ribbon">✦ LAUNCHPAD ✦</div>
       <div class="step-badge">Game 10/19 • Lucky Wheel</div>
       <h2>Spin for your birthday title</h2>
       <p class="sub" id="wheelResultText">Tap spin to see what you unlock!</p>
@@ -1102,8 +1284,9 @@
       <button class="btn" id="afterWheelBtn" style="display:none;" onclick="triggerSpaceRocketCutscene()">Launch Space Mission 🚀</button>
     </div>
 
-    <!-- 11 (EXTRA 1): WHACK-A-GIGGLE EMOJI -->
+    <!-- 11: WHACK-A-GIGGLE EMOJI -->
     <div class="screen" id="screen11">
+      <div class="cinema-ribbon">✦ ARCADE CHAOS ✦</div>
       <div class="step-badge">Funny Game 11/19 • Bonk Mode</div>
       <h2>Bonk 8 giggling emojis!</h2>
       <p class="sub">Tap the silly faces before they hide back down.</p>
@@ -1111,8 +1294,9 @@
       <div class="whack-grid" id="whackGrid"></div>
     </div>
 
-    <!-- 12 (EXTRA 2): DODGE FLYING CAKES -->
+    <!-- 12: DODGE FLYING PIES -->
     <div class="screen" id="screen12">
+      <div class="cinema-ribbon">✦ ARCADE CHAOS ✦</div>
       <div class="step-badge">Funny Game 12/19 • Frosting Dodge</div>
       <h2>Dodge the flying pies!</h2>
       <p class="sub">Survive 8 seconds without getting frosted.</p>
@@ -1126,8 +1310,9 @@
       </div>
     </div>
 
-    <!-- 13 (EXTRA 3): RAPID TAP CAKE TURBO -->
+    <!-- 13: RAPID TAP CAKE TURBO -->
     <div class="screen" id="screen13">
+      <div class="cinema-ribbon">✦ SUGAR RUSH ✦</div>
       <div class="step-badge">Funny Game 13/19 • Sugar Rush</div>
       <h2>Tap the cake 25 times!</h2>
       <p class="sub">Mash the giant cake as fast as your thumb can go!</p>
@@ -1137,8 +1322,9 @@
       </div>
     </div>
 
-    <!-- 14 (EXTRA 4): UNSCRAMBLE SECRET WORD -->
+    <!-- 14: UNSCRAMBLE SECRET WORD -->
     <div class="screen" id="screen14">
+      <div class="cinema-ribbon">✦ WORD CIPHER ✦</div>
       <div class="step-badge">Funny Game 14/19 • Word Mix</div>
       <h2>Unscramble the magic word</h2>
       <p class="sub">Tap the letters in the right order!</p>
@@ -1147,8 +1333,9 @@
       <button class="btn btn-secondary" onclick="initUnscrambleGame()">Reset Letters ↺</button>
     </div>
 
-    <!-- 15 (EXTRA 5): SIMON SAYS COLOR BEAT (Triggers Moon Landing Cutscene on completion) -->
+    <!-- 15: SIMON SAYS COLOR BEAT -->
     <div class="screen" id="screen15">
+      <div class="cinema-ribbon">✦ LIGHT SEQUENCE ✦</div>
       <div class="step-badge">Funny Game 15/19 • Color Memory</div>
       <h2>Repeat the glowing sequence</h2>
       <p class="sub" id="simonStatus">Watch the colors flash first...</p>
@@ -1160,8 +1347,9 @@
       </div>
     </div>
 
-    <!-- 16 (EXTRA 6): FIND THE HIDDEN DIAMOND BOX -->
+    <!-- 16: FIND THE HIDDEN DIAMOND BOX -->
     <div class="screen" id="screen16">
+      <div class="cinema-ribbon">✦ LUNAR VAULT ✦</div>
       <div class="step-badge">Funny Game 16/19 • Mystery Box</div>
       <h2>Pick the box with the 💎</h2>
       <p class="sub" id="cupsHint">One of these 3 gift boxes holds the birthday diamond!</p>
@@ -1172,8 +1360,9 @@
       </div>
     </div>
 
-    <!-- 17 (EXTRA 7): BALANCE THE WOBBLING CAKE -->
+    <!-- 17: BALANCE THE WOBBLING CAKE -->
     <div class="screen" id="screen17">
+      <div class="cinema-ribbon">✦ ZERO-G BALANCE ✦</div>
       <div class="step-badge">Funny Game 17/19 • Cake Balance</div>
       <h2>Keep the cake upright!</h2>
       <p class="sub">Tap Left/Right so it doesn't tip over for 7s.</p>
@@ -1185,16 +1374,18 @@
       </div>
     </div>
 
-    <!-- 18 (EXTRA 8 & 9): ODD EMOJI + LASER BALLOON -->
+    <!-- 18: EAGLE EYES -->
     <div class="screen" id="screen18">
+      <div class="cinema-ribbon">✦ STAR SCOUT ✦</div>
       <div class="step-badge">Funny Game 18/19 • Eagle Eyes</div>
       <h2 id="eagleTitle">Spot the 1 odd emoji!</h2>
       <p class="sub" id="eagleSub">One emoji in this grid is sneaky—find it!</p>
       <div class="odd-grid" id="oddGrid"></div>
     </div>
 
-    <!-- 19 (EXTRA 10 + FINAL LETTER): JACKPOT SLOT -> LETTER -> GALAXY -->
+    <!-- 19: JACKPOT SLOT -> FINAL LETTER -> GALAXY -->
     <div class="screen" id="screen19">
+      <div class="cinema-ribbon">✦ GRAND FINALE ✦</div>
       <div class="step-badge" id="finalBadge">Jackpot Finale • 19/19</div>
       <div id="slotSection">
         <h2>Pull the Birthday Slot Lever!</h2>
@@ -1267,7 +1458,7 @@
     <button class="btn" style="max-width:340px;" onclick="closeCinematic('cineMoon', 16)">Final Stretch →</button>
   </div>
 
-  <!-- // NEW SCENE START (HTML Overlay for Galaxy & Portrait Finale) -->
+  <!-- GALAXY & PORTRAIT FINALE -->
   <div id="galaxyFinaleOverlay">
     <div id="galaxyCanvasContainer"></div>
     <div id="galaxyFlash"></div>
@@ -1279,24 +1470,19 @@
       <div class="gold-script" id="portraitGoldTitle">Written in the stars ✨</div>
     </div>
   </div>
-  <!-- // NEW SCENE END -->
 
   <script>
-    /* ============================================================
-       CUSTOMIZE HERE — Direct 23-minute audio stream & scene jump points
-       ============================================================ */
     const CONFIG = {
       recipientName: "Craft",
       secretPin: "1234",
       pinHintText: "Enter our 4-digit secret code to unlock (Hint: 1234)",
-      masterSongUrl: "https://sharebin.eu/files/Pov_You_are_the_main_character_in_the_Bollywood_movie_20_trendy_desi_songs_part-5.mp3",
-      // Highlight jump timestamps (in seconds) across the 23-minute audio for big moments:
+      masterSongUrl: "https://file.garden/axaTx5QUGBlaEsSr/Pov%20'You'%20are%20the%20main%20character%20in%20the%20%E2%9C%A8Bollywood%20movie%20%2020%2B%20trendy%20desi%20songs%20%F0%9F%98%8E%20part-5.mp3",
       highlightMomentsSec: {
-        start: 45,          // Plays automatically on first PIN digit press
-        cargoPlane: 265,    // ~04:25 mark
-        rocketSpace: 580,   // ~09:40 mark
-        moonLanding: 910,   // ~15:10 mark
-        galaxyFinale: 1185  // ~19:45 mark
+        start: 45,
+        cargoPlane: 265,
+        rocketSpace: 580,
+        moonLanding: 910,
+        galaxyFinale: 1185
       },
       scratchSecret: "Happy Birthday Bestie! 🥹💗",
       memories: [
@@ -1346,7 +1532,6 @@ May this year bring you everything you've been wishing for—peace, big wins, an
 
 Always cheering for you ❤️`
     };
-    /* ============================================================ */
 
     document.getElementById("titleName").textContent = `Hey ${CONFIG.recipientName} ✨`;
     document.getElementById("pinHint").textContent = CONFIG.pinHintText;
@@ -1355,26 +1540,86 @@ Always cheering for you ❤️`
     document.getElementById("finalLetter").textContent = CONFIG.letterText;
     document.getElementById("moonMemImg").src = CONFIG.memories[1].img;
 
-    // Silent-UI Auto-Play & Timestamp Jumper for the 23-Minute Track
+    /* ============================================================
+       AUDIO ENGINE
+       ============================================================ */
     const bgMusic = document.getElementById("bgMusic");
     bgMusic.src = CONFIG.masterSongUrl;
     let musicStarted = false;
+    let useSynthFallback = false;
+    let audioCtx = null;
+    let synthMood = 0;
 
-    function jumpToSongMoment(sec) {
+    const synthChords = [
+      [261.63, 329.63, 392.00, 493.88],
+      [293.66, 349.23, 440.00, 523.25],
+      [329.63, 392.00, 493.88, 587.33],
+      [349.23, 440.00, 523.25, 659.25]
+    ];
+
+    function startSynthFallback(moodIdx = 0) {
+      synthMood = moodIdx % synthChords.length;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+
+      const now = audioCtx.currentTime;
+      const notes = synthChords[synthMood];
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = idx % 2 === 0 ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+
+        gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.14 + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.14 + 1.8);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.14);
+        osc.stop(now + idx * 0.14 + 1.9);
+      });
+    }
+
+    function jumpToSongMoment(sec, moodIdx = 0) {
+      musicStarted = true;
+      if (useSynthFallback) {
+        startSynthFallback(moodIdx);
+        return;
+      }
+
       try {
-        if (!musicStarted) {
-          musicStarted = true;
-          bgMusic.play().then(() => {
+        const p = bgMusic.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
             if (bgMusic.duration && sec < bgMusic.duration) {
               bgMusic.currentTime = sec;
             }
-          }).catch(() => {});
-        } else if (bgMusic.readyState >= 1 && bgMusic.duration && sec < bgMusic.duration) {
-          bgMusic.currentTime = sec;
-          if (bgMusic.paused) bgMusic.play().catch(() => {});
+          }).catch(() => {
+            useSynthFallback = true;
+            startSynthFallback(moodIdx);
+          });
         }
-      } catch (e) {}
+        if (bgMusic.readyState >= 1 && bgMusic.duration && sec < bgMusic.duration) {
+          bgMusic.currentTime = sec;
+        }
+      } catch (e) {
+        useSynthFallback = true;
+        startSynthFallback(moodIdx);
+      }
     }
+
+    bgMusic.addEventListener("error", () => {
+      useSynthFallback = true;
+      if (musicStarted) startSynthFallback(synthMood);
+    });
 
     // Tap sparkles
     const sparkleGlyphs = ["✨", "💗", "⭐", "🌸"];
@@ -1391,7 +1636,7 @@ Always cheering for you ❤️`
     // Background hearts
     const bgHearts = document.getElementById("bgHearts");
     const heartIcons = ["💗", "✨", "🌸", "💖"];
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 16; i++) {
       const span = document.createElement("span");
       span.className = "bg-heart";
       span.textContent = heartIcons[i % heartIcons.length];
@@ -1401,7 +1646,6 @@ Always cheering for you ❤️`
       bgHearts.appendChild(span);
     }
 
-    // Active game intervals tracker
     let activeTimers = [];
     function registerTimer(id) { activeTimers.push(id); return id; }
     function clearAllGameTimers() {
@@ -1409,8 +1653,21 @@ Always cheering for you ❤️`
       activeTimers = [];
     }
 
+    function triggerCinematicTransition() {
+      const card = document.getElementById("mainCard");
+      card.classList.remove("card-transition");
+      void card.offsetWidth;
+      card.classList.add("card-transition");
+
+      const wipe = document.getElementById("stepWipe");
+      wipe.classList.remove("active");
+      void wipe.offsetWidth;
+      wipe.classList.add("active");
+    }
+
     function goToScreen(num) {
       clearAllGameTimers();
+      triggerCinematicTransition();
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById("screen" + num).classList.add("active");
 
@@ -1435,14 +1692,16 @@ Always cheering for you ❤️`
       goToScreen(nextScreenNum);
     }
 
-    /* --- 1: PIN LOCK (Starts song immediately on first number press) --- */
+    /* --- 1: PIN LOCK --- */
     let enteredPin = "";
     function updateDots() {
       document.querySelectorAll(".pin-dot").forEach((d, idx) => d.classList.toggle("filled", idx < enteredPin.length));
     }
     function pressKey(n) {
       if (!musicStarted) {
-        jumpToSongMoment(CONFIG.highlightMomentsSec.start);
+        jumpToSongMoment(CONFIG.highlightMomentsSec.start, 0);
+      } else if (useSynthFallback) {
+        startSynthFallback(synthMood);
       }
       if (enteredPin.length < 4) {
         enteredPin += n;
@@ -1579,7 +1838,7 @@ Always cheering for you ❤️`
         if (holdProgress >= 100) {
           clearInterval(holdTimer);
           launchConfetti();
-          jumpToSongMoment(CONFIG.highlightMomentsSec.cargoPlane);
+          jumpToSongMoment(CONFIG.highlightMomentsSec.cargoPlane, 1);
           document.getElementById("cineCargo").classList.add("active");
         }
       }, 55);
@@ -1725,11 +1984,11 @@ Always cheering for you ❤️`
       }, 2450);
     }
     function triggerSpaceRocketCutscene() {
-      jumpToSongMoment(CONFIG.highlightMomentsSec.rocketSpace);
+      jumpToSongMoment(CONFIG.highlightMomentsSec.rocketSpace, 2);
       document.getElementById("cineRocket").classList.add("active");
     }
 
-    /* --- 11 (EXTRA 1): WHACK-A-GIGGLE EMOJI --- */
+    /* --- 11: WHACK-A-GIGGLE EMOJI --- */
     function initWhackGame() {
       const grid = document.getElementById("whackGrid");
       const scoreEl = document.getElementById("whackScoreText");
@@ -1767,7 +2026,7 @@ Always cheering for you ❤️`
       }, 680));
     }
 
-    /* --- 12 (EXTRA 2): DODGE FLYING PIES --- */
+    /* --- 12: DODGE FLYING PIES --- */
     let dodgeX = 42;
     function moveDodgePlayer(dir) {
       dodgeX = Math.max(4, Math.min(82, dodgeX + dir * 18));
@@ -1817,7 +2076,7 @@ Always cheering for you ❤️`
       }, 650));
     }
 
-    /* --- 13 (EXTRA 3): RAPID TAP CAKE TURBO --- */
+    /* --- 13: RAPID TAP CAKE TURBO --- */
     let turboTaps = 0;
     function initTurboCake() {
       turboTaps = 0;
@@ -1832,7 +2091,7 @@ Always cheering for you ❤️`
       }
     }
 
-    /* --- 14 (EXTRA 4): UNSCRAMBLE SECRET WORD --- */
+    /* --- 14: UNSCRAMBLE SECRET WORD --- */
     const targetWord = "BIRTHDAY";
     let currentGuess = "";
     function initUnscrambleGame() {
@@ -1871,7 +2130,7 @@ Always cheering for you ❤️`
       });
     }
 
-    /* --- 15 (EXTRA 5): SIMON SAYS -> MOON LANDING CUTSCENE --- */
+    /* --- 15: SIMON SAYS -> MOON LANDING CUTSCENE --- */
     let simonSeq = [];
     let simonUserIdx = 0;
     let simonLocked = true;
@@ -1904,7 +2163,7 @@ Always cheering for you ❤️`
         if (simonUserIdx === simonSeq.length) {
           simonLocked = true;
           launchConfetti();
-          jumpToSongMoment(CONFIG.highlightMomentsSec.moonLanding);
+          jumpToSongMoment(CONFIG.highlightMomentsSec.moonLanding, 3);
           document.getElementById("cineMoon").classList.add("active");
         }
       } else {
@@ -1913,7 +2172,7 @@ Always cheering for you ❤️`
       }
     }
 
-    /* --- 16 (EXTRA 6): FIND THE DIAMOND BOX --- */
+    /* --- 16: FIND THE DIAMOND BOX --- */
     let diamondBoxIdx = 1;
     function initCupsGame() {
       diamondBoxIdx = Math.floor(Math.random() * 3);
@@ -1933,7 +2192,7 @@ Always cheering for you ❤️`
       }
     }
 
-    /* --- 17 (EXTRA 7): BALANCE THE WOBBLING CAKE --- */
+    /* --- 17: BALANCE THE WOBBLING CAKE --- */
     let cakeAngle = 0;
     let balanceSec = 7;
     function nudgeCake(delta) {
@@ -1966,7 +2225,7 @@ Always cheering for you ❤️`
       }, 1000));
     }
 
-    /* --- 18 (EXTRA 8 & 9): SPOT ODD EMOJI + BALLOON SNIPER --- */
+    /* --- 18: EAGLE EYES --- */
     let eagleStage = 1;
     function initEagleGame() {
       eagleStage = 1;
@@ -2000,7 +2259,7 @@ Always cheering for you ❤️`
       }
     }
 
-    /* --- 19 (EXTRA 10): JACKPOT SLOT -> FINAL LETTER -> GALAXY --- */
+    /* --- 19: JACKPOT SLOT -> FINAL LETTER -> GALAXY --- */
     function spinSlotMachine() {
       document.getElementById("slotSpinBtn").disabled = true;
       const icons = ["👑", "🎂", "💎", "✨"];
@@ -2040,7 +2299,7 @@ Always cheering for you ❤️`
       }
     }
 
-    // NEW SCENE START
+    /* --- GALAXY & PORTRAIT FINALE --- */
     const GALAXY_CONFIG = {
       portraitUrl: "https://files.catbox.moe/0nyv3d.jpg",
       cropCenter: true,
@@ -2072,7 +2331,7 @@ Always cheering for you ❤️`
     let galaxyInitialized = false;
 
     function startGalaxyFinale() {
-      jumpToSongMoment(CONFIG.highlightMomentsSec.galaxyFinale);
+      jumpToSongMoment(CONFIG.highlightMomentsSec.galaxyFinale, 0);
       const overlay = document.getElementById("galaxyFinaleOverlay");
       const mainCard = document.getElementById("mainCard");
       document.getElementById("portraitGoldTitle").textContent = GALAXY_CONFIG.captionText;
@@ -2662,7 +2921,6 @@ Always cheering for you ❤️`
 
       animate();
     }
-    // NEW SCENE END
   </script>
 </body>
 </html>
