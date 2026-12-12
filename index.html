@@ -43,7 +43,6 @@
       position: relative;
     }
 
-    /* Cinematic Ambient Aurora & Starfield */
     .cinema-backdrop {
       position: fixed;
       inset: 0;
@@ -60,32 +59,9 @@
       animation: auroraDrift 11s ease-in-out infinite alternate;
     }
 
-    .aurora-orb.one {
-      width: 320px;
-      height: 320px;
-      background: #e11d48;
-      top: -70px;
-      left: -60px;
-    }
-
-    .aurora-orb.two {
-      width: 340px;
-      height: 340px;
-      background: #8b5cf6;
-      bottom: -80px;
-      right: -70px;
-      animation-delay: -4s;
-    }
-
-    .aurora-orb.three {
-      width: 240px;
-      height: 240px;
-      background: #f59e0b;
-      top: 40%;
-      left: 55%;
-      opacity: 0.22;
-      animation-delay: -7s;
-    }
+    .aurora-orb.one { width: 320px; height: 320px; background: #e11d48; top: -70px; left: -60px; }
+    .aurora-orb.two { width: 340px; height: 340px; background: #8b5cf6; bottom: -80px; right: -70px; animation-delay: -4s; }
+    .aurora-orb.three { width: 240px; height: 240px; background: #f59e0b; top: 40%; left: 55%; opacity: 0.22; animation-delay: -7s; }
 
     @keyframes auroraDrift {
       0% { transform: translate(0, 0) scale(1); }
@@ -115,7 +91,6 @@
       100% { transform: translateY(-108vh) rotate(28deg); opacity: 0; }
     }
 
-    /* Screen Wipe Flash when changing steps */
     .step-wipe {
       position: fixed;
       inset: 0;
@@ -168,14 +143,8 @@
     }
 
     @keyframes introCardArrive {
-      0% {
-        opacity: 0;
-        transform: perspective(900px) translateY(36px) rotateX(10deg) scale(0.9);
-      }
-      100% {
-        opacity: 1;
-        transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
-      }
+      0% { opacity: 0; transform: perspective(900px) translateY(36px) rotateX(10deg) scale(0.9); }
+      100% { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg) scale(1); }
     }
 
     .app-card.card-transition {
@@ -183,18 +152,9 @@
     }
 
     @keyframes cardCinematicEnter {
-      0% {
-        transform: perspective(900px) scale(0.92) translateY(18px) rotateY(-4deg);
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-      }
-      55% {
-        transform: perspective(900px) scale(1.02) translateY(-3px) rotateY(1.5deg);
-        box-shadow: 0 28px 60px rgba(225, 29, 72, 0.35);
-      }
-      100% {
-        transform: perspective(900px) scale(1) translateY(0) rotateY(0deg);
-        box-shadow: var(--shadow);
-      }
+      0% { transform: perspective(900px) scale(0.92) translateY(18px) rotateY(-4deg); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); }
+      55% { transform: perspective(900px) scale(1.02) translateY(-3px) rotateY(1.5deg); box-shadow: 0 28px 60px rgba(225, 29, 72, 0.35); }
+      100% { transform: perspective(900px) scale(1) translateY(0) rotateY(0deg); box-shadow: var(--shadow); }
     }
 
     .cinema-ribbon {
@@ -211,12 +171,6 @@
       border-radius: 999px;
       margin-bottom: 8px;
       box-shadow: 0 4px 14px rgba(225, 29, 72, 0.22);
-      animation: ribbonSlide 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes ribbonSlide {
-      0% { opacity: 0; transform: translateY(-10px) scale(0.85); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .step-badge {
@@ -230,13 +184,6 @@
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 10px;
-      animation: badgeBounce 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes badgeBounce {
-      0% { transform: scale(0.68); opacity: 0; }
-      70% { transform: scale(1.08); }
-      100% { transform: scale(1); opacity: 1; }
     }
 
     h1, h2 {
@@ -268,34 +215,16 @@
       margin-bottom: 16px;
     }
 
-    .screen {
-      display: none;
-    }
-
-    .screen.active {
-      display: block;
-    }
+    .screen { display: none; }
+    .screen.active { display: block; }
 
     .screen.active > * {
       animation: staggerReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    .screen.active > *:nth-child(2) { animation-delay: 0.05s; }
-    .screen.active > *:nth-child(3) { animation-delay: 0.1s; }
-    .screen.active > *:nth-child(4) { animation-delay: 0.15s; }
-    .screen.active > *:nth-child(5) { animation-delay: 0.2s; }
-
     @keyframes staggerReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(18px) scale(0.96);
-        filter: blur(3px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-      }
+      0% { opacity: 0; transform: translateY(18px) scale(0.96); filter: blur(3px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
     .btn {
@@ -313,9 +242,7 @@
       transition: transform 0.16s, box-shadow 0.2s;
     }
 
-    .btn:active {
-      transform: scale(0.96);
-    }
+    .btn:active { transform: scale(0.96); }
 
     .btn-secondary {
       margin-top: 10px;
@@ -325,59 +252,19 @@
       box-shadow: none;
     }
 
-    /* PIN LOCK */
-    .pin-dots {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin: 14px 0 20px;
-    }
+    .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 14px 0 20px; }
+    .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent-soft); transition: all 0.2s; }
+    .pin-dot.filled { background: var(--accent); border-color: var(--accent); transform: scale(1.2); box-shadow: 0 0 12px rgba(225, 29, 72, 0.55); }
 
-    .pin-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 2px solid var(--accent-soft);
-      transition: all 0.2s;
-    }
-
-    .pin-dot.filled {
-      background: var(--accent);
-      border-color: var(--accent);
-      transform: scale(1.2);
-      box-shadow: 0 0 12px rgba(225, 29, 72, 0.55);
-    }
-
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      max-width: 260px;
-      margin: 0 auto;
-    }
-
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 260px; margin: 0 auto; }
     .key {
-      height: 52px;
-      border-radius: 16px;
-      border: 1px solid rgba(225, 29, 72, 0.16);
-      background: #fff;
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.08);
-      transition: transform 0.14s, background 0.15s;
+      height: 52px; border-radius: 16px; border: 1px solid rgba(225, 29, 72, 0.16);
+      background: #fff; font-size: 20px; font-weight: 600; color: var(--text); cursor: pointer;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.08); transition: transform 0.14s, background 0.15s;
     }
+    .key:active { background: #ffe4ec; transform: scale(0.92); }
 
-    .key:active {
-      background: #ffe4ec;
-      transform: scale(0.92);
-    }
-
-    .shake {
-      animation: shake 0.35s ease;
-    }
-
+    .shake { animation: shake 0.35s ease; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-8px); }
@@ -385,476 +272,190 @@
       75% { transform: translateX(-5px); }
     }
 
-    /* SCRATCH CARD */
     .scratch-wrap {
-      position: relative;
-      width: 270px;
-      height: 145px;
-      margin: 0 auto 18px;
-      border-radius: 20px;
-      overflow: hidden;
-      background: #fff0f4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: relative; width: 270px; height: 145px; margin: 0 auto 18px;
+      border-radius: 20px; overflow: hidden; background: #fff0f4;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
       border: 2px dashed var(--accent-soft);
     }
+    .scratch-secret { font-family: 'Caveat', cursive; font-size: 27px; color: var(--accent); font-weight: 700; }
+    #scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
 
-    .scratch-secret {
-      font-family: 'Caveat', cursive;
-      font-size: 27px;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    #scratchCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-    }
-
-    /* MEMORY MATCH */
-    .memory-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 9px;
-      margin-bottom: 14px;
-    }
-
+    .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 14px; }
     .m-card {
-      aspect-ratio: 1;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #fb7185, #e11d48);
-      color: #fff;
-      font-size: 23px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.25s, background 0.25s;
+      aspect-ratio: 1; border-radius: 14px; background: linear-gradient(135deg, #fb7185, #e11d48);
+      color: #fff; font-size: 23px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.25s, background 0.25s;
     }
+    .m-card.flipped, .m-card.matched { background: #fff; border: 2px solid #fda4af; transform: rotateY(180deg); }
+    .m-card span { display: none; transform: rotateY(180deg); }
+    .m-card.flipped span, .m-card.matched span { display: block; }
 
-    .m-card.flipped, .m-card.matched {
-      background: #fff;
-      border: 2px solid #fda4af;
-      transform: rotateY(180deg);
-    }
-
-    .m-card span {
-      display: none;
-      transform: rotateY(180deg);
-    }
-
-    .m-card.flipped span, .m-card.matched span {
-      display: block;
-    }
-
-    /* POLAROID */
     .polaroid-box {
-      background: #fff;
-      padding: 10px 10px 18px;
-      border-radius: 18px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
-      margin-bottom: 16px;
-      transform: rotate(-1.5deg);
-      transition: transform 0.3s ease;
+      background: #fff; padding: 10px 10px 18px; border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12); margin-bottom: 16px;
+      transform: rotate(-1.5deg); transition: transform 0.3s ease;
     }
+    .polaroid-box img { width: 100%; height: 225px; object-fit: cover; border-radius: 12px; background: #ffe4ec; display: block; }
+    .polaroid-caption { font-family: 'Caveat', cursive; font-size: 24px; margin-top: 10px; }
 
-    .polaroid-box:active {
-      transform: rotate(0deg) scale(0.98);
-    }
-
-    .polaroid-box img {
-      width: 100%;
-      height: 225px;
-      object-fit: cover;
-      border-radius: 12px;
-      background: #ffe4ec;
-      display: block;
-    }
-
-    .polaroid-caption {
-      font-family: 'Caveat', cursive;
-      font-size: 24px;
-      margin-top: 10px;
-    }
-
-    /* HOLD HEART */
     .hold-circle {
-      width: 108px;
-      height: 108px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #ffe4ec, #fecdd3);
-      margin: 8px auto 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 44px;
-      cursor: pointer;
-      box-shadow: 0 0 25px rgba(225, 29, 72, 0.25);
-      transition: transform 0.2s;
+      width: 108px; height: 108px; border-radius: 50%;
+      background: radial-gradient(circle, #ffe4ec, #fecdd3); margin: 8px auto 16px;
+      display: flex; align-items: center; justify-content: center; font-size: 44px;
+      cursor: pointer; box-shadow: 0 0 25px rgba(225, 29, 72, 0.25); transition: transform 0.2s;
     }
-
     .hold-circle.holding { transform: scale(1.14); box-shadow: 0 0 38px rgba(225, 29, 72, 0.5); }
 
-    .progress-bar {
-      width: 100%;
-      height: 10px;
-      background: #ffe4ec;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
+    .progress-bar { width: 100%; height: 10px; background: #ffe4ec; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e11d48, #f59e0b); transition: width 0.08s linear; }
 
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #e11d48, #f59e0b);
-      transition: width 0.08s linear;
-    }
-
-    /* CANDLE BLOW */
-    .cake-stage {
-      font-size: 62px;
-      margin: 12px 0;
-      position: relative;
-      display: inline-block;
-    }
-
-    .flame {
-      font-size: 28px;
-      position: absolute;
-      top: -16px;
-      left: 50%;
-      transform: translateX(-50%);
-      animation: flicker 0.35s infinite alternate;
-      cursor: pointer;
-    }
-
-    .flame.out {
-      opacity: 0;
-      transform: translateX(-50%) scale(0.2);
-      transition: all 0.4s ease;
-    }
+    .cake-stage { font-size: 62px; margin: 12px 0; position: relative; display: inline-block; }
+    .flame { font-size: 28px; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); animation: flicker 0.35s infinite alternate; cursor: pointer; }
+    .flame.out { opacity: 0; transform: translateX(-50%) scale(0.2); transition: all 0.4s ease; }
 
     @keyframes flicker {
       from { transform: translateX(-50%) scale(0.95) rotate(-3deg); }
       to { transform: translateX(-50%) scale(1.08) rotate(3deg); }
     }
 
-    /* SHARED ARENAS & PILLS */
     .arena-box {
-      position: relative;
-      width: 100%;
-      height: 220px;
-      background: linear-gradient(180deg, #fff0f4, #ffe4ec);
-      border-radius: 18px;
-      border: 1px solid rgba(225, 29, 72, 0.18);
-      overflow: hidden;
-      margin-bottom: 14px;
+      position: relative; width: 100%; height: 220px;
+      background: linear-gradient(180deg, #fff0f4, #ffe4ec); border-radius: 18px;
+      border: 1px solid rgba(225, 29, 72, 0.18); overflow: hidden; margin-bottom: 14px;
     }
 
-    .score-pill {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
+    .score-pill { display: inline-block; font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+    .falling-item { position: absolute; top: -36px; font-size: 28px; cursor: pointer; padding: 4px; }
+
+    .trivia-card { background: #fff; border: 1px solid rgba(225, 29, 72, 0.16); border-radius: 18px; padding: 16px 12px; margin-bottom: 14px; }
+    .trivia-q { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+    .trivia-options { display: flex; flex-direction: column; gap: 8px; }
+    .trivia-opt {
+      padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(225, 29, 72, 0.22);
+      background: #fff5f7; color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+
+    .pop-bubble {
+      position: absolute; width: 44px; height: 44px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.92), rgba(251,113,133,0.58));
+      border: 1.5px solid rgba(225, 29, 72, 0.35); cursor: pointer;
+    }
+
+    .wheel-wrap { position: relative; width: 170px; height: 170px; margin: 6px auto 14px; }
+    .wheel-pointer { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 22px; z-index: 5; }
+    .wheel-disc {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: conic-gradient(#fb7185 0deg 90deg, #fbbf24 90deg 180deg, #c084fc 180deg 270deg, #38bdf8 270deg 360deg);
+      border: 4px solid #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+      transition: transform 2.4s cubic-bezier(0.15, 0.85, 0.25, 1);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .wheel-hub {
+      width: 40px; height: 40px; border-radius: 50%; background: #fff;
+      color: var(--accent); font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .whack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .whack-hole {
+      height: 64px; border-radius: 16px; background: #ffe4ec; border: 2px solid #fda4af;
+      display: flex; align-items: center; justify-content: center; font-size: 30px; cursor: pointer;
+    }
+
+    .dodge-player { position: absolute; bottom: 10px; width: 44px; height: 44px; font-size: 32px; line-height: 44px; text-align: center; transition: left 0.08s linear; }
+    .dual-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .turbo-cake-btn {
+      width: 118px; height: 118px; border-radius: 50%; border: 4px solid #fda4af;
+      background: #fff; font-size: 54px; margin: 10px auto 16px; cursor: pointer;
+      box-shadow: 0 12px 24px rgba(225, 29, 72, 0.2); transition: transform 0.07s;
+    }
+    .turbo-cake-btn:active { transform: scale(0.9); }
+
+    .word-slots { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+    .word-slot {
+      width: 34px; height: 40px; border-radius: 10px; background: #fff;
+      border: 2px solid var(--accent-soft); display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; color: var(--accent);
+    }
+
+    .letter-bank { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+    .letter-tile { width: 38px; height: 40px; border-radius: 10px; border: none; background: var(--accent); color: #fff; font-weight: 700; font-size: 16px; cursor: pointer; }
+    .letter-tile:disabled { opacity: 0.3; }
+
+    .simon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 220px; margin: 0 auto 14px; }
+    .simon-pad { height: 82px; border-radius: 18px; opacity: 0.65; cursor: pointer; transition: opacity 0.15s, transform 0.12s; }
+    .simon-pad.lit { opacity: 1; transform: scale(1.06); box-shadow: 0 0 22px rgba(225, 29, 72, 0.45); }
+
+    .cups-row { display: flex; justify-content: space-around; align-items: center; height: 130px; margin-bottom: 14px; }
+    .gift-cup { font-size: 48px; cursor: pointer; transition: transform 0.25s; }
+
+    /* OCEAN SHIP 4-CHOICE SCENE */
+    .ocean-canvas {
+      width: 100%;
+      height: 175px;
+      border-radius: 18px;
+      background: #060b1e;
+      display: block;
+      margin-bottom: 12px;
+      border: 1px solid rgba(14, 116, 144, 0.35);
+    }
+
+    .ship-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
       margin-bottom: 10px;
     }
 
-    .falling-item {
-      position: absolute;
-      top: -36px;
-      font-size: 28px;
-      cursor: pointer;
-      padding: 4px;
-    }
-
-    /* TRIVIA */
-    .trivia-card {
+    .ship-choice-btn {
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(225, 29, 72, 0.28);
       background: #fff;
-      border: 1px solid rgba(225, 29, 72, 0.16);
-      border-radius: 18px;
-      padding: 16px 12px;
-      margin-bottom: 14px;
-    }
-
-    .trivia-q {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .trivia-options {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .trivia-opt {
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(225, 29, 72, 0.22);
-      background: #fff5f7;
       color: var(--text);
       font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* BUBBLES */
-    .pop-bubble {
-      position: absolute;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.92), rgba(251,113,133,0.58));
-      border: 1.5px solid rgba(225, 29, 72, 0.35);
-      cursor: pointer;
-    }
-
-    /* WHEEL */
-    .wheel-wrap {
-      position: relative;
-      width: 170px;
-      height: 170px;
-      margin: 6px auto 14px;
-    }
-
-    .wheel-pointer {
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 22px;
-      z-index: 5;
-    }
-
-    .wheel-disc {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: conic-gradient(#fb7185 0deg 90deg, #fbbf24 90deg 180deg, #c084fc 180deg 270deg, #38bdf8 270deg 360deg);
-      border: 4px solid #fff;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
-      transition: transform 2.4s cubic-bezier(0.15, 0.85, 0.25, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .wheel-hub {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: #fff;
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* 10 EXTRA FUNNY GAMES STYLES */
-    .whack-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .whack-hole {
-      height: 64px;
-      border-radius: 16px;
-      background: #ffe4ec;
-      border: 2px solid #fda4af;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
-      cursor: pointer;
-    }
-
-    .dodge-player {
-      position: absolute;
-      bottom: 10px;
-      width: 44px;
-      height: 44px;
-      font-size: 32px;
-      line-height: 44px;
-      text-align: center;
-      transition: left 0.08s linear;
-    }
-
-    .dual-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .turbo-cake-btn {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      border: 4px solid #fda4af;
-      background: #fff;
-      font-size: 54px;
-      margin: 10px auto 16px;
-      cursor: pointer;
-      box-shadow: 0 12px 24px rgba(225, 29, 72, 0.2);
-      transition: transform 0.07s;
-    }
-
-    .turbo-cake-btn:active {
-      transform: scale(0.9);
-    }
-
-    .word-slots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .word-slot {
-      width: 34px;
-      height: 40px;
-      border-radius: 10px;
-      background: #fff;
-      border: 2px solid var(--accent-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: var(--accent);
-    }
-
-    .letter-bank {
-      display: flex;
-      justify-content: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .letter-tile {
-      width: 38px;
-      height: 40px;
-      border-radius: 10px;
-      border: none;
-      background: var(--accent);
-      color: #fff;
+      font-size: 12px;
       font-weight: 700;
-      font-size: 16px;
       cursor: pointer;
+      line-height: 1.3;
+      transition: transform 0.14s, background 0.15s;
     }
 
-    .letter-tile:disabled {
-      opacity: 0.3;
+    .ship-choice-btn:hover {
+      background: #fff0f4;
+      transform: translateY(-1px);
     }
 
-    .simon-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      max-width: 220px;
-      margin: 0 auto 14px;
-    }
-
-    .simon-pad {
-      height: 82px;
-      border-radius: 18px;
-      opacity: 0.65;
-      cursor: pointer;
-      transition: opacity 0.15s, transform 0.12s;
-    }
-
-    .simon-pad.lit {
-      opacity: 1;
-      transform: scale(1.06);
-      box-shadow: 0 0 22px rgba(225, 29, 72, 0.45);
-    }
-
-    .cups-row {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      height: 130px;
-      margin-bottom: 14px;
-    }
-
-    .gift-cup {
-      font-size: 48px;
-      cursor: pointer;
-      transition: transform 0.25s;
-    }
-
-    .odd-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .odd-cell {
-      height: 52px;
-      border-radius: 12px;
-      background: #fff;
-      border: 1px solid rgba(225, 29, 72, 0.18);
-      font-size: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .slot-reels {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin: 14px 0 18px;
-    }
-
-    .slot-box {
-      width: 68px;
-      height: 76px;
-      border-radius: 16px;
-      background: #fff;
-      border: 2px solid var(--accent-soft);
-      font-size: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 2px 8px rgba(0,0,0,0.06);
-    }
-
-    /* CINEMATIC OVERLAYS (CARGO PLANE, ROCKET SPACE, MOON LANDING) */
-    .cinematic-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 150;
-      background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
-      color: #fff;
+    .surprise-banner {
       display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      overflow: hidden;
+      background: #fffdf9;
+      border: 1.5px solid #fda4af;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+      text-align: left;
     }
 
-    .cinematic-overlay.active {
-      display: flex;
-      animation: fadeSlide 0.5s ease;
+    .surprise-banner.visible {
+      display: block;
     }
+
+    .odd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .odd-cell { height: 52px; border-radius: 12px; background: #fff; border: 1px solid rgba(225, 29, 72, 0.18); font-size: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+    .slot-reels { display: flex; justify-content: center; gap: 12px; margin: 14px 0 18px; }
+    .slot-box { width: 68px; height: 76px; border-radius: 16px; background: #fff; border: 2px solid var(--accent-soft); font-size: 36px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 2px 8px rgba(0,0,0,0.06); }
+
+    .cinematic-overlay {
+      position: fixed; inset: 0; z-index: 150;
+      background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+      color: #fff; display: none; flex-direction: column;
+      align-items: center; justify-content: center; padding: 24px; text-align: center; overflow: hidden;
+    }
+
+    .cinematic-overlay.active { display: flex; animation: fadeSlide 0.5s ease; }
 
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(14px) scale(0.98); }
@@ -862,64 +463,31 @@
     }
 
     .cine-stage {
-      position: relative;
-      width: 100%;
-      max-width: 400px;
-      height: 290px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-      margin-bottom: 18px;
+      position: relative; width: 100%; max-width: 400px; height: 290px;
+      border-radius: 24px; background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14); overflow: hidden; margin-bottom: 18px;
     }
 
     .cine-stars {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background-image: radial-gradient(#fff 1px, transparent 1px), radial-gradient(#fde68a 1.5px, transparent 1.5px);
-      background-size: 38px 38px, 64px 64px;
-      background-position: 0 0, 18px 24px;
-      opacity: 0.45;
+      background-size: 38px 38px, 64px 64px; background-position: 0 0, 18px 24px; opacity: 0.45;
     }
 
-    .cargo-plane {
-      position: absolute;
-      top: 36px;
-      left: -90px;
-      font-size: 46px;
-      animation: flyPlane 4.5s linear forwards;
-    }
-
+    .cargo-plane { position: absolute; top: 36px; left: -90px; font-size: 46px; animation: flyPlane 4.5s linear forwards; }
     @keyframes flyPlane {
       0% { left: -90px; transform: translateY(0); }
       50% { left: 45%; transform: translateY(-6px); }
       100% { left: 115%; transform: translateY(0); }
     }
 
-    .airdrop-crate {
-      position: absolute;
-      top: 68px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 38px;
-      opacity: 0;
-      animation: dropCrate 3.4s 1.6s ease-out forwards;
-    }
-
+    .airdrop-crate { position: absolute; top: 68px; left: 50%; transform: translateX(-50%); font-size: 38px; opacity: 0; animation: dropCrate 3.4s 1.6s ease-out forwards; }
     @keyframes dropCrate {
       0% { opacity: 1; top: 68px; }
       100% { opacity: 1; top: 205px; }
     }
 
-    .space-rocket {
-      position: absolute;
-      bottom: -60px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-45deg);
-      font-size: 52px;
-      animation: launchRocket 3.6s ease-in-out forwards;
-    }
-
+    .space-rocket { position: absolute; bottom: -60px; left: 50%; transform: translateX(-50%) rotate(-45deg); font-size: 52px; animation: launchRocket 3.6s ease-in-out forwards; }
     @keyframes launchRocket {
       0% { bottom: -60px; }
       65% { bottom: 165px; }
@@ -927,216 +495,71 @@
     }
 
     .space-portrait-card {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.4);
-      opacity: 0;
-      animation: revealSpaceCard 1.1s 2.2s ease-out forwards;
-      text-align: center;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0; animation: revealSpaceCard 1.1s 2.2s ease-out forwards; text-align: center;
     }
+    .space-portrait-card img { width: 118px; height: 118px; border-radius: 50%; object-fit: cover; border: 3px solid #fbbf24; box-shadow: 0 0 28px rgba(251, 191, 36, 0.65); }
+    @keyframes revealSpaceCard { to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 
-    .space-portrait-card img {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #fbbf24;
-      box-shadow: 0 0 28px rgba(251, 191, 36, 0.65);
-    }
-
-    @keyframes revealSpaceCard {
-      to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    }
-
-    .moon-surface {
-      position: absolute;
-      bottom: -45px;
-      left: -10%;
-      width: 120%;
-      height: 115px;
-      border-radius: 50% 50% 0 0;
-      background: radial-gradient(circle at top, #e2e8f0, #94a3b8);
-      box-shadow: 0 -10px 30px rgba(255, 255, 255, 0.22);
-    }
-
-    .lunar-lander {
-      position: absolute;
-      top: -60px;
-      left: 34%;
-      font-size: 46px;
-      animation: landMoon 2.8s ease-out forwards;
-    }
-
-    @keyframes landMoon {
-      0% { top: -60px; }
-      100% { top: 165px; }
-    }
-
-    .moon-memory-holo {
-      position: absolute;
-      top: 26px;
-      right: 22px;
-      width: 145px;
-      background: rgba(255, 255, 255, 0.95);
-      color: #1e293b;
-      padding: 6px 6px 10px;
-      border-radius: 12px;
-      opacity: 0;
-      transform: scale(0.7);
-      animation: holoPop 0.9s 2.4s ease-out forwards;
-    }
-
-    .moon-memory-holo img {
+    .moon-canvas {
       width: 100%;
-      height: 92px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-
-    @keyframes holoPop {
-      to { opacity: 1; transform: scale(1); }
+      height: 100%;
+      display: block;
     }
 
     .cine-msg-box {
-      max-width: 390px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 20px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
-      opacity: 0;
-      animation: fadeSlide 0.8s 2.6s ease forwards;
+      max-width: 390px; background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 20px;
+      padding: 16px 18px; margin-bottom: 16px;
+      opacity: 0; animation: fadeSlide 0.8s 1.4s ease forwards;
     }
 
-    /* FINAL LETTER */
     .letter-paper {
-      background: #fffdf9;
-      border: 1px solid #f3e5d8;
-      border-radius: 18px;
-      padding: 18px 16px;
-      text-align: left;
-      max-height: 270px;
-      overflow-y: auto;
-      line-height: 1.65;
-      font-size: 14px;
-      color: #3b232a;
-      margin-bottom: 14px;
-      white-space: pre-line;
+      background: #fffdf9; border: 1px solid #f3e5d8; border-radius: 18px;
+      padding: 18px 16px; text-align: left; max-height: 270px; overflow-y: auto;
+      line-height: 1.65; font-size: 14px; color: #3b232a; margin-bottom: 14px; white-space: pre-line;
     }
 
-    .confetti {
-      position: fixed;
-      width: 8px;
-      height: 8px;
-      top: -10px;
-      z-index: 199;
-      pointer-events: none;
-      animation: fall linear forwards;
-    }
+    .confetti { position: fixed; width: 8px; height: 8px; top: -10px; z-index: 199; pointer-events: none; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
 
-    @keyframes fall {
-      to { transform: translateY(105vh) rotate(720deg); }
-    }
-
-    /* GALAXY & PORTRAIT FINALE */
     #galaxyFinaleOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: #020205;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 1.1s ease;
-      overflow: hidden;
-      touch-action: none;
+      position: fixed; inset: 0; z-index: 200; background: #020205;
+      opacity: 0; pointer-events: none; transition: opacity 1.1s ease; overflow: hidden; touch-action: none;
     }
-
-    #galaxyFinaleOverlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    #galaxyCanvasContainer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
+    #galaxyFinaleOverlay.active { opacity: 1; pointer-events: auto; }
+    #galaxyCanvasContainer { position: absolute; inset: 0; width: 100%; height: 100%; }
 
     #galaxyFlash {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: radial-gradient(circle at center, rgba(255, 224, 150, 0.95) 0%, rgba(255, 160, 60, 0.45) 45%, rgba(0, 0, 0, 0) 80%);
-      opacity: 0;
-      pointer-events: none;
-      mix-blend-mode: screen;
-      transition: opacity 0.25s ease-out;
+      opacity: 0; pointer-events: none; mix-blend-mode: screen; transition: opacity 0.25s ease-out;
     }
 
     #rotateHintPopup {
-      position: absolute;
-      bottom: 13%;
-      left: 50%;
+      position: absolute; bottom: 13%; left: 50%;
       transform: translateX(-50%) translateY(10px);
-      background: rgba(15, 14, 28, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(15, 14, 28, 0.72); backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 215, 130, 0.35);
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), 0 0 24px rgba(138, 92, 246, 0.28);
-      color: #fff7e6;
-      padding: 12px 22px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.5s ease, transform 0.5s ease;
-      white-space: nowrap;
+      color: #fff7e6; padding: 12px 22px; border-radius: 999px;
+      display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.5s ease, transform 0.5s ease; white-space: nowrap;
     }
+    #rotateHintPopup.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    #rotateHintPopup.visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .swipe-hand-icon {
-      display: inline-block;
-      font-size: 20px;
-      animation: swipeHintGesture 1.35s ease-in-out infinite;
-    }
-
+    .swipe-hand-icon { display: inline-block; font-size: 20px; animation: swipeHintGesture 1.35s ease-in-out infinite; }
     @keyframes swipeHintGesture {
       0%, 100% { transform: translateX(-5px) rotate(-10deg); }
       50% { transform: translateX(7px) rotate(12deg); }
     }
 
     #portraitCaptionBanner {
-      position: absolute;
-      bottom: 7%;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 1.4s ease;
-      width: 90%;
+      position: absolute; bottom: 7%; left: 50%; transform: translateX(-50%);
+      text-align: center; opacity: 0; pointer-events: none; transition: opacity 1.4s ease; width: 90%;
     }
-
-    #portraitCaptionBanner.visible {
-      opacity: 1;
-    }
-
-    #portraitCaptionBanner .gold-script {
-      font-family: 'Caveat', cursive;
-      font-size: 34px;
-      color: #ffcf70;
-      text-shadow: 0 0 18px rgba(255, 175, 65, 0.6);
-    }
+    #portraitCaptionBanner.visible { opacity: 1; }
+    #portraitCaptionBanner .gold-script { font-family: 'Caveat', cursive; font-size: 34px; color: #ffcf70; text-shadow: 0 0 18px rgba(255, 175, 65, 0.6); }
   </style>
 </head>
 <body>
@@ -1149,15 +572,15 @@
   <div class="bg-hearts" id="bgHearts"></div>
   <div class="step-wipe" id="stepWipe"></div>
 
-  <!-- Hidden Auto-Playing Audio Element -->
   <audio id="bgMusic" preload="auto" loop></audio>
+  <audio id="choiceMusic" preload="auto"></audio>
 
   <div class="app-card" id="mainCard">
 
     <!-- 1: SECRET PIN LOCK -->
     <div class="screen active" id="screen1">
       <div class="cinema-ribbon">✦ CINEMATIC EDITION ✦</div>
-      <div class="step-badge">Locked Surprise • 1/19</div>
+      <div class="step-badge">Locked Surprise • 1/18</div>
       <div class="handwriting" id="titleName">Hey Craft ✨</div>
       <p class="sub" id="pinHint">Enter our 4-digit secret code to unlock your birthday surprise (Hint: 1234)</p>
       <div class="pin-dots" id="pinDots">
@@ -1182,7 +605,7 @@
     <!-- 2: SCRATCH CARD -->
     <div class="screen" id="screen2">
       <div class="cinema-ribbon">✦ ACT I • REVEAL ✦</div>
-      <div class="step-badge">Puzzle 2/19 • Scratch It</div>
+      <div class="step-badge">Puzzle 2/18 • Scratch It</div>
       <h2>Rub the card with your finger</h2>
       <p class="sub">There is a hidden message waiting underneath.</p>
       <div class="scratch-wrap">
@@ -1195,7 +618,7 @@
     <!-- 3: MEMORY MATCH -->
     <div class="screen" id="screen3">
       <div class="cinema-ribbon">✦ ACT I • RECALL ✦</div>
-      <div class="step-badge">Puzzle 3/19 • Memory Match</div>
+      <div class="step-badge">Puzzle 3/18 • Memory Match</div>
       <h2>Match all 4 pairs</h2>
       <p class="sub">Tap two cards at a time to unlock our memories.</p>
       <div class="memory-grid" id="memoryGrid"></div>
@@ -1204,7 +627,7 @@
     <!-- 4: POLAROID MEMORIES -->
     <div class="screen" id="screen4">
       <div class="cinema-ribbon">✦ SNAPSHOTS ✦</div>
-      <div class="step-badge">Memories • 4/19</div>
+      <div class="step-badge">Memories • 4/18</div>
       <h2>Little moments with you</h2>
       <p class="sub">Tap the photo to flip through our snapshots.</p>
       <div class="polaroid-box" onclick="nextMemory()">
@@ -1217,7 +640,7 @@
     <!-- 5: HOLD HEART -->
     <div class="screen" id="screen5">
       <div class="cinema-ribbon">✦ AIRDROP SIGNAL ✦</div>
-      <div class="step-badge">Puzzle 5/19 • Heart Charge</div>
+      <div class="step-badge">Puzzle 5/18 • Heart Charge</div>
       <h2>Press & hold the heart</h2>
       <p class="sub">Fill the meter to 100% to call in a special delivery!</p>
       <div class="hold-circle" id="holdHeart">❤️</div>
@@ -1228,7 +651,7 @@
     <!-- 6: BLOW CANDLE -->
     <div class="screen" id="screen6">
       <div class="cinema-ribbon">✦ MIDNIGHT WISH ✦</div>
-      <div class="step-badge">Wish Time • 6/19</div>
+      <div class="step-badge">Wish Time • 6/18</div>
       <h2>Close your eyes & make a wish</h2>
       <p class="sub">Tap the flame to blow out the candle!</p>
       <div class="cake-stage">
@@ -1241,7 +664,7 @@
     <!-- 7: CATCH STARS -->
     <div class="screen" id="screen7">
       <div class="cinema-ribbon">✦ STARFALL ✦</div>
-      <div class="step-badge">Game 7/19 • Star Catch</div>
+      <div class="step-badge">Game 7/18 • Star Catch</div>
       <h2>Catch 10 falling stars & gifts</h2>
       <p class="sub">Tap the drifting items before they slip past!</p>
       <div class="score-pill" id="catchScoreText">Caught: 0 / 10</div>
@@ -1251,7 +674,7 @@
     <!-- 8: FRIENDSHIP TRIVIA -->
     <div class="screen" id="screen8">
       <div class="cinema-ribbon">✦ VIBE CHECK ✦</div>
-      <div class="step-badge">Game 8/19 • Vibe Check</div>
+      <div class="step-badge">Game 8/18 • Vibe Check</div>
       <h2 id="triviaStepTitle">Friendship Trivia (1/3)</h2>
       <p class="sub" id="triviaFeedback">Pick whichever fits best!</p>
       <div class="trivia-card">
@@ -1263,7 +686,7 @@
     <!-- 9: POP BUBBLES -->
     <div class="screen" id="screen9">
       <div class="cinema-ribbon">✦ CELEBRATION ✦</div>
-      <div class="step-badge">Game 9/19 • Bubble Pop</div>
+      <div class="step-badge">Game 9/18 • Bubble Pop</div>
       <h2>Pop 12 celebration bubbles</h2>
       <p class="sub">Tap the floating bubbles to charge the party meter.</p>
       <div class="score-pill" id="bubbleScoreText">Popped: 0 / 12</div>
@@ -1273,7 +696,7 @@
     <!-- 10: LUCKY WHEEL -->
     <div class="screen" id="screen10">
       <div class="cinema-ribbon">✦ LAUNCHPAD ✦</div>
-      <div class="step-badge">Game 10/19 • Lucky Wheel</div>
+      <div class="step-badge">Game 10/18 • Lucky Wheel</div>
       <h2>Spin for your birthday title</h2>
       <p class="sub" id="wheelResultText">Tap spin to see what you unlock!</p>
       <div class="wheel-wrap">
@@ -1287,7 +710,7 @@
     <!-- 11: WHACK-A-GIGGLE EMOJI -->
     <div class="screen" id="screen11">
       <div class="cinema-ribbon">✦ ARCADE CHAOS ✦</div>
-      <div class="step-badge">Funny Game 11/19 • Bonk Mode</div>
+      <div class="step-badge">Funny Game 11/18 • Bonk Mode</div>
       <h2>Bonk 8 giggling emojis!</h2>
       <p class="sub">Tap the silly faces before they hide back down.</p>
       <div class="score-pill" id="whackScoreText">Bonked: 0 / 8</div>
@@ -1297,7 +720,7 @@
     <!-- 12: DODGE FLYING PIES -->
     <div class="screen" id="screen12">
       <div class="cinema-ribbon">✦ ARCADE CHAOS ✦</div>
-      <div class="step-badge">Funny Game 12/19 • Frosting Dodge</div>
+      <div class="step-badge">Funny Game 12/18 • Frosting Dodge</div>
       <h2>Dodge the flying pies!</h2>
       <p class="sub">Survive 8 seconds without getting frosted.</p>
       <div class="score-pill" id="dodgeTimerText">Time left: 8s</div>
@@ -1313,7 +736,7 @@
     <!-- 13: RAPID TAP CAKE TURBO -->
     <div class="screen" id="screen13">
       <div class="cinema-ribbon">✦ SUGAR RUSH ✦</div>
-      <div class="step-badge">Funny Game 13/19 • Sugar Rush</div>
+      <div class="step-badge">Funny Game 13/18 • Sugar Rush</div>
       <h2>Tap the cake 25 times!</h2>
       <p class="sub">Mash the giant cake as fast as your thumb can go!</p>
       <div class="score-pill" id="turboScoreText">Taps: 0 / 25</div>
@@ -1325,7 +748,7 @@
     <!-- 14: UNSCRAMBLE SECRET WORD -->
     <div class="screen" id="screen14">
       <div class="cinema-ribbon">✦ WORD CIPHER ✦</div>
-      <div class="step-badge">Funny Game 14/19 • Word Mix</div>
+      <div class="step-badge">Funny Game 14/18 • Word Mix</div>
       <h2>Unscramble the magic word</h2>
       <p class="sub">Tap the letters in the right order!</p>
       <div class="word-slots" id="wordSlots"></div>
@@ -1336,7 +759,7 @@
     <!-- 15: SIMON SAYS COLOR BEAT -->
     <div class="screen" id="screen15">
       <div class="cinema-ribbon">✦ LIGHT SEQUENCE ✦</div>
-      <div class="step-badge">Funny Game 15/19 • Color Memory</div>
+      <div class="step-badge">Funny Game 15/18 • Color Memory</div>
       <h2>Repeat the glowing sequence</h2>
       <p class="sub" id="simonStatus">Watch the colors flash first...</p>
       <div class="simon-grid">
@@ -1350,7 +773,7 @@
     <!-- 16: FIND THE HIDDEN DIAMOND BOX -->
     <div class="screen" id="screen16">
       <div class="cinema-ribbon">✦ LUNAR VAULT ✦</div>
-      <div class="step-badge">Funny Game 16/19 • Mystery Box</div>
+      <div class="step-badge">Funny Game 16/18 • Mystery Box</div>
       <h2>Pick the box with the 💎</h2>
       <p class="sub" id="cupsHint">One of these 3 gift boxes holds the birthday diamond!</p>
       <div class="cups-row">
@@ -1360,24 +783,25 @@
       </div>
     </div>
 
-    <!-- 17: BALANCE THE WOBBLING CAKE -->
+    <!-- 17: OCEAN SHIP 4-CHOICE SURPRISE -->
     <div class="screen" id="screen17">
-      <div class="cinema-ribbon">✦ ZERO-G BALANCE ✦</div>
-      <div class="step-badge">Funny Game 17/19 • Cake Balance</div>
-      <h2>Keep the cake upright!</h2>
-      <p class="sub">Tap Left/Right so it doesn't tip over for 7s.</p>
-      <div class="score-pill" id="balanceTimerText">Balance: 7s</div>
-      <div style="font-size:66px; margin:16px 0; transition:transform 0.1s;" id="wobbleCakeIcon">🎂</div>
-      <div class="dual-controls">
-        <button class="btn btn-secondary" style="margin:0;" onclick="nudgeCake(-14)">◀ Tilt Left</button>
-        <button class="btn btn-secondary" style="margin:0;" onclick="nudgeCake(14)">Tilt Right ▶</button>
+      <div class="cinema-ribbon">✦ HIGH SEAS CHOICE ✦</div>
+      <div class="step-badge">Adventure 17/18 • Ocean Ship</div>
+      <h2>Choose your ship's course!</h2>
+      <p class="sub">Pick 1 of 4 routes on the ocean to trigger a surprise & song.</p>
+      <canvas class="ocean-canvas" id="oceanShipCanvas" width="360" height="175"></canvas>
+      <div class="ship-choice-grid" id="shipChoiceGrid"></div>
+      <div class="surprise-banner" id="shipSurpriseBanner">
+        <strong id="shipSurpriseTitle" style="color:var(--accent);"></strong>
+        <p id="shipSurpriseDesc" style="font-size:13px;color:var(--text);margin-top:4px;"></p>
       </div>
+      <button class="btn" id="shipContinueBtn" onclick="goToScreen(18)">Continue to Star Scout →</button>
     </div>
 
     <!-- 18: EAGLE EYES -->
     <div class="screen" id="screen18">
       <div class="cinema-ribbon">✦ STAR SCOUT ✦</div>
-      <div class="step-badge">Funny Game 18/19 • Eagle Eyes</div>
+      <div class="step-badge">Funny Game 18/18 • Eagle Eyes</div>
       <h2 id="eagleTitle">Spot the 1 odd emoji!</h2>
       <p class="sub" id="eagleSub">One emoji in this grid is sneaky—find it!</p>
       <div class="odd-grid" id="oddGrid"></div>
@@ -1386,7 +810,7 @@
     <!-- 19: JACKPOT SLOT -> FINAL LETTER -> GALAXY -->
     <div class="screen" id="screen19">
       <div class="cinema-ribbon">✦ GRAND FINALE ✦</div>
-      <div class="step-badge" id="finalBadge">Jackpot Finale • 19/19</div>
+      <div class="step-badge" id="finalBadge">Jackpot Finale</div>
       <div id="slotSection">
         <h2>Pull the Birthday Slot Lever!</h2>
         <p class="sub" id="slotSub">Match 3 crowns to unlock your final letter.</p>
@@ -1440,20 +864,14 @@
     <button class="btn" style="max-width:340px;" onclick="closeCinematic('cineRocket', 11)">Start Funny Mini-Games →</button>
   </div>
 
-  <!-- CINEMATIC 3: MOON LANDING + MEMORY PHOTO -->
+  <!-- CINEMATIC 3: ROCKET TO MOON + FLAG WITH PHOTO -->
   <div class="cinematic-overlay" id="cineMoon">
     <div class="cine-stage">
-      <div class="cine-stars"></div>
-      <div class="moon-surface"></div>
-      <div class="lunar-lander">🛸🚩</div>
-      <div class="moon-memory-holo">
-        <img id="moonMemImg" src="" alt="Moon Memory" />
-        <div style="font-family:'Caveat',cursive; font-size:16px; margin-top:4px;">Moonlight Memory 🌕</div>
-      </div>
+      <canvas class="moon-canvas" id="moonFlagCanvas" width="400" height="290"></canvas>
     </div>
     <div class="cine-msg-box">
-      <div class="handwriting" style="color:#fde68a;">Touchdown on the Moon! 🌕</div>
-      <p style="font-size:14px; margin-top:6px; color:#f1f5f9;">"Planting our flag on the moon so every night sky reminds you how awesome you are!"</p>
+      <div class="handwriting" style="color:#fde68a;">Flag Planted on the Moon! 🌕</div>
+      <p style="font-size:14px; margin-top:6px; color:#f1f5f9;">"Launching past Earth to the Moon and planting a flag with your picture in the night sky!"</p>
     </div>
     <button class="btn" style="max-width:340px;" onclick="closeCinematic('cineMoon', 16)">Final Stretch →</button>
   </div>
@@ -1499,6 +917,33 @@
           caption: "Here's to a million more birthdays together 🎂"
         }
       ],
+      moonFlagPhotoUrl: "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&q=80",
+      shipChoices: [
+        {
+          label: "1. Golden Lighthouse",
+          title: "Golden Harbor Surprise ✨",
+          desc: "Your ship drops anchor by a warm golden lighthouse with a surprise birthday toast!",
+          songUrl: ""
+        },
+        {
+          label: "2. Starlight Lagoon",
+          title: "Aurora Lagoon Surprise 🌌",
+          desc: "Glowing starlight ripples across calm water as shooting stars celebrate you!",
+          songUrl: ""
+        },
+        {
+          label: "3. Treasure Atoll",
+          title: "VIP Treasure Surprise 💎",
+          desc: "You discover a glowing island chest packed with luck and good vibes!",
+          songUrl: ""
+        },
+        {
+          label: "4. Fireworks Bay",
+          title: "Midnight Fireworks Surprise 🎆",
+          desc: "Golden and rose-pink fireworks burst right above the ocean horizon!",
+          songUrl: ""
+        }
+      ],
       trivia: [
         {
           q: "What makes our vibe unmatched?",
@@ -1538,12 +983,9 @@ Always cheering for you ❤️`
     document.getElementById("scratchMessage").textContent = CONFIG.scratchSecret;
     document.getElementById("finalHeading").textContent = `Happy Birthday, ${CONFIG.recipientName}!`;
     document.getElementById("finalLetter").textContent = CONFIG.letterText;
-    document.getElementById("moonMemImg").src = CONFIG.memories[1].img;
 
-    /* ============================================================
-       AUDIO ENGINE
-       ============================================================ */
     const bgMusic = document.getElementById("bgMusic");
+    const choiceMusic = document.getElementById("choiceMusic");
     bgMusic.src = CONFIG.masterSongUrl;
     let musicStarted = false;
     let useSynthFallback = false;
@@ -1561,13 +1003,8 @@ Always cheering for you ❤️`
       synthMood = moodIdx % synthChords.length;
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return;
-
-      if (!audioCtx) {
-        audioCtx = new AudioContextClass();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
 
       const now = audioCtx.currentTime;
       const notes = synthChords[synthMood];
@@ -1576,11 +1013,9 @@ Always cheering for you ❤️`
         const gain = audioCtx.createGain();
         osc.type = idx % 2 === 0 ? "sine" : "triangle";
         osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-
         gain.gain.setValueAtTime(0.001, now + idx * 0.14);
         gain.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.14 + 0.15);
         gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.14 + 1.8);
-
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now + idx * 0.14);
@@ -1594,14 +1029,11 @@ Always cheering for you ❤️`
         startSynthFallback(moodIdx);
         return;
       }
-
       try {
         const p = bgMusic.play();
         if (p && typeof p.then === "function") {
           p.then(() => {
-            if (bgMusic.duration && sec < bgMusic.duration) {
-              bgMusic.currentTime = sec;
-            }
+            if (bgMusic.duration && sec < bgMusic.duration) bgMusic.currentTime = sec;
           }).catch(() => {
             useSynthFallback = true;
             startSynthFallback(moodIdx);
@@ -1616,12 +1048,24 @@ Always cheering for you ❤️`
       }
     }
 
+    function playSeparateChoiceSong(choiceObj, moodIdx = 2) {
+      if (choiceObj && choiceObj.songUrl) {
+        bgMusic.pause();
+        choiceMusic.src = choiceObj.songUrl;
+        const p = choiceMusic.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => startSynthFallback(moodIdx));
+        }
+      } else {
+        startSynthFallback(moodIdx);
+      }
+    }
+
     bgMusic.addEventListener("error", () => {
       useSynthFallback = true;
       if (musicStarted) startSynthFallback(synthMood);
     });
 
-    // Tap sparkles
     const sparkleGlyphs = ["✨", "💗", "⭐", "🌸"];
     document.addEventListener("pointerdown", (e) => {
       const sp = document.createElement("span");
@@ -1633,7 +1077,6 @@ Always cheering for you ❤️`
       setTimeout(() => sp.remove(), 650);
     });
 
-    // Background hearts
     const bgHearts = document.getElementById("bgHearts");
     const heartIcons = ["💗", "✨", "🌸", "💖"];
     for (let i = 0; i < 16; i++) {
@@ -1647,10 +1090,14 @@ Always cheering for you ❤️`
     }
 
     let activeTimers = [];
+    let stopOceanAnim = null;
+    let stopMoonAnim = null;
+
     function registerTimer(id) { activeTimers.push(id); return id; }
     function clearAllGameTimers() {
       activeTimers.forEach(id => { clearInterval(id); clearTimeout(id); });
       activeTimers = [];
+      if (stopOceanAnim) { stopOceanAnim(); stopOceanAnim = null; }
     }
 
     function triggerCinematicTransition() {
@@ -1683,13 +1130,240 @@ Always cheering for you ❤️`
       if (num === 14) initUnscrambleGame();
       if (num === 15) initSimonGame();
       if (num === 16) initCupsGame();
-      if (num === 17) initBalanceGame();
+      if (num === 17) initOceanShipGame();
       if (num === 18) initEagleGame();
     }
 
     function closeCinematic(overlayId, nextScreenNum) {
+      if (overlayId === "cineMoon" && stopMoonAnim) {
+        stopMoonAnim();
+        stopMoonAnim = null;
+      }
       document.getElementById(overlayId).classList.remove("active");
       goToScreen(nextScreenNum);
+    }
+
+    /* --- ROCKET TO MOON + PHOTO FLAG CANVAS --- */
+    function startMoonFlagCanvas(canvas, photoUrl) {
+      const ctx = canvas.getContext("2d");
+      const flagImg = new Image();
+      flagImg.crossOrigin = "Anonymous";
+      if (photoUrl) flagImg.src = photoUrl;
+
+      const t0 = performance.now();
+      let rafId = 0;
+
+      function render(now) {
+        const t = (now - t0) / 1000;
+        const w = canvas.width;
+        const h = canvas.height;
+
+        const spaceMix = Math.min(1, Math.max(0, (t - 1.2) / 1.8));
+        const bg = ctx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, spaceMix > 0.5 ? "#040714" : "#1d1138");
+        bg.addColorStop(0.65, spaceMix > 0.5 ? "#0b132b" : "#6b2438");
+        bg.addColorStop(1, spaceMix > 0.5 ? "#161b2e" : "#d97736");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        for (let i = 0; i < 45; i++) {
+          const sx = ((i * 89 + t * 10) % (w - 8)) + 4;
+          const sy = ((i * 47) % (h * 0.72)) + 6;
+          ctx.fillStyle = i % 3 === 0 ? "#fde68a" : "#ffffff";
+          ctx.fillRect(sx, sy, 2, 2);
+        }
+
+        // Earth & Moon
+        ctx.fillStyle = "#2563eb";
+        ctx.beginPath();
+        ctx.arc(w * 0.22, h * 0.26, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#22c55e";
+        ctx.beginPath();
+        ctx.arc(w * 0.2, h * 0.25, 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.beginPath();
+        ctx.arc(w * 0.78, h * 0.25, 20, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Ground
+        const landed = t >= 3.6;
+        const groundY = h - 46;
+        ctx.fillStyle = landed ? "#475569" : "#271824";
+        ctx.fillRect(0, groundY, w, 46);
+
+        // Rocket flight & landing
+        let rx = w * 0.34;
+        let ry = groundY - 34;
+        if (t < 1.0) {
+          ry = groundY - 34;
+        } else if (t < 2.5) {
+          const p = (t - 1.0) / 1.5;
+          rx = w * 0.34 + p * 50;
+          ry = groundY - 34 - p * 135;
+        } else if (t < 3.6) {
+          const p = (t - 2.5) / 1.1;
+          rx = w * 0.34 + 50 - p * 120;
+          ry = groundY - 169 + p * 135;
+        } else {
+          rx = w * 0.24;
+          ry = groundY - 34;
+        }
+
+        if (t >= 1.0 && t < 3.7) {
+          ctx.fillStyle = "#f59e0b";
+          ctx.beginPath();
+          ctx.moveTo(rx - 7, ry + 22);
+          ctx.lineTo(rx + 7, ry + 22);
+          ctx.lineTo(rx, ry + 42 + Math.sin(t * 28) * 6);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(rx - 9, ry - 12, 18, 34);
+        ctx.fillStyle = "#e11d48";
+        ctx.beginPath();
+        ctx.moveTo(rx - 9, ry - 12);
+        ctx.lineTo(rx + 9, ry - 12);
+        ctx.lineTo(rx, ry - 28);
+        ctx.closePath();
+        ctx.fill();
+
+        if (t >= 3.8) {
+          const walkP = Math.min(1, (t - 3.8) / 1.4);
+          const ax = rx + 24 + walkP * 76;
+          const ay = groundY - 18;
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(ax - 6, ay - 10, 12, 18);
+          ctx.beginPath();
+          ctx.arc(ax, ay - 16, 7, 0, Math.PI * 2);
+          ctx.fill();
+
+          const poleX = ax + 24;
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(poleX, groundY);
+          ctx.lineTo(poleX, groundY - 62);
+          ctx.stroke();
+
+          if (t >= 4.7) {
+            ctx.fillStyle = "#1e293b";
+            ctx.fillRect(poleX + 2, groundY - 60, 58, 36);
+            if (flagImg.complete && flagImg.naturalWidth > 0) {
+              ctx.save();
+              ctx.beginPath();
+              ctx.rect(poleX + 3, groundY - 59, 56, 34);
+              ctx.clip();
+              ctx.drawImage(flagImg, poleX + 3, groundY - 59, 56, 34);
+              ctx.restore();
+            } else {
+              ctx.fillStyle = "#fbbf24";
+              ctx.font = "bold 10px sans-serif";
+              ctx.fillText("MOON FLAG", poleX + 8, groundY - 38);
+            }
+          }
+        }
+
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "bold 12px 'Plus Jakarta Sans', sans-serif";
+        const tag =
+          t < 1.0 ? `T-0${Math.max(1, 3 - Math.floor(t))} • LAUNCH` :
+          t < 2.5 ? "LIFTOFF • SPACE FLIGHT" :
+          t < 3.8 ? "MOON TOUCHDOWN" :
+          t < 4.7 ? "ASTRONAUT PLANTING FLAG" :
+          "FLAG RAISED WITH PHOTO";
+        ctx.fillText(tag, 12, 22);
+
+        rafId = requestAnimationFrame(render);
+      }
+
+      rafId = requestAnimationFrame(render);
+      return () => cancelAnimationFrame(rafId);
+    }
+
+    /* --- OCEAN SHIP 4-CHOICE SCENE --- */
+    function initOceanShipGame() {
+      const canvas = document.getElementById("oceanShipCanvas");
+      const ctx = canvas.getContext("2d");
+      const t0 = performance.now();
+      let rafId = 0;
+
+      function renderSea(now) {
+        const t = (now - t0) / 1000;
+        const w = canvas.width;
+        const h = canvas.height;
+
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.56);
+        sky.addColorStop(0, "#060b1e");
+        sky.addColorStop(1, "#1d2d5c");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h * 0.56);
+
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath();
+        ctx.arc(w * 0.8, 36, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        const sea = ctx.createLinearGradient(0, h * 0.54, 0, h);
+        sea.addColorStop(0, "#0c4a6e");
+        sea.addColorStop(1, "#042f49");
+        ctx.fillStyle = sea;
+        ctx.fillRect(0, h * 0.54, w, h * 0.46);
+
+        const sx = ((t * 34) % (w + 80)) - 40;
+        const sy = h * 0.56 + Math.sin(t * 3.2) * 3;
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.moveTo(sx - 24, sy);
+        ctx.lineTo(sx + 24, sy);
+        ctx.lineTo(sx + 15, sy + 13);
+        ctx.lineTo(sx - 18, sy + 13);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#e11d48";
+        ctx.fillRect(sx - 8, sy - 10, 16, 10);
+
+        ctx.strokeStyle = "rgba(186, 230, 253, 0.55)";
+        ctx.lineWidth = 2;
+        for (let r = 0; r < 3; r++) {
+          const wy = h * 0.64 + r * 20;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 18) {
+            const yy = wy + Math.sin(x * 0.045 + t * 3.5 + r) * 2.5;
+            if (x === 0) ctx.moveTo(x, yy);
+            else ctx.lineTo(x, yy);
+          }
+          ctx.stroke();
+        }
+
+        rafId = requestAnimationFrame(renderSea);
+      }
+
+      rafId = requestAnimationFrame(renderSea);
+      stopOceanAnim = () => cancelAnimationFrame(rafId);
+
+      const grid = document.getElementById("shipChoiceGrid");
+      const banner = document.getElementById("shipSurpriseBanner");
+      banner.classList.remove("visible");
+      grid.innerHTML = "";
+
+      CONFIG.shipChoices.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "ship-choice-btn";
+        btn.textContent = opt.label;
+        btn.onclick = () => {
+          document.getElementById("shipSurpriseTitle").textContent = opt.title;
+          document.getElementById("shipSurpriseDesc").textContent = opt.desc;
+          banner.classList.add("visible");
+          playSeparateChoiceSong(opt, idx);
+        };
+        grid.appendChild(btn);
+      });
     }
 
     /* --- 1: PIN LOCK --- */
@@ -1698,26 +1372,18 @@ Always cheering for you ❤️`
       document.querySelectorAll(".pin-dot").forEach((d, idx) => d.classList.toggle("filled", idx < enteredPin.length));
     }
     function pressKey(n) {
-      if (!musicStarted) {
-        jumpToSongMoment(CONFIG.highlightMomentsSec.start, 0);
-      } else if (useSynthFallback) {
-        startSynthFallback(synthMood);
-      }
+      if (!musicStarted) jumpToSongMoment(CONFIG.highlightMomentsSec.start, 0);
+      else if (useSynthFallback) startSynthFallback(synthMood);
       if (enteredPin.length < 4) {
         enteredPin += n;
         updateDots();
         if (enteredPin.length === 4) setTimeout(checkPin, 180);
       }
     }
-    function clearPin() {
-      enteredPin = enteredPin.slice(0, -1);
-      updateDots();
-    }
+    function clearPin() { enteredPin = enteredPin.slice(0, -1); updateDots(); }
     function checkPin() {
-      if (enteredPin === CONFIG.secretPin) {
-        launchConfetti();
-        goToScreen(2);
-      } else {
+      if (enteredPin === CONFIG.secretPin) { launchConfetti(); goToScreen(2); }
+      else {
         const card = document.getElementById("mainCard");
         card.classList.add("shake");
         setTimeout(() => card.classList.remove("shake"), 350);
@@ -1738,9 +1404,7 @@ Always cheering for you ❤️`
       ctx.textAlign = "center";
       ctx.fillText("Scratch Here ✨", canvas.width / 2, canvas.height / 2 + 6);
 
-      let isDrawing = false;
-      let strokes = 0;
-
+      let isDrawing = false, strokes = 0;
       function scratch(e) {
         if (!isDrawing) return;
         const rect = canvas.getBoundingClientRect();
@@ -1748,7 +1412,6 @@ Always cheering for you ❤️`
         const clientY = e.touches ? e.touches[0].clientY : e.clientY;
         const x = (clientX - rect.left) * (canvas.width / rect.width);
         const y = (clientY - rect.top) * (canvas.height / rect.height);
-
         ctx.globalCompositeOperation = "destination-out";
         ctx.beginPath();
         ctx.arc(x, y, 22, 0, Math.PI * 2);
@@ -1756,7 +1419,6 @@ Always cheering for you ❤️`
         strokes++;
         if (strokes > 26) document.getElementById("scratchNextBtn").style.display = "block";
       }
-
       canvas.onpointerdown = (e) => { isDrawing = true; scratch(e); };
       canvas.onpointermove = scratch;
       window.onpointerup = () => { isDrawing = false; };
@@ -1767,9 +1429,7 @@ Always cheering for you ❤️`
       const grid = document.getElementById("memoryGrid");
       grid.innerHTML = "";
       const emojis = ["🎂", "🎁", "🧸", "💌", "🎂", "🎁", "🧸", "💌"].sort(() => Math.random() - 0.5);
-      let flipped = [];
-      let matchedCount = 0;
-
+      let flipped = [], matchedCount = 0;
       emojis.forEach((emoji) => {
         const card = document.createElement("div");
         card.className = "m-card";
@@ -1784,10 +1444,7 @@ Always cheering for you ❤️`
               flipped[1].card.classList.add("matched");
               flipped = [];
               matchedCount++;
-              if (matchedCount === 4) {
-                launchConfetti();
-                setTimeout(() => goToScreen(4), 650);
-              }
+              if (matchedCount === 4) { launchConfetti(); setTimeout(() => goToScreen(4), 650); }
             } else {
               setTimeout(() => {
                 flipped[0].card.classList.remove("flipped");
@@ -1807,26 +1464,20 @@ Always cheering for you ❤️`
       const item = CONFIG.memories[idx];
       document.getElementById("memImg").src = item.img;
       document.getElementById("memCap").textContent = item.caption;
-      const btn = document.getElementById("memBtn");
-      btn.textContent = idx < CONFIG.memories.length - 1
+      document.getElementById("memBtn").textContent = idx < CONFIG.memories.length - 1
         ? `Next Photo (${idx + 1}/${CONFIG.memories.length}) →`
         : "Continue to Heart Puzzle →";
     }
     function nextMemory() {
-      if (currentMem < CONFIG.memories.length - 1) {
-        currentMem++;
-        loadMemory(currentMem);
-      } else {
-        goToScreen(5);
-      }
+      if (currentMem < CONFIG.memories.length - 1) { currentMem++; loadMemory(currentMem); }
+      else goToScreen(5);
     }
 
-    /* --- 5: HOLD HEART -> CARGO PLANE CUTSCENE --- */
+    /* --- 5: HOLD HEART --- */
     const holdHeart = document.getElementById("holdHeart");
     const holdFill = document.getElementById("holdFill");
     const holdStatus = document.getElementById("holdStatus");
-    let holdProgress = 0;
-    let holdTimer = null;
+    let holdProgress = 0, holdTimer = null;
 
     holdHeart.addEventListener("pointerdown", (e) => {
       e.preventDefault();
@@ -1867,8 +1518,7 @@ Always cheering for you ❤️`
       const arena = document.getElementById("catchArena");
       const scoreEl = document.getElementById("catchScoreText");
       arena.innerHTML = "";
-      let caught = 0;
-      const goal = 10;
+      let caught = 0; const goal = 10;
       scoreEl.textContent = `Caught: 0 / ${goal}`;
       const items = ["⭐", "🎁", "💖", "✨"];
 
@@ -1894,11 +1544,7 @@ Always cheering for you ❤️`
           el.remove();
           caught++;
           scoreEl.textContent = `Caught: ${Math.min(caught, goal)} / ${goal}`;
-          if (caught >= goal) {
-            clearAllGameTimers();
-            launchConfetti();
-            setTimeout(() => goToScreen(8), 550);
-          }
+          if (caught >= goal) { clearAllGameTimers(); launchConfetti(); setTimeout(() => goToScreen(8), 550); }
         };
       };
       spawn();
@@ -1935,8 +1581,7 @@ Always cheering for you ❤️`
       const arena = document.getElementById("bubbleArena");
       const scoreEl = document.getElementById("bubbleScoreText");
       arena.innerHTML = "";
-      let popped = 0;
-      const goal = 12;
+      let popped = 0; const goal = 12;
       scoreEl.textContent = `Popped: 0 / ${goal}`;
 
       const spawn = () => {
@@ -1954,20 +1599,15 @@ Always cheering for you ❤️`
           b.remove();
           popped++;
           scoreEl.textContent = `Popped: ${Math.min(popped, goal)} / ${goal}`;
-          if (popped >= goal) {
-            clearAllGameTimers();
-            launchConfetti();
-            setTimeout(() => goToScreen(10), 550);
-          }
+          if (popped >= goal) { clearAllGameTimers(); launchConfetti(); setTimeout(() => goToScreen(10), 550); }
         };
       };
       for (let i = 0; i < 4; i++) spawn();
       registerTimer(setInterval(spawn, 440));
     }
 
-    /* --- 10: LUCKY WHEEL -> SPACE ROCKET CUTSCENE --- */
-    let wheelSpinning = false;
-    let currentWheelDeg = 0;
+    /* --- 10: LUCKY WHEEL --- */
+    let wheelSpinning = false, currentWheelDeg = 0;
     function spinWheel() {
       if (wheelSpinning) return;
       wheelSpinning = true;
@@ -1993,11 +1633,9 @@ Always cheering for you ❤️`
       const grid = document.getElementById("whackGrid");
       const scoreEl = document.getElementById("whackScoreText");
       grid.innerHTML = "";
-      let bonked = 0;
-      const goal = 8;
+      let bonked = 0; const goal = 8;
       scoreEl.textContent = `Bonked: 0 / ${goal}`;
       const holes = [];
-
       for (let i = 0; i < 9; i++) {
         const h = document.createElement("div");
         h.className = "whack-hole";
@@ -2007,22 +1645,16 @@ Always cheering for you ❤️`
             bonked++;
             scoreEl.textContent = `Bonked: ${Math.min(bonked, goal)} / ${goal}`;
             setTimeout(() => { h.textContent = ""; }, 180);
-            if (bonked >= goal) {
-              clearAllGameTimers();
-              launchConfetti();
-              setTimeout(() => goToScreen(12), 550);
-            }
+            if (bonked >= goal) { clearAllGameTimers(); launchConfetti(); setTimeout(() => goToScreen(12), 550); }
           }
         };
         grid.appendChild(h);
         holes.push(h);
       }
-
       const funnyFaces = ["🤪", "😜", "🥳", "🤡"];
       registerTimer(setInterval(() => {
         holes.forEach(h => { if (h.textContent !== "💥") h.textContent = ""; });
-        const pick = holes[Math.floor(Math.random() * holes.length)];
-        pick.textContent = funnyFaces[Math.floor(Math.random() * funnyFaces.length)];
+        holes[Math.floor(Math.random() * holes.length)].textContent = funnyFaces[Math.floor(Math.random() * funnyFaces.length)];
       }, 680));
     }
 
@@ -2044,11 +1676,7 @@ Always cheering for you ❤️`
       registerTimer(setInterval(() => {
         secLeft--;
         timerEl.textContent = `Time left: ${Math.max(0, secLeft)}s`;
-        if (secLeft <= 0) {
-          clearAllGameTimers();
-          launchConfetti();
-          setTimeout(() => goToScreen(13), 500);
-        }
+        if (secLeft <= 0) { clearAllGameTimers(); launchConfetti(); setTimeout(() => goToScreen(13), 500); }
       }, 1000));
 
       registerTimer(setInterval(() => {
@@ -2085,10 +1713,7 @@ Always cheering for you ❤️`
     function tapTurboCake() {
       turboTaps++;
       document.getElementById("turboScoreText").textContent = `Taps: ${Math.min(turboTaps, 25)} / 25`;
-      if (turboTaps >= 25) {
-        launchConfetti();
-        setTimeout(() => goToScreen(14), 450);
-      }
+      if (turboTaps >= 25) { launchConfetti(); setTimeout(() => goToScreen(14), 450); }
     }
 
     /* --- 14: UNSCRAMBLE SECRET WORD --- */
@@ -2100,15 +1725,12 @@ Always cheering for you ❤️`
       const bank = document.getElementById("letterBank");
       slots.innerHTML = "";
       bank.innerHTML = "";
-
       for (let i = 0; i < targetWord.length; i++) {
         const s = document.createElement("div");
         s.className = "word-slot";
         slots.appendChild(s);
       }
-
-      const scrambled = targetWord.split("").sort(() => Math.random() - 0.5);
-      scrambled.forEach((ch) => {
+      targetWord.split("").sort(() => Math.random() - 0.5).forEach((ch) => {
         const btn = document.createElement("button");
         btn.className = "letter-tile";
         btn.textContent = ch;
@@ -2118,22 +1740,16 @@ Always cheering for you ❤️`
           currentGuess += ch;
           btn.disabled = true;
           if (currentGuess.length === targetWord.length) {
-            if (currentGuess === targetWord) {
-              launchConfetti();
-              setTimeout(() => goToScreen(15), 550);
-            } else {
-              setTimeout(initUnscrambleGame, 500);
-            }
+            if (currentGuess === targetWord) { launchConfetti(); setTimeout(() => goToScreen(15), 550); }
+            else setTimeout(initUnscrambleGame, 500);
           }
         };
         bank.appendChild(btn);
       });
     }
 
-    /* --- 15: SIMON SAYS -> MOON LANDING CUTSCENE --- */
-    let simonSeq = [];
-    let simonUserIdx = 0;
-    let simonLocked = true;
+    /* --- 15: SIMON SAYS -> ROCKET-TO-MOON FLAG CUTSCENE --- */
+    let simonSeq = [], simonUserIdx = 0, simonLocked = true;
     function initSimonGame() {
       simonSeq = [0, 2, 1, 3].sort(() => Math.random() - 0.5);
       simonUserIdx = 0;
@@ -2165,6 +1781,8 @@ Always cheering for you ❤️`
           launchConfetti();
           jumpToSongMoment(CONFIG.highlightMomentsSec.moonLanding, 3);
           document.getElementById("cineMoon").classList.add("active");
+          if (stopMoonAnim) stopMoonAnim();
+          stopMoonAnim = startMoonFlagCanvas(document.getElementById("moonFlagCanvas"), CONFIG.moonFlagPhotoUrl);
         }
       } else {
         document.getElementById("simonStatus").textContent = "Oops! Replaying sequence...";
@@ -2183,7 +1801,7 @@ Always cheering for you ❤️`
       const cups = document.querySelectorAll(".gift-cup");
       if (idx === diamondBoxIdx) {
         cups[idx].textContent = "💎";
-        document.getElementById("cupsHint").textContent = "Found it! You've got lucky instincts!";
+        document.getElementById("cupsHint").textContent = "Found it! Next up: the ocean ship!";
         launchConfetti();
         setTimeout(() => goToScreen(17), 650);
       } else {
@@ -2192,45 +1810,9 @@ Always cheering for you ❤️`
       }
     }
 
-    /* --- 17: BALANCE THE WOBBLING CAKE --- */
-    let cakeAngle = 0;
-    let balanceSec = 7;
-    function nudgeCake(delta) {
-      cakeAngle += delta;
-      document.getElementById("wobbleCakeIcon").style.transform = `rotate(${cakeAngle}deg)`;
-    }
-    function initBalanceGame() {
-      cakeAngle = 6;
-      balanceSec = 7;
-      document.getElementById("balanceTimerText").textContent = `Balance: ${balanceSec}s`;
-
-      registerTimer(setInterval(() => {
-        cakeAngle += (cakeAngle >= 0 ? 4.5 : -4.5);
-        document.getElementById("wobbleCakeIcon").style.transform = `rotate(${cakeAngle}deg)`;
-        if (Math.abs(cakeAngle) > 58) {
-          cakeAngle = 0;
-          balanceSec = 7;
-          document.getElementById("balanceTimerText").textContent = "Tipped! Resetting to 7s";
-        }
-      }, 180));
-
-      registerTimer(setInterval(() => {
-        balanceSec--;
-        document.getElementById("balanceTimerText").textContent = `Balance: ${Math.max(0, balanceSec)}s`;
-        if (balanceSec <= 0) {
-          clearAllGameTimers();
-          launchConfetti();
-          setTimeout(() => goToScreen(18), 500);
-        }
-      }, 1000));
-    }
-
     /* --- 18: EAGLE EYES --- */
     let eagleStage = 1;
-    function initEagleGame() {
-      eagleStage = 1;
-      renderOddEmojiRound();
-    }
+    function initEagleGame() { eagleStage = 1; renderOddEmojiRound(); }
     function renderOddEmojiRound() {
       const grid = document.getElementById("oddGrid");
       grid.innerHTML = "";
@@ -2247,12 +1829,8 @@ Always cheering for you ❤️`
         cell.onclick = () => {
           if (i === oddPos) {
             launchConfetti();
-            if (eagleStage === 1) {
-              eagleStage = 2;
-              renderOddEmojiRound();
-            } else {
-              setTimeout(() => goToScreen(19), 500);
-            }
+            if (eagleStage === 1) { eagleStage = 2; renderOddEmojiRound(); }
+            else setTimeout(() => goToScreen(19), 500);
           }
         };
         grid.appendChild(cell);
@@ -2285,7 +1863,6 @@ Always cheering for you ❤️`
       }, 90);
     }
 
-    /* --- CONFETTI --- */
     function launchConfetti() {
       const colors = ["#e11d48", "#fb7185", "#f59e0b", "#ec4899", "#8b5cf6"];
       for (let i = 0; i < 45; i++) {
@@ -2335,11 +1912,9 @@ Always cheering for you ❤️`
       const overlay = document.getElementById("galaxyFinaleOverlay");
       const mainCard = document.getElementById("mainCard");
       document.getElementById("portraitGoldTitle").textContent = GALAXY_CONFIG.captionText;
-
       mainCard.style.opacity = "0";
       mainCard.style.transform = "scale(0.95)";
       overlay.classList.add("active");
-
       if (!galaxyInitialized) {
         galaxyInitialized = true;
         initThreeGalaxyScene();
@@ -2355,11 +1930,7 @@ Always cheering for you ❤️`
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768;
       const PARTICLE_COUNT = isMobile ? GALAXY_CONFIG.mobileParticles : GALAXY_CONFIG.desktopParticles;
 
-      const renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: false,
-        powerPreference: "high-performance"
-      });
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setClearColor(0x020205, 1);
@@ -2380,15 +1951,12 @@ Always cheering for you ❤️`
           img.onload = () => {
             const offCanvas = document.createElement("canvas");
             const ctx = offCanvas.getContext("2d");
-
             const sampleW = 340;
             const sy = GALAXY_CONFIG.cropCenter ? Math.round(img.height * GALAXY_CONFIG.cropTopRatio) : 0;
             const sHeight = GALAXY_CONFIG.cropCenter
               ? Math.max(40, Math.round(img.height * (GALAXY_CONFIG.cropBottomRatio - GALAXY_CONFIG.cropTopRatio)))
               : img.height;
-            const sx = 0;
             const sWidth = img.width;
-
             const aspect = sHeight / sWidth;
             const sampleH = Math.round(sampleW * aspect);
             offCanvas.width = sampleW;
@@ -2400,20 +1968,16 @@ Always cheering for you ❤️`
               ctx.save();
               ctx.translate(offCanvas.width / 2, offCanvas.height / 2);
               ctx.rotate(-Math.PI / 2);
-              ctx.drawImage(img, sx, sy, sWidth, sHeight, -sampleW / 2, -sampleH / 2, sampleW, sampleH);
+              ctx.drawImage(img, 0, sy, sWidth, sHeight, -sampleW / 2, -sampleH / 2, sampleW, sampleH);
               ctx.restore();
             } else {
-              ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, sampleW, sampleH);
+              ctx.drawImage(img, 0, sy, sWidth, sHeight, 0, 0, sampleW, sampleH);
             }
 
-            const finalW = offCanvas.width;
-            const finalH = offCanvas.height;
-            const finalAspect = finalH / finalW;
+            const finalW = offCanvas.width, finalH = offCanvas.height, finalAspect = finalH / finalW;
             const imgData = ctx.getImageData(0, 0, finalW, finalH).data;
-
             const step = Math.max(2, Math.round(GALAXY_CONFIG.gridSpacingPx * (finalW / 760)));
             const candidates = [];
-
             const cHigh = new THREE.Color(GALAXY_CONFIG.portraitColors.highlight);
             const cMid = new THREE.Color(GALAXY_CONFIG.portraitColors.midtone);
             const cLow = new THREE.Color(GALAXY_CONFIG.portraitColors.shadow);
@@ -2421,33 +1985,22 @@ Always cheering for you ❤️`
             for (let y = 0; y < finalH; y += step) {
               for (let x = 0; x < finalW; x += step) {
                 const idx = (y * finalW + x) * 4;
-                const r = imgData[idx];
-                const g = imgData[idx + 1];
-                const b = imgData[idx + 2];
-                const a = imgData[idx + 3];
-                if (a < 128) continue;
-
-                let lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                if (imgData[idx + 3] < 128) continue;
+                let lum = 0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2];
                 lum = ((lum / 255 - 0.5) * GALAXY_CONFIG.contrastBoost + 0.5) * 255;
                 lum = Math.max(0, Math.min(255, lum));
-
                 if (lum < GALAXY_CONFIG.darkCutoff) continue;
 
                 const nx = (x / finalW) * 2 - 1;
                 const ny = -((y / finalH) * 2 - 1);
                 const edgeDist = Math.sqrt(nx * nx * 0.9 + ny * ny * 0.75);
                 if (edgeDist > 1.08) continue;
-                const edgeFade = Math.max(0, 1 - Math.pow(edgeDist / 1.08, 4));
-
-                const normB = (lum / 255) * edgeFade;
+                const normB = (lum / 255) * Math.max(0, 1 - Math.pow(edgeDist / 1.08, 4));
                 if (normB < 0.08) continue;
 
                 const col = new THREE.Color();
-                if (normB > 0.65) {
-                  col.lerpColors(cMid, cHigh, (normB - 0.65) / 0.35);
-                } else {
-                  col.lerpColors(cLow, cMid, normB / 0.65);
-                }
+                if (normB > 0.65) col.lerpColors(cMid, cHigh, (normB - 0.65) / 0.35);
+                else col.lerpColors(cLow, cMid, normB / 0.65);
 
                 const worldScale = isMobile ? 6.4 : 7.2;
                 candidates.push({
@@ -2465,29 +2018,24 @@ Always cheering for you ❤️`
               resolve(generateFallbackHeartPortrait(targetCount));
               return;
             }
-
             candidates.sort((a, b) => b.brightness - a.brightness);
 
             const result = new Array(targetCount);
             for (let i = 0; i < targetCount; i++) {
               const src = candidates[i % candidates.length];
-              const isDuplicate = i >= candidates.length;
+              const isDup = i >= candidates.length;
               result[i] = {
-                x: src.x + (isDuplicate ? (Math.random() - 0.5) * 0.06 : 0),
-                y: src.y + (isDuplicate ? (Math.random() - 0.5) * 0.06 : 0),
-                z: src.z + (isDuplicate ? (Math.random() - 0.5) * 0.08 : 0),
-                size: isDuplicate ? src.size * 0.72 : src.size,
-                brightness: isDuplicate ? src.brightness * 0.65 : src.brightness,
+                x: src.x + (isDup ? (Math.random() - 0.5) * 0.06 : 0),
+                y: src.y + (isDup ? (Math.random() - 0.5) * 0.06 : 0),
+                z: src.z + (isDup ? (Math.random() - 0.5) * 0.08 : 0),
+                size: isDup ? src.size * 0.72 : src.size,
+                brightness: isDup ? src.brightness * 0.65 : src.brightness,
                 color: src.color
               };
             }
             resolve(result);
           };
-
-          img.onerror = () => {
-            resolve(generateFallbackHeartPortrait(targetCount));
-          };
-
+          img.onerror = () => resolve(generateFallbackHeartPortrait(targetCount));
           img.src = url;
         });
       }
@@ -2501,14 +2049,13 @@ Always cheering for you ❤️`
           const fill = Math.pow(Math.random(), 0.45);
           const hx = 16 * Math.pow(Math.sin(t), 3);
           const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
-          const col = new THREE.Color().lerpColors(cMid, cHigh, fill);
           arr[i] = {
             x: (hx / 16) * 5.6 * fill,
             y: (hy / 16) * 5.6 * fill + 0.6,
             z: (Math.random() - 0.5) * 0.6,
             size: 0.6 + fill * 1.1,
             brightness: 0.55 + fill * 0.75,
-            color: col
+            color: new THREE.Color().lerpColors(cMid, cHigh, fill)
           };
         }
         return arr;
@@ -2529,15 +2076,9 @@ Always cheering for you ❤️`
         bgPos[i * 3 + 2] = r * Math.cos(phi);
       }
       bgGeo.setAttribute("position", new THREE.BufferAttribute(bgPos, 3));
-      const bgMat = new THREE.PointsMaterial({
-        color: 0xcbd5e1,
-        size: 0.24,
-        transparent: true,
-        opacity: 0.55,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      });
-      const bgStars = new THREE.Points(bgGeo, bgMat);
+      const bgStars = new THREE.Points(bgGeo, new THREE.PointsMaterial({
+        color: 0xcbd5e1, size: 0.24, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
       scene.add(bgStars);
 
       const geometry = new THREE.BufferGeometry();
@@ -2554,45 +2095,27 @@ Always cheering for you ❤️`
       const cPurple = new THREE.Color(GALAXY_CONFIG.galaxyColors.midPinkPurple);
       const cBlue = new THREE.Color(GALAXY_CONFIG.galaxyColors.outerBlue);
 
-      const arms = 4;
-      const maxRadius = 11.5;
-
       for (let i = 0; i < PARTICLE_COUNT; i++) {
         const radiusRatio = Math.pow(Math.random(), 1.65);
-        const radius = radiusRatio * maxRadius;
-        const armIndex = i % arms;
-        const branchAngle = (armIndex / arms) * Math.PI * 2;
+        const radius = radiusRatio * 11.5;
+        const branchAngle = ((i % 4) / 4) * Math.PI * 2;
         const spinAngle = radius * 0.68;
-
         const spread = Math.pow(radiusRatio, 1.15) * 1.45 + 0.18;
-        const randomX = (Math.random() - 0.5) * spread * (Math.random() < 0.5 ? 1 : -1);
-        const randomY = (Math.random() - 0.5) * (0.55 * (1 - radiusRatio * 0.65) + 0.12);
-        const randomZ = (Math.random() - 0.5) * spread * (Math.random() < 0.5 ? 1 : -1);
 
-        const gx = Math.cos(branchAngle + spinAngle) * radius + randomX;
-        const gy = randomY;
-        const gz = Math.sin(branchAngle + spinAngle) * radius + randomZ;
-
-        startPositions[i * 3] = gx;
-        startPositions[i * 3 + 1] = gy;
-        startPositions[i * 3 + 2] = gz;
+        startPositions[i * 3] = Math.cos(branchAngle + spinAngle) * radius + (Math.random() - 0.5) * spread * (Math.random() < 0.5 ? 1 : -1);
+        startPositions[i * 3 + 1] = (Math.random() - 0.5) * (0.55 * (1 - radiusRatio * 0.65) + 0.12);
+        startPositions[i * 3 + 2] = Math.sin(branchAngle + spinAngle) * radius + (Math.random() - 0.5) * spread * (Math.random() < 0.5 ? 1 : -1);
 
         const col = new THREE.Color();
-        if (radiusRatio < 0.16) {
-          col.lerpColors(cCore, cGold, radiusRatio / 0.16);
-        } else if (radiusRatio < 0.52) {
-          col.lerpColors(cGold, cPurple, (radiusRatio - 0.16) / 0.36);
-        } else {
-          col.lerpColors(cPurple, cBlue, (radiusRatio - 0.52) / 0.48);
-        }
+        if (radiusRatio < 0.16) col.lerpColors(cCore, cGold, radiusRatio / 0.16);
+        else if (radiusRatio < 0.52) col.lerpColors(cGold, cPurple, (radiusRatio - 0.16) / 0.36);
+        else col.lerpColors(cPurple, cBlue, (radiusRatio - 0.52) / 0.48);
         col.multiplyScalar(0.8 + Math.random() * 0.45);
 
         startColors[i * 3] = col.r;
         startColors[i * 3 + 1] = col.g;
         startColors[i * 3 + 2] = col.b;
-
         startSizes[i] = (1.0 - radiusRatio * 0.45) * (0.7 + Math.random() * 0.95);
-
         randomSeeds[i * 3] = Math.random();
         randomSeeds[i * 3 + 1] = (Math.random() - 0.5) * 2.0;
         randomSeeds[i * 3 + 2] = Math.random() * Math.PI * 2;
@@ -2621,12 +2144,10 @@ Always cheering for you ❤️`
           attribute float aStartSize;
           attribute float aTargetSize;
           attribute vec3 aSeeds;
-
           uniform float uTime;
           uniform float uMorph;
           uniform float uSpinBoost;
           uniform float uPixelRatio;
-
           varying vec3 vColor;
           varying float vAlpha;
 
@@ -2636,13 +2157,10 @@ Always cheering for you ❤️`
 
           void main() {
             float stagger = aSeeds.x * 0.32;
-            float localT = clamp((uMorph - stagger) / (1.0 - stagger), 0.0, 1.0);
-            float eased = easeInOutCubic(localT);
-
+            float eased = easeInOutCubic(clamp((uMorph - stagger) / (1.0 - stagger), 0.0, 1.0));
             float arcAngle = sin(eased * 3.14159265) * (2.6 + aSeeds.y * 1.4) * (1.0 - eased * 0.35);
             float c = cos(arcAngle);
             float s = sin(arcAngle);
-
             vec3 mixedPos = mix(position, aTargetPos, eased);
             float swirlAmp = sin(eased * 3.14159265) * 2.4;
             vec3 rotatedSwirl = vec3(
@@ -2651,10 +2169,8 @@ Always cheering for you ❤️`
               mixedPos.z + sin(eased * 3.14159265) * aSeeds.y * 2.5
             );
             vec3 finalPos = mix(mixedPos, rotatedSwirl, swirlAmp * 0.38);
-
             float shimmerPhase = uTime * 2.6 + aSeeds.z;
-            float portraitShimmer = sin(shimmerPhase) * 0.035 * eased;
-            finalPos.x += portraitShimmer;
+            finalPos.x += sin(shimmerPhase) * 0.035 * eased;
             finalPos.y += cos(shimmerPhase * 0.9) * 0.035 * eased;
 
             vec4 mvPosition = modelViewMatrix * vec4(finalPos, 1.0);
@@ -2663,13 +2179,11 @@ Always cheering for you ❤️`
             float baseSize = mix(aStartSize, aTargetSize, eased);
             float spinGlow = 1.0 + uSpinBoost * 0.55 * (1.0 - eased);
             float twinkle = 1.0 + sin(uTime * 3.2 + aSeeds.z) * (0.14 + 0.16 * eased);
-
             gl_PointSize = (baseSize * spinGlow * twinkle * 34.0 * uPixelRatio) / max(1.0, -mvPosition.z);
 
             vec3 col = mix(aStartColor, aTargetColor, eased);
             col += vec3(0.25, 0.18, 0.32) * uSpinBoost * (1.0 - eased);
             col *= (0.9 + 0.22 * sin(shimmerPhase) * eased);
-
             vColor = col;
             vAlpha = 0.88 + 0.12 * sin(shimmerPhase);
           }
@@ -2678,17 +2192,13 @@ Always cheering for you ❤️`
           uniform float uFadeIn;
           varying vec3 vColor;
           varying float vAlpha;
-
           void main() {
             vec2 uv = gl_PointCoord - vec2(0.5);
             float dist = length(uv);
             if (dist > 0.5) discard;
-
             float core = smoothstep(0.5, 0.05, dist);
             float glow = pow(1.0 - dist * 2.0, 2.2);
-            float alpha = (core * 0.65 + glow * 0.65) * vAlpha * uFadeIn;
-
-            gl_FragColor = vec4(vColor, alpha);
+            gl_FragColor = vec4(vColor, (core * 0.65 + glow * 0.65) * vAlpha * uFadeIn);
           }
         `,
         transparent: true,
@@ -2696,12 +2206,10 @@ Always cheering for you ❤️`
         depthWrite: false
       });
 
-      const particleSystem = new THREE.Points(geometry, shaderMaterial);
-      galaxyGroup.add(particleSystem);
+      galaxyGroup.add(new THREE.Points(geometry, shaderMaterial));
 
       const coreCanvas = document.createElement("canvas");
-      coreCanvas.width = 128;
-      coreCanvas.height = 128;
+      coreCanvas.width = 128; coreCanvas.height = 128;
       const cCtx = coreCanvas.getContext("2d");
       const grad = cCtx.createRadialGradient(64, 64, 2, 64, 64, 62);
       grad.addColorStop(0, "rgba(255, 245, 220, 0.9)");
@@ -2711,16 +2219,10 @@ Always cheering for you ❤️`
       cCtx.fillStyle = grad;
       cCtx.fillRect(0, 0, 128, 128);
 
-      const coreTex = new THREE.CanvasTexture(coreCanvas);
-      const coreSprite = new THREE.Sprite(
-        new THREE.SpriteMaterial({
-          map: coreTex,
-          blending: THREE.AdditiveBlending,
-          transparent: true,
-          opacity: 0.85,
-          depthWrite: false
-        })
-      );
+      const coreSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: new THREE.CanvasTexture(coreCanvas),
+        blending: THREE.AdditiveBlending, transparent: true, opacity: 0.85, depthWrite: false
+      }));
       coreSprite.scale.set(9.5, 9.5, 1);
       galaxyGroup.add(coreSprite);
 
@@ -2728,17 +2230,10 @@ Always cheering for you ❤️`
         const tPos = geometry.attributes.aTargetPos.array;
         const tCol = geometry.attributes.aTargetColor.array;
         const tSize = geometry.attributes.aTargetSize.array;
-
         for (let i = 0; i < PARTICLE_COUNT; i++) {
           const item = targets[i];
-          tPos[i * 3] = item.x;
-          tPos[i * 3 + 1] = item.y;
-          tPos[i * 3 + 2] = item.z;
-
-          tCol[i * 3] = item.color.r;
-          tCol[i * 3 + 1] = item.color.g;
-          tCol[i * 3 + 2] = item.color.b;
-
+          tPos[i * 3] = item.x; tPos[i * 3 + 1] = item.y; tPos[i * 3 + 2] = item.z;
+          tCol[i * 3] = item.color.r; tCol[i * 3 + 1] = item.color.g; tCol[i * 3 + 2] = item.color.b;
           tSize[i] = item.size;
         }
         geometry.attributes.aTargetPos.needsUpdate = true;
@@ -2746,70 +2241,31 @@ Always cheering for you ❤️`
         geometry.attributes.aTargetSize.needsUpdate = true;
       });
 
-      let state = "INTERACTIVE";
-      let isDragging = false;
-      let prevX = 0;
-      let prevY = 0;
+      let state = "INTERACTIVE", isDragging = false, prevX = 0, prevY = 0;
+      let rotY = 0, rotX = 0.25, velY = 0.0045, velX = 0, stateTimer = 0, flashTriggered = false, spinDirection = 1;
 
-      let rotY = 0;
-      let rotX = 0.25;
-      let velY = 0.0045;
-      let velX = 0;
-
-      let stateTimer = 0;
-      let flashTriggered = false;
-
-      setTimeout(() => {
-        if (state === "INTERACTIVE") popup.classList.add("visible");
-      }, 950);
-
-      function onPointerDown(e) {
-        if (state !== "INTERACTIVE") return;
-        isDragging = true;
-        prevX = e.clientX;
-        prevY = e.clientY;
-      }
-
-      function onPointerMove(e) {
-        if (!isDragging || state !== "INTERACTIVE") return;
-        const dx = e.clientX - prevX;
-        const dy = e.clientY - prevY;
-        prevX = e.clientX;
-        prevY = e.clientY;
-
-        velY = dx * 0.0085;
-        velX = dy * 0.0045;
-
-        rotY += velY;
-        rotX = Math.max(-0.55, Math.min(0.85, rotX + velX));
-
-        const speed = Math.hypot(velY, velX);
-        if (speed > GALAXY_CONFIG.hidePopupVelocity) {
-          popup.classList.remove("visible");
-        }
-        if (speed >= GALAXY_CONFIG.spinThreshold) {
-          triggerAutoSpin(velY >= 0 ? 1 : -1);
-        }
-      }
-
-      function onPointerUp() {
-        isDragging = false;
-      }
+      setTimeout(() => { if (state === "INTERACTIVE") popup.classList.add("visible"); }, 950);
 
       const domElem = renderer.domElement;
-      domElem.addEventListener("pointerdown", onPointerDown);
-      window.addEventListener("pointermove", onPointerMove);
-      window.addEventListener("pointerup", onPointerUp);
-
-      let spinDirection = 1;
-      function triggerAutoSpin(dir) {
+      domElem.addEventListener("pointerdown", (e) => {
         if (state !== "INTERACTIVE") return;
-        state = "AUTOSPIN";
-        stateTimer = 0;
-        isDragging = false;
-        spinDirection = dir || 1;
-        popup.classList.remove("visible");
-      }
+        isDragging = true; prevX = e.clientX; prevY = e.clientY;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!isDragging || state !== "INTERACTIVE") return;
+        const dx = e.clientX - prevX, dy = e.clientY - prevY;
+        prevX = e.clientX; prevY = e.clientY;
+        velY = dx * 0.0085; velX = dy * 0.0045;
+        rotY += velY; rotX = Math.max(-0.55, Math.min(0.85, rotX + velX));
+        const speed = Math.hypot(velY, velX);
+        if (speed > GALAXY_CONFIG.hidePopupVelocity) popup.classList.remove("visible");
+        if (speed >= GALAXY_CONFIG.spinThreshold) {
+          state = "AUTOSPIN"; stateTimer = 0; isDragging = false;
+          spinDirection = velY >= 0 ? 1 : -1;
+          popup.classList.remove("visible");
+        }
+      });
+      window.addEventListener("pointerup", () => { isDragging = false; });
 
       window.addEventListener("resize", () => {
         camera.aspect = window.innerWidth / window.innerHeight;
@@ -2819,77 +2275,52 @@ Always cheering for you ❤️`
       });
 
       const clock = new THREE.Clock();
-
       function animate() {
         requestAnimationFrame(animate);
         const dt = Math.min(clock.getDelta(), 0.05);
         const elapsed = clock.getElapsedTime();
-
         shaderMaterial.uniforms.uTime.value = elapsed;
         shaderMaterial.uniforms.uFadeIn.value = Math.min(1.0, shaderMaterial.uniforms.uFadeIn.value + dt * 0.9);
 
         if (state === "INTERACTIVE") {
           if (!isDragging) {
             rotY += velY;
-            rotX += velX;
-            rotX = Math.max(-0.55, Math.min(0.85, rotX));
-
+            rotX = Math.max(-0.55, Math.min(0.85, rotX + velX));
             velY = velY * 0.965 + 0.0042 * 0.035;
             velX *= 0.94;
           }
-
           const speed = Math.hypot(velY, velX);
           const spinRatio = Math.min(1.0, speed / GALAXY_CONFIG.spinThreshold);
           shaderMaterial.uniforms.uSpinBoost.value += (spinRatio * 0.65 - shaderMaterial.uniforms.uSpinBoost.value) * 0.1;
-
-          const targetZ = baseCamZ - spinRatio * 2.4;
-          camera.position.z += (targetZ - camera.position.z) * 0.08;
-          camera.position.y += (8.5 - spinRatio * 2.2 - camera.position.y) * 0.08;
+          camera.position.z += ((baseCamZ - spinRatio * 2.4) - camera.position.z) * 0.08;
+          camera.position.y += ((8.5 - spinRatio * 2.2) - camera.position.y) * 0.08;
           camera.lookAt(0, 0, 0);
-
           galaxyGroup.rotation.y = rotY;
           galaxyGroup.rotation.x = rotX;
-        }
-        else if (state === "AUTOSPIN") {
+        } else if (state === "AUTOSPIN") {
           stateTimer += dt;
           const progress = Math.min(1.0, stateTimer / GALAXY_CONFIG.autoSpinDurationSec);
-
-          const accelSpeed = (0.16 + Math.pow(progress, 1.8) * 0.65) * spinDirection;
-          rotY += accelSpeed;
+          rotY += (0.16 + Math.pow(progress, 1.8) * 0.65) * spinDirection;
           rotX += (0 - rotX) * 0.06;
-
           galaxyGroup.rotation.y = rotY;
           galaxyGroup.rotation.x = rotX;
-
           shaderMaterial.uniforms.uSpinBoost.value = 0.5 + progress * 1.4;
           coreSprite.scale.setScalar(9.5 + progress * 6.5);
-          coreSprite.material.opacity = 0.85 + progress * 0.15;
-
           camera.position.z += ((baseCamZ - 4.2) - camera.position.z) * 0.05;
           camera.position.y += (0 - camera.position.y) * 0.06;
           camera.lookAt(0, 0, 0);
-
-          if (progress >= 1.0) {
-            state = "MORPHING";
-            stateTimer = 0;
-          }
-        }
-        else if (state === "MORPHING") {
+          if (progress >= 1.0) { state = "MORPHING"; stateTimer = 0; }
+        } else if (state === "MORPHING") {
           stateTimer += dt;
           const morphProgress = Math.min(1.0, stateTimer / GALAXY_CONFIG.morphDurationSec);
-
           const shortestAngle = Math.atan2(Math.sin(rotY), Math.cos(rotY));
           rotY = shortestAngle * (1.0 - Math.pow(morphProgress, 0.65));
           rotX *= (1.0 - morphProgress);
-
           galaxyGroup.rotation.y = rotY;
           galaxyGroup.rotation.x = rotX;
-
           shaderMaterial.uniforms.uMorph.value = morphProgress;
           shaderMaterial.uniforms.uSpinBoost.value = (1.0 - morphProgress) * 1.5;
-
           coreSprite.material.opacity = Math.max(0, 0.9 * (1.0 - morphProgress * 1.35));
-
           camera.position.y += (0 - camera.position.y) * 0.1;
           camera.position.z += ((isMobile ? 21.5 : 18.5) - camera.position.z) * 0.06;
           camera.lookAt(0, 0, 0);
@@ -2902,25 +2333,21 @@ Always cheering for you ❤️`
               flashEl.style.opacity = "0";
             }, 90);
           }
-
           if (morphProgress >= 1.0) {
             state = "PORTRAIT";
             galaxyGroup.rotation.set(0, 0, 0);
             captionEl.classList.add("visible");
           }
-        }
-        else if (state === "PORTRAIT") {
+        } else if (state === "PORTRAIT") {
           galaxyGroup.rotation.y = Math.sin(elapsed * 0.65) * 0.045;
           galaxyGroup.rotation.x = Math.cos(elapsed * 0.5) * 0.025;
         }
 
         bgStars.rotation.y = elapsed * 0.015;
-
         renderer.render(scene, camera);
       }
-
       animate();
     }
   </script>
 </body>
-    </html>
+</html>
